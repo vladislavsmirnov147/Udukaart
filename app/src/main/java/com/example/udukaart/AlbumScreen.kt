@@ -1,5 +1,6 @@
 package com.example.udukaart
 
+import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,8 +31,9 @@ fun AlbumScreenRoute(
     onOpenPhoto: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val application = LocalContext.current.applicationContext
-            as UdukaartApplication
+    val application =
+        LocalContext.current.applicationContext
+                as UdukaartApplication
 
     val viewModel: AlbumViewModel = viewModel(
         factory = AlbumViewModel.factory(
@@ -39,8 +41,11 @@ fun AlbumScreenRoute(
         )
     )
 
-    val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val message by viewModel.message.collectAsStateWithLifecycle()
+    val state by viewModel.uiState
+        .collectAsStateWithLifecycle()
+
+    val message by viewModel.message
+        .collectAsStateWithLifecycle()
 
     val snackbarHostState = remember {
         SnackbarHostState()
@@ -64,8 +69,10 @@ fun AlbumScreenRoute(
             onPhotoClick = { photoId ->
                 onOpenPhoto(photoId)
             },
-            onPhotoSelected = viewModel::onPhotoSelected,
-            modifier = Modifier.padding(innerPadding)
+            onPhotoSelected =
+                viewModel::onPhotoSelected,
+            modifier =
+                Modifier.padding(innerPadding)
         )
     }
 }
@@ -77,16 +84,33 @@ fun AlbumScreen(
     onPhotoSelected: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
+
     Column(
         modifier = modifier
             .fillMaxSize()
             .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement =
+            Arrangement.spacedBy(12.dp)
     ) {
         Text(
             text = "Album",
-            style = MaterialTheme.typography.headlineSmall
+            style =
+                MaterialTheme.typography.headlineSmall
         )
+
+        Button(
+            onClick = {
+                context.startActivity(
+                    Intent(
+                        context,
+                        CollageActivity::class.java
+                    )
+                )
+            }
+        ) {
+            Text("Loo fotokollaaž")
+        }
 
         when (state) {
             AlbumScreenState.Loading -> {
@@ -101,13 +125,15 @@ fun AlbumScreen(
             is AlbumScreenState.Error -> {
                 Text(
                     text = "Viga: ${state.message}",
-                    color = MaterialTheme.colorScheme.error
+                    color =
+                        MaterialTheme.colorScheme.error
                 )
             }
 
             is AlbumScreenState.Ready -> {
                 LazyColumn(
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement =
+                        Arrangement.spacedBy(8.dp)
                 ) {
                     items(
                         items = state.photos,
@@ -123,7 +149,9 @@ fun AlbumScreen(
                     }
 
                     item {
-                        Button(onClick = onPhotoSelected) {
+                        Button(
+                            onClick = onPhotoSelected
+                        ) {
                             Text("Vali foto")
                         }
                     }
@@ -165,7 +193,8 @@ private fun AlbumErrorPreview() {
     UdukaartTheme {
         AlbumScreen(
             state = AlbumScreenState.Error(
-                message = "Fotode laadimine ebaõnnestus."
+                message =
+                    "Fotode laadimine ebaõnnestus."
             ),
             onPhotoClick = {},
             onPhotoSelected = {}

@@ -1,0 +1,105 @@
+KT13 – Ülesanne 4
+
+Kollaaž: mitu fotot ühele pildile
+
+Lisasin failid Collage.kt, CollageRenderer.kt, CollageActivity.kt, CollageTest.kt ja collage_paths.xml.
+
+Muutsin faile AlbumScreen.kt, AndroidManifest.xml ja build.gradle.kts.
+
+Fotode paigutus
+
+Kollaaži saab lisada 1 kuni 9 fotot.
+
+Ühe foto korral kasutatakse ühte veergu, 2–4 foto korral kahte veergu ja 5–9 foto korral kolme veergu.
+
+Kollaaži laiuseks valisin 1080 pikslit.
+
+Välisserva suurus on 24 pikslit ja fotode vahe on 12 pikslit.
+
+Alumise inforiba kõrgus on 120 pikslit.
+
+Testimise tulemused:
+
+1 foto: 1080 × 1200 pikslit.
+
+4 fotot: 1080 × 1200 pikslit.
+
+9 fotot: 1080 × 1200 pikslit.
+
+Mittetäieliku rea korral ei lisata üleliigseid fotosid.
+
+Fotode kärpimine
+
+Kasutasin centerCrop meetodit, mis kärbib fotot keskelt ja säilitab selle proportsioonid.
+
+Horisontaalse foto mõõtudega 4000 × 3000 puhul eemaldatakse mõlemalt küljelt 500 pikslit.
+
+Vertikaalse foto mõõtudega 3000 × 4000 puhul eemaldatakse ülevalt ja alt 500 pikslit.
+
+Fotode laadimine
+
+Lisasin Coil 2.7.0 teegi.
+
+Fotod laaditakse vastavalt kollaaži lahtrite mõõtudele.
+
+Riistvaralised bitmapid on keelatud, et pilte saaks Canvas abil joonistada.
+
+Kollaaži loomine toimub taustal. Kasutajaliideses kuvatakse töö edenemist.
+
+Mälukasutus
+
+Üheksa fotoga kollaaži arvutuslik mälukasutus:
+
+Kollaaži bitmap: 5 184 000 baiti.
+
+Suurima lahtri bitmap: 451 584 baiti.
+
+Kokku: 5 635 584 baiti ehk umbes 5,37 MiB.
+
+See on hinnanguline väärtus, mitte rakenduse tegeliku maksimaalse mälukasutuse mõõtmine.
+
+Linna info
+
+Funktsioon drawCityCoverage joonistab kollaaži alumisele ribale linna nime ja avastatud tänavate protsendi.
+
+Kasutajaliides
+
+Albumisse lisasin nupu Loo fotokollaaž.
+
+Kasutaja saab valida kuni üheksa fotot, sisestada linna nime ja protsendi ning luua kollaaži.
+
+Lisasin kollaaži eelvaate, edenemise näidiku ja veateated.
+
+Jagamine ja salvestamine
+
+Kollaaži jagamiseks kasutatakse FileProviderit ja content:// URI-d.
+
+Teisele rakendusele antakse ajutine faili lugemise õigus.
+
+Galeriisse salvestamiseks kasutatakse MediaStore'i.
+
+Faili kirjutamise ajal on IS_PENDING väärtus 1. Pärast edukat salvestamist muudetakse väärtuseks 0.
+
+Vea korral kustutatakse pooleliolev MediaStore'i kirje.
+
+Testimise tulemused
+
+Teste kokku: 14.
+Ebaõnnestunud teste: 0.
+Vigu: 0.
+
+Kõik 14 automaatset testi läbisid edukalt.
+
+Esimene testimine: BUILD SUCCESSFUL in 29s.
+
+Pärast kasutajaliidese lisamist käivitasin testid ja APK koostamise.
+
+Lõplik tulemus: BUILD SUCCESSFUL in 23s.
+
+
+Linna nimi ja avastatud tänavate protsent sisestatakse praegu käsitsi.
+
+Fotod valitakse süsteemi fotovalijast, mitte rakenduse sisemisest albumist.
+
+
+Automaatsete testidega kontrollisin paigutust, mõõtmeid, kärpimist ja arvutuslikku mälukasutust.

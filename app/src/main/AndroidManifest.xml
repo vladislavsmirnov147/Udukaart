@@ -20,6 +20,21 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Udukaart">
 
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.collages"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/collage_paths" />
+        </provider>
+
+        <activity
+            android:name=".CollageActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Udukaart" />
+
         <activity
             android:name=".CityPickerActivity"
             android:exported="false"
