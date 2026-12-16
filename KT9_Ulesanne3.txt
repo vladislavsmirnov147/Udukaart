@@ -1,0 +1,11 @@
+KT9 – Ülesanne 3
+
+Lisasin linnade allalaadimise funktsiooni. Allalaadimisel kuvatakse salvestatud osade arv ja edenemisriba.
+
+Andmed salvestatakse Roomi andmebaasi. Allalaadimist saab katkestada ja hiljem jätkata ilma juba salvestatud osi uuesti laadimata.
+
+Erinevate võrguvigade korral kuvatakse kasutajale erinevad veateated. Tekstid on eesti ja inglise keeles.
+
+Linna tänavate arv kuvatakse ka pärast allalaadimise katkestamist või vea tekkimist. Laadimise ajal ei saa sama allalaadimist uuesti käivitada.
+
+Lisasin andmebaasi migratsiooni versioonilt 3 versioonile 4.

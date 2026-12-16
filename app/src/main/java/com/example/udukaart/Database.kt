@@ -7,6 +7,7 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
@@ -187,6 +188,40 @@ interface PointDao {
     ): List<PointEntity>
 }
 
+@Entity(
+    tableName = "downloaded_tiles",
+    primaryKeys = ["cityId", "tileIndex"]
+)
+data class DownloadedTile(
+    val cityId: Long,
+    val tileIndex: Int
+)
+
+@Entity(
+    tableName = "downloaded_streets",
+    primaryKeys = ["cityId", "name"]
+)
+data class DownloadedStreet(
+    val cityId: Long,
+    val name: String
+)
+
+@Dao
+interface CityDownloadDao {
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertTile(tile: DownloadedTile)
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertStreets(streets: List<DownloadedStreet>)
+
+    @Query("SELECT tileIndex FROM downloaded_tiles WHERE cityId = :cityId")
+    suspend fun savedTiles(cityId: Long): List<Int>
+
+    @Query("SELECT COUNT(*) FROM downloaded_streets WHERE cityId = :cityId")
+    fun streetCount(cityId: Long): Flow<Int>
+}
+
 @Database(
     entities = [
         CityEntity::class,
@@ -194,9 +229,11 @@ interface PointDao {
         SegmentEntity::class,
         OpenedSpanEntity::class,
         PointEntity::class,
-        SpatialIndexEntity::class
+        SpatialIndexEntity::class,
+        DownloadedTile::class,
+        DownloadedStreet::class
     ],
-    version = 3,
+    version = 4,
     exportSchema = true
 )
 abstract class UdukaartDatabase : RoomDatabase() {
@@ -205,6 +242,7 @@ abstract class UdukaartDatabase : RoomDatabase() {
     abstract fun brokenStatsDao(): BrokenStatsDao
     abstract fun pointDao(): PointDao
     abstract fun spatialIndexDao(): SpatialIndexDao
+    abstract fun cityDownloadDao(): CityDownloadDao
 
     companion object {
         fun create(context: Context): UdukaartDatabase {
@@ -215,7 +253,8 @@ abstract class UdukaartDatabase : RoomDatabase() {
             )
                 .addMigrations(
                     MIGRATION_1_2,
-                    MIGRATION_2_3
+                    MIGRATION_2_3,
+                    MIGRATION_3_4
                 )
                 .build()
         }

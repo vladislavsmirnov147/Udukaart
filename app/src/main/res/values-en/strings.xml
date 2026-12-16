@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="street_progress_summary">Completed %1$d of %2$d streets</string>
+    <string name="download_start">Download</string>
+    <string name="download_cancel">Cancel</string>
+    <string name="download_retry">Try again</string>
+    <string name="download_ready">Download completed</string>
+    <string name="download_idle">Ready to download</string>
+    <string name="download_progress">Saved %1$d / %2$d</string>
+    <string name="download_streets">Streets: %1$d</string>
+    <string name="download_connection">No connection. Check your internet.</string>
+    <string name="download_timeout">Request timed out. Try again.</string>
+    <string name="download_parse">Could not read the data.</string>
+    <string name="download_unknown">An error occurred. Try again.</string>
+    <string name="download_busy">Server is busy. Wait and try again.</string>
+    <string name="download_server">Server unavailable. Try later.</string>
+    <string name="download_request">Request failed.</string>
 </resources>

@@ -19,4 +19,18 @@
     <string name="city_card_share">Jaga</string>
     <string name="city_card_open_map">Ava kaardil</string>
     <string name="intents_title">Kavatsused</string>
+    <string name="download_start">Laadi alla</string>
+    <string name="download_cancel">Katkesta</string>
+    <string name="download_retry">Proovi uuesti</string>
+    <string name="download_ready">Allalaadimine lõpetatud</string>
+    <string name="download_idle">Allalaadimiseks valmis</string>
+    <string name="download_progress">Salvestatud %1$d / %2$d</string>
+    <string name="download_streets">Tänavaid: %1$d</string>
+    <string name="download_connection">Ühendus puudub. Kontrolli internetti.</string>
+    <string name="download_timeout">Päring aegus. Proovi uuesti.</string>
+    <string name="download_parse">Andmete lugemine ebaõnnestus.</string>
+    <string name="download_unknown">Tekkis viga. Proovi uuesti.</string>
+    <string name="download_busy">Server on hõivatud. Oota ja proovi uuesti.</string>
+    <string name="download_server">Server ei tööta. Proovi hiljem.</string>
+    <string name="download_request">Päring ebaõnnestus.</string>
 </resources>
