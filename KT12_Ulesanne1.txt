@@ -1,0 +1,29 @@
+KT12 – Ülesanne 1
+
+Jälgi punkti kogumisest kustutamiseni
+
+Asukohapunkt kogutakse seadmes ja sobitatakse tänavalõiguga.
+
+Punkt salvestatakse tabelisse points ja avatud meetrid tabelisse opened_spans. Näiteprojektis toimub nende salvestamine ühe andmebaasitehinguga.
+
+SecretBlob koosneb kolmest osast:
+
+Versioon näitab andmevormingu versiooni.
+IV on krüpteerimiseks kasutatav algväärtus.
+Krüptogramm sisaldab krüpteeritud andmeid ja autentimissilti.
+
+Autentimissilt aitab tuvastada andmete muutmist.
+
+Kui versioon ja IV omavahel vahetada, peab vormingu kontrollimise test ebaõnnestuma.
+
+Näiteprojektis on andmebaasi read avatekstis. Krüpteeritud on HistoryArchive'i arhiiviplokk.
+
+Pilvevarundusse ei lähe andmebaas ega seadete fail. Seadmete vahel kaabliga ülekandmisel võib andmebaas kaasa minna.
+
+Ilma data_extraction_rules.xml reegliteta võivad varundusse sattuda ka privaatsed rakenduse andmed.
+
+GeoJSON-fail sisaldab geomeetriat ja avatud osade andmeid. Kohtade ja aegade järgi võib võõras inimene teada saada, kus kasutaja viibis ja millal ta seal käis.
+
+Andmete kustutamisel tuleb peatada andmete kogumine, eemaldada salvestatud ajalugu ja kontrollida, millised andmed jäid alles.
+
+Rakendusest väljapoole eksporditud fail jääb alles, sest rakendus ei kontrolli enam seda koopiat.
