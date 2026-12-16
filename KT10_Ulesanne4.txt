@@ -1,0 +1,15 @@
+KT10 – Ülesanne 4
+
+Lisasin faili WindowFilter.kt kolme asukohapunkti kontrollimiseks.
+
+Vana paarikaupa filter võib üksiku GPS-i hüppe läbi lasta. Uus filter kontrollib keskmist punkti ja selle naabreid.
+
+Kui keskmine punkt on mõlemast naabrist liiga kaugel ning naabrid on üksteisele lähedal, eemaldatakse keskmine punkt.
+
+Valisin hüppe lävendiks 20 meetrit.
+
+Esimene ja viimane punkt säilitatakse. Filter töötab ka tühja ja lühikese rajaga.
+
+Vana filter jääb alles ning uus filter täiendab seda.
+
+Lisasin kümme automaattesti. Testide käivitamine õnnestus (BUILD SUCCESSFUL).

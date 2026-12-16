@@ -1,0 +1,15 @@
+KT10 – Ülesanne 3
+
+Lisasin faili StepEvidence.kt sammude lugemiseks.
+
+Sammulugejal on neli olekut: andur puudub, luba puudub, esimese väärtuse ootamine ja sammude lugemine.
+
+Anduri kuulaja eemaldatakse voo lõpetamisel.
+
+Kõnni tuvastamisel kasutatakse kahe vastu võetud punkti vahelist sammude arvu. Sammud on täiendav tõend, mitte ainus tingimus.
+
+Lisasin TrackingService'i ja ühendasin sammude lugemise kõnni otsusega.
+
+Lisasin üksteist automaattesti. Testide käivitamine õnnestus (BUILD SUCCESSFUL).
+
+Automaatne teenuse käivitamine ja sammude täielik taastamine pärast taaskäivitust vajavad veel täiendamist.

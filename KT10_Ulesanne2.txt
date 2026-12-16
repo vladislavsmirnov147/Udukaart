@@ -1,0 +1,13 @@
+KT10 – Ülesanne 2
+
+Parandasin failis BrokenTracking.kt neli õiguste ja asukoha viga.
+
+Taustaluba küsitakse eraldi pärast täpse asukoha loa saamist.
+
+Rakendus eristab esimest loa küsimist ja püsivat keeldumist. Loa küsimise info salvestatakse seadmesse.
+
+Kõnni tuvastamisel arvestatakse kõnni algust ja lõppu. Jooksmist ei loeta kõnniks.
+
+Vanad asukohapunktid jäetakse välja. Asukoha uuendamise intervall on viis sekundit ja kasutatakse kõrget täpsust.
+
+Lisasin kolm automaattesti. Testide käivitamine õnnestus (BUILD SUCCESSFUL).
