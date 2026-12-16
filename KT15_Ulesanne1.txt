@@ -1,0 +1,81 @@
+KT15 – Ülesanne 1
+
+1. Testide käivitamine
+
+Eraldi L15 näiteprojekti ei olnud. Kasutasin oma Udukaardi projekti.
+
+Käivitasin Gradle'i ülesande testDebugUnitTest.
+
+BUILD SUCCESSFUL in 28s.
+
+Testide koguarv: 292.
+Õnnestunud testid: 292.
+Ebaõnnestunud testid: 0.
+Vead: 0.
+Vahele jäetud testid: 0.
+
+2. Testipüramiid
+
+JVM-testid ilma Robolectricuta: 237 testi, 22 testiklassi.
+
+Robolectricu testid: 55 testi, 9 testiklassi.
+
+Compose'i kasutajaliidese testid: 0.
+
+JVM-testid moodustavad 81,2% ja Robolectricu testid 18,8% käivitatud testidest.
+
+Projektis on ka ExampleInstrumentedTest.kt ja MigrationTest.kt. Neid selle Gradle'i käsuga ei käivitatud.
+
+Testipüramiidis on kõige rohkem kiireid ja lihtsaid teste. Keerulisemaid liidese- ja seadmeteste on vähem.
+
+Jäätisekoonuse kujuline testimine oleks aeglasem ja raskemini hooldatav, sest suurem osa testidest sõltuks kasutajaliidesest.
+
+3. Kolm asja, mida JVM-testid ei kata
+
+TalkBacki tegelik kasutamine. JVM-test ei kontrolli päris ekraanilugeja kõnet ega kasutaja liikumist ekraanil.
+
+GPS-i ja sammulugeja tegelik töö. JVM-test kasutab etteantud andmeid ega mõõda päris seadme sensorite käitumist.
+
+Rakenduse tegelik käivituskiirus ja kerimise sujuvus. Need sõltuvad seadme jõudlusest, Androidist ja graafika renderdamisest.
+
+4. Compose'i kasutajaliidese testimine
+
+AlbumScreenTest.kt puudub minu projektis. Seetõttu selgitan selle tööpõhimõtet teooria põhjal.
+
+Compose'i testides otsitakse elemente semantika järgi, näiteks onNodeWithText ja onNodeWithContentDescription abil.
+
+Semantiline puu sisaldab ka infot, mida kasutab ekraanilugeja. Elemente ei pea otsima tehnilise ID järgi.
+
+testTag võib viidata sellele, et elemendil puudub kasutajale arusaadav semantiline kirjeldus. Mõnel juhul võib testTag siiski olla vajalik.
+
+Compose'i test võib JVM-il töötada kiiresti, sest ei ole vaja käivitada tervet emulaatorit. Tegelikku Compose'i testi kestust oma projektis ei mõõtnud.
+
+5. Lokaliseerimine
+
+@Config(qualifiers = "et-rEE") määrab testis eesti keele ja Eesti piirkonna.
+
+See võimaldab kontrollida eestikeelset teksti sõltumata arvuti keelest.
+
+FormattingTest.kt puudub minu projektis.
+
+Vene keeles kasutatakse arvu 21 puhul ainsuse vormi, näiteks 21 фотография. Arvuga 3 kasutatakse vormi 3 фотографии ja arvuga 5 vormi 5 фотографий.
+
+Tingimus if (n == 1) ei sobi vene keele mitmuse määramiseks, sest arv 21 vajab samuti ainsuse vormi.
+
+Selle vea leidmiseks peab test kontrollima ka arvu 21.
+
+Lokaat tuleb anda funktsioonile parameetrina, et test annaks erinevates arvutites sama tulemuse.
+
+Faili salvestamisel kasutatakse koordinaatide vormindamiseks Locale.US, et kümnendkoha eraldaja oleks alati punkt.
+
+6. LeakCanary
+
+LeakCanary aitab leida Androidi rakenduses mälulekkeid. See tuvastab objektid, mis jäävad mällu pärast seda, kui neid enam vaja ei ole.
+
+LeakCanary kasutatakse silumisehituses, sest mälu jälgimine ja analüüs tekitavad lisakoormust.
+
+7. Kokkuvõte
+
+Minu projektis on tugev JVM-testide ja Robolectricu testide kiht.
+
+Kõik 292 käivitatud testi läbisid kontrolli.
