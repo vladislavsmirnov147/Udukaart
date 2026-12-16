@@ -1,0 +1,65 @@
+KT7 – Ülesanne 3
+Hoia olek protsessi surma üle
+
+1. ViewModel
+
+Lõin faili SearchViewModel.kt. SearchViewModel saab konstruktoris kaks sõltuvust: StreetRepository ja SavedStateHandle.
+
+Otsingusõna hoitakse SavedStateHandle'is ning loetakse getStateFlow abil.
+
+Otsingusõna muutmisel salvestatakse uus väärtus SavedStateHandle'i.
+
+2. Otsing ja ekraani olek
+
+Kasutasin combine-operaatorit otsingusõna ja tänavate nimekirja ühendamiseks.
+
+Otsing toimub Tartu tänavate hulgas ning ei sõltu suur- ja väiketähtedest.
+
+SearchUiState on suletud hierarhia, millel on kaks olekut:
+
+- Empty – tühi otsing või tulemuste puudumine.
+- Found – leitud tänavad.
+
+uiState kasutab StateFlow'd, stateIn-i ja SharingStarted.WhileSubscribed(5000).
+
+3. ViewModeli tehas
+
+ViewModeli tehases kasutatakse createSavedStateHandle() funktsiooni.
+
+SearchViewModel ei sisalda viiteid Contextile ega NavControllerile.
+
+4. Kasutajaliides
+
+Lõin faili SearchScreen.kt.
+
+SearchScreen on olekuta ekraan, mis saab oleku ja kaks tagasikutset: onQueryChange ja onClearQuery.
+
+Olekute kuvamiseks kasutatakse ammendavat when-lauset ilma else-haruta.
+
+5. Navigatsioon
+
+Lisasin Navigation.kt faili sihtkoha SearchRoute ja alumisele navigatsiooniribale nupu Otsing.
+
+6. Eelvaated
+
+Kontrollisin kolme eelvaadet:
+
+- SearchEmptyPreview – tühi otsinguväli.
+- SearchNoResultsPreview – otsingusõna XYZ, tulemusi ei leitud.
+- SearchFoundPreview – otsingusõna tänav, leitud kolm tänavat: Riia tänav, Võru tänav ja Rüütli tänav.
+
+Kõik kolm eelvaadet kuvatakse korrektselt ilma ViewModelita.
+
+7. Otsingusõna taastamine
+
+Seadme pööramisel peab otsingusõna alles jääma.
+
+Pärast protsessi lõpetamist käsuga am kill peab SavedStateHandle võimaldama otsingusõna taastamist.
+
+Rakenduse eemaldamisel hiljutiste rakenduste nimekirjast ja uuesti avamisel peab otsinguväli olema tühi.
+
+8. Tulemus
+
+Projekti kompileerimine käsuga gradlew assembleDebug lõppes edukalt: BUILD SUCCESSFUL.
+
+Kõik kolm eelvaadet töötavad korrektselt.

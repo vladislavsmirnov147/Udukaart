@@ -1,6 +1,8 @@
 package com.example.udukaart
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -45,6 +47,9 @@ data class AlbumPhotoRoute(val photoId: Int)
 @Serializable
 object SurvivalRoute
 
+@Serializable
+object SearchRoute
+
 @Composable
 fun UdukaartNavigation(
     modifier: Modifier = Modifier,
@@ -53,56 +58,6 @@ fun UdukaartNavigation(
     val navController = rememberNavController()
 
     Column(modifier = modifier) {
-        Row {
-            Button(
-                onClick = {
-                    navController.navigate(MapGraph) {
-                        popUpTo(
-                            navController.graph.findStartDestination().id
-                        ) {
-                            saveState = true
-                        }
-                        launchSingleTop = true
-                        restoreState = true
-                    }
-                }
-            ) {
-                Text("Kaart")
-            }
-
-            Button(
-                onClick = {
-                    navController.navigate(AlbumGraph) {
-                        popUpTo(
-                            navController.graph.findStartDestination().id
-                        ) {
-                            saveState = true
-                        }
-                        launchSingleTop = true
-                        restoreState = true
-                    }
-                }
-            ) {
-                Text("Album")
-            }
-
-            Button(
-                onClick = {
-                    navController.navigate(SurvivalRoute) {
-                        popUpTo(
-                            navController.graph.findStartDestination().id
-                        ) {
-                            saveState = true
-                        }
-                        launchSingleTop = true
-                        restoreState = true
-                    }
-                }
-            ) {
-                Text("Ellujäämine")
-            }
-        }
-
         NavHost(
             navController = navController,
             startDestination = MapGraph,
@@ -241,6 +196,80 @@ fun UdukaartNavigation(
 
             composable<SurvivalRoute> {
                 BrokenLifecycleScreen()
+            }
+
+            composable<SearchRoute> {
+                SearchRouteContent()
+            }
+        }
+
+        Row(
+            modifier = Modifier.horizontalScroll(
+                rememberScrollState()
+            )
+        ) {
+            Button(
+                onClick = {
+                    navController.navigate(MapGraph) {
+                        popUpTo(
+                            navController.graph.findStartDestination().id
+                        ) {
+                            saveState = true
+                        }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                }
+            ) {
+                Text("Kaart")
+            }
+
+            Button(
+                onClick = {
+                    navController.navigate(AlbumGraph) {
+                        popUpTo(
+                            navController.graph.findStartDestination().id
+                        ) {
+                            saveState = true
+                        }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                }
+            ) {
+                Text("Album")
+            }
+
+            Button(
+                onClick = {
+                    navController.navigate(SurvivalRoute) {
+                        popUpTo(
+                            navController.graph.findStartDestination().id
+                        ) {
+                            saveState = true
+                        }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                }
+            ) {
+                Text("Ellujäämine")
+            }
+
+            Button(
+                onClick = {
+                    navController.navigate(SearchRoute) {
+                        popUpTo(
+                            navController.graph.findStartDestination().id
+                        ) {
+                            saveState = true
+                        }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                }
+            ) {
+                Text("Otsing")
             }
         }
     }
