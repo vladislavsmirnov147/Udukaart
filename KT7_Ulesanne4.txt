@@ -1,0 +1,66 @@
+KT7 – Ülesanne 4
+Tee Udukaardist jagamise sihtmärk
+
+1. Manifest
+
+Lisasin AndroidManifest.xml faili MainActivity juurde intent-filter'i, mis sisaldab ACTION_SEND tegevust, DEFAULT kategooriat ja MIME-tüüpi text/plain.
+
+Filter võimaldab Udukaardil olla kaudse kavatsuse sihtmärk. Android leiab sobivad rakendused tegevuse ja andmetüübi järgi.
+
+2. Jagatud teksti vastuvõtmine
+
+Lõin faili ShareTarget.kt ja funktsiooni readSharedText.
+
+Funktsioon kontrollib kavatsuse tegevust ja andmetüüpi. Jagatud tekst loetakse EXTRA_TEXT väljalt, mitte andmete URI-st.
+
+3. Elutsükkel
+
+MainActivity käsitleb saabuvat kavatsust nii onCreate kui ka onNewIntent meetodis.
+
+Lisasin manifesti singleTop käivitusrežiimi.
+
+Kui luuakse uus MainActivity eksemplar, töödeldakse kavatsust onCreate meetodis. Kui MainActivity on juba pinu tipus, töödeldakse uut kavatsust onNewIntent meetodis.
+
+4. Teksti säilitamine
+
+onNewIntent meetodis kasutatakse setIntent funktsiooni, et uuendada tegevuse praegust kavatsust.
+
+Pärast seadme pööramist loetakse tekst uuesti kavatsusest.
+
+Ilma setIntent funktsioonita võiks ekraan pärast pööramist näidata eelmist jagatud teksti või tühja olekut.
+
+5. Pikk ja tühi tekst
+
+Puuduva, tühja või ainult tühikutest koosneva teksti korral kuvatakse teade „Jagatud teksti ei ole.“
+
+Seda kontrollitakse ShareTarget.kt failis.
+
+Pikka teksti ei lühendata. MainActivity.kt failis on teksti kuvamiseks piiratud kõrgusega keritav ala.
+
+6. Kavatsused
+
+Lõin faili IntentsScreen.kt ning lisasin Navigation.kt faili sihtkoha IntentsRoute ja vahekaardi Kavatsused.
+
+Nupp Jaga edenemist avab Androidi jagamislehe.
+
+Jagatav tekst koostatakse Tartu tänavate näidisandmete põhjal.
+
+7. Jagamise eeldatav käitumine
+
+Teisest rakendusest teksti jagamisel ja Udukaardi uue eksemplari loomisel jõuab kavatsus onCreate meetodisse.
+
+Udukaardist enda rakendusse jagamisel peab kavatsus jõudma onNewIntent meetodisse, kui MainActivity on pinu tipus.
+
+Pärast pööramist peab saadud tekst alles jääma.
+
+8. Jagamisleht
+
+Androidi jagamisleht kuvab rakendused, mis toetavad ACTION_SEND tegevust ja text/plain andmetüüpi.
+
+Sobivate rakenduste hulgas võivad olla näiteks sõnumi-, e-posti- ja märkmerakendused. Täpne nimekiri sõltub seadmesse paigaldatud rakendustest.
+
+Sihtmärgi valib kasutaja.
+
+9. Tulemus
+
+Projekti kompileerimine käsuga gradlew assembleDebug lõppes edukalt: BUILD SUCCESSFUL.

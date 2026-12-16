@@ -50,6 +50,9 @@ object SurvivalRoute
 @Serializable
 object SearchRoute
 
+@Serializable
+object IntentsRoute
+
 @Composable
 fun UdukaartNavigation(
     modifier: Modifier = Modifier,
@@ -201,6 +204,10 @@ fun UdukaartNavigation(
             composable<SearchRoute> {
                 SearchRouteContent()
             }
+
+            composable<IntentsRoute> {
+                IntentsScreen()
+            }
         }
 
         Row(
@@ -270,6 +277,22 @@ fun UdukaartNavigation(
                 }
             ) {
                 Text("Otsing")
+            }
+
+            Button(
+                onClick = {
+                    navController.navigate(IntentsRoute) {
+                        popUpTo(
+                            navController.graph.findStartDestination().id
+                        ) {
+                            saveState = true
+                        }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                }
+            ) {
+                Text("Kavatsused")
             }
         }
     }
