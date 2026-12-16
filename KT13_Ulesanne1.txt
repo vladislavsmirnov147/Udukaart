@@ -1,0 +1,75 @@
+KT13 – Ülesanne 1
+
+Jälgi fotot päästikust albumini
+
+Foto suurus ja mälukasutus
+
+12 MP foto mõõtmed on 4000 × 3000 pikslit.
+
+JPEG-faili suurus on tavaliselt 2–4 MB.
+
+ARGB_8888 formaadis võtab üks piksel mälus 4 baiti.
+
+4000 × 3000 × 4 = 48 000 000 baiti ehk 48 MB.
+
+Kui JPEG-faili suurus on 3 MB, võtab dekodeeritud pilt mälus 16 korda rohkem ruumi.
+
+300 × 300 piksliga pisipilt võtab mälus:
+
+300 × 300 × 4 = 360 000 baiti ehk 0,36 MB.
+
+Selline pisipilt võtab mälus umbes 133 korda vähem ruumi kui täissuuruses foto.
+
+inSampleSize
+
+inSampleSize võimaldab vähendada pilti juba dekodeerimise ajal.
+
+Kasutatakse kahe astmeid: 1, 2, 4, 8, 16 jne.
+
+BitmapFactory kasutab vähendamisel kahe astmeid. Kõigepealt loetakse pildi mõõtmed ilma piksleid mällu laadimata. Seejärel valitakse sobiv vähendustegur.
+
+Nii ei ole vaja kõigepealt tervet suurt pilti mällu laadida.
+
+Foto salvestamise järjekord
+
+Loengumaterjali põhjal kirjeldan foto salvestamise protsessi viie sammuna:
+
+1. Kaamerarakendus kirjutab foto rakenduse määratud faili.
+2. Määratakse foto tegemise aeg ja teadaolev asukoht.
+3. Fotofailist eemaldatakse GPS-metaandmed.
+4. Luuakse vähendatud pisipilt.
+5. Foto andmed salvestatakse andmebaasi ja foto kuvatakse albumis.
+
+Privaatsus
+
+Foto asukohta hoitakse rakenduse andmebaasis, mitte foto EXIF-metaandmetes.
+
+See vähendab võimalust, et foto jagamisel avaldatakse kasutaja täpne asukoht.
+
+FileProvider
+
+Kaamerarakendusele antakse content:// aadress.
+
+FileProvider võimaldab teisele rakendusele anda ajutise ligipääsu konkreetsele failile.
+
+file:// aadress ei anna teisele rakendusele vajalikku ligipääsu rakenduse privaatsele failile ning selle jagamine võib põhjustada FileUriExposedException vea.
+
+ON DELETE SET NULL
+
+Kui foto on seotud tänavaga ja tänav kustutatakse, määratakse foto streetId väärtuseks null.
+
+Foto kirje jääb alles, kuid seos tänavaga eemaldatakse.
+
+Seda kontrolliv test peab pärast tänava kustutamist veenduma, et foto on endiselt andmebaasis ja streetId on null.
+
+CASCADE korral kustutataks koos tänavaga ka sellega seotud foto andmebaasikirje. Fotofail võib seejuures kettale alles jääda.
+
+Migratsioon
+
+MIGRATION_1_2 võimaldab uuendada andmebaasi struktuuri ilma olemasolevaid andmeid kaotamata.
+
+Ilma vajaliku migratsioonita ei saa Room vana andmebaasi uue versiooniga avada.
+
+fallbackToDestructiveMigration korral luuakse andmebaas uuesti ning olemasolevad andmed võivad kaduda.
+
+Udukaardi puhul tähendaks see ka avatud teelõikude ja kaardi ajaloo kaotamist.
