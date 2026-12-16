@@ -1,0 +1,42 @@
+KT9 – Ülesanne 1. Jälgi päringut kuni andmebaasini
+
+Käivitasin Gradle'i ülesande testDebugUnitTest.
+
+Testide tulemused:
+
+BrokenPersistenceTest – 4 testi, 4,879 sekundit.
+ExampleUnitTest – 1 test, 0 sekundit.
+SpatialIndexTest – 7 testi, 1,801 sekundit.
+StreetRepositoryTest – 6 testi, 0,035 sekundit.
+
+Kokku 18 testi, 0 viga.
+Testide salvestatud koguaeg oli 6,715 sekundit.
+Gradle'i käivitamine kestis 816 ms, sest kasutati eelmise käivitamise tulemusi.
+
+Tutvusin loengu ja kontrolltöö materjalidega.
+
+OverpassApiTest kasutab MockWebServerit, mis võimaldab testida võrgupäringuid ilma päris võrguühenduseta.
+
+Network.kt koostab Overpass QL päringu. Päring saadetakse tekstina POST-päringu kehas, mitte JSON-ina.
+
+Andmete liikumine:
+
+OverpassApi → DTO → importNetwork → CityRepository → WayDao ja SegmentDao.
+
+DTO kirjeldab serverist saadud andmeid.
+
+importNetwork jätab välja vigase kujuga tee, võrku mittekuuluva tee ja tee, mille ükski lõik ei ole linnas.
+
+Nimeta tee jääb võrku alles, kuid ei moodusta nimega tänavat.
+
+CityRepository korraldab andmete allalaadimist ja salvestamist. Iga linna osa salvestatakse ühe tehinguga.
+
+Ekraan saab andmed Roomi andmebaasi voost, mitte otse võrgust.
+
+Seadistus ignoreUnknownKeys = true võimaldab JSON-i lugemisel tundmatuid välju ignoreerida.
+
+L09 näiteprojekt ei olnud kättesaadav. Seetõttu tegin analüüsi loengu ja kontrolltöö materjalide põhjal. Täpseid koodiridu, isInNetwork tingimusi, päringute arvu ning näiteprojekti 54 testi tulemusi ei saanud kontrollida.
+
+Selles ülesandes ma rakenduse koodi ei muutnud.
+
+Minu projekti testide tulemus: BUILD SUCCESSFUL.
