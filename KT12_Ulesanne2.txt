@@ -1,0 +1,53 @@
+KT12 – Ülesanne 2
+
+Paranda viis turbeviga
+
+Parandasin faili BrokenSecurity.kt ja lisasin faili BrokenSecurityTest.kt.
+
+1. Kasutaja nõusolek
+
+Enne parandust loeti vastamata küsimust nõusolekuks. Pärast parandust toimub varundamine ainult siis, kui kasutaja on andnud selge nõusoleku.
+
+2. Toorpunktide varundamine
+
+Enne parandust saadeti pilve avatud osad ja toorpunktid.
+
+Kogus points olid väljad lat, lon, accuracy ja time.
+
+Pärast parandust saadetakse pilve ainult kogu spans järgmiste väljadega: wayId, seq, fromM, toM ja openedAtMillis.
+
+Toorpunktid jäävad seadmesse.
+
+3. Pooleli varundamine
+
+Enne parandust võis varundamine pärast väljalülitamist jätkuda.
+
+Pärast parandust kontrollitakse nõusolekut enne ja pärast iga kirjutamist. Pooleli oleva kirjutamise lõppemisel kustutatakse pilves olevad andmed.
+
+Kasutasin Mutex-it, et vältida varundamise ja kustutamise samaaegset töötamist.
+
+4. Logide privaatsus
+
+Enne parandust sisaldas logirida Log.d(TAG, "varundatud: $summary") kasutaja avatud lõigu andmeid ja aega.
+
+Pärast parandust kirjutatakse logisse ainult teade varundamise lõpetamise kohta.
+
+5. Varundamise väljalülitamine
+
+Enne parandust muudeti ainult kasutaja nõusolekut. Pilves olevad dokumendid jäid alles.
+
+Pärast parandust kustutatakse ka kasutaja pilves olev koopia.
+
+Testimine
+
+Lisasin seitse automaattesti.
+
+Testides kontrollisin kasutaja nõusolekut, pilve saadetavaid välju, pooleli varundamist, logide privaatsust, pilvekoopia kustutamist, konto puudumist ja varundamise uuesti lubamist.
+
+Lubatud varundamise korral jõudis pilve 2 avatud osa ja 0 toorpunkti.
+
+Pooleli varundamise väljalülitamisel alustati ainult ühte kirjutamist ning lõpuks jäi pilve 0 dokumenti.
+
+Nõusoleku ja toorpunktide vead leidsin koodi lugedes. Pooleli varundamise, logide ja kustutamise kontrollimiseks kasutasin automaatteste.
+
+Testide käivitamine õnnestus (BUILD SUCCESSFUL).
