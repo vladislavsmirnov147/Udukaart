@@ -53,7 +53,11 @@ data class SegmentEntity(
     @PrimaryKey val id: Long,
     val wayId: Long,
     val lengthMeters: Double,
-    val district: String? = null
+    val district: String? = null,
+    val startLat: Double? = null,
+    val startLon: Double? = null,
+    val endLat: Double? = null,
+    val endLon: Double? = null
 )
 
 @Entity(
@@ -115,6 +119,7 @@ data class CityStorageRow(
 
 @Dao
 interface NetworkDao {
+
     @Insert
     suspend fun insertCity(city: CityEntity)
 
@@ -126,6 +131,20 @@ interface NetworkDao {
 
     @Insert
     suspend fun insertOpenedSpan(span: OpenedSpanEntity)
+
+    @Query("SELECT * FROM segments")
+    suspend fun allSegments(): List<SegmentEntity>
+
+    @Query("SELECT * FROM segments WHERE id IN (:ids)")
+    suspend fun segmentsByIds(
+        ids: List<Long>
+    ): List<SegmentEntity>
+
+    @Query("DELETE FROM segments WHERE id = :segmentId")
+    suspend fun deleteSegment(segmentId: Long): Int
+
+    @Query("SELECT COUNT(*) FROM segments")
+    suspend fun segmentCount(): Int
 
     @Query(
         """SELECT c.id AS cityId,
@@ -152,6 +171,7 @@ interface NetworkDao {
 
 @Dao
 interface PointDao {
+
     @Insert
     suspend fun insertPoint(point: PointEntity)
 
@@ -173,15 +193,18 @@ interface PointDao {
         WayEntity::class,
         SegmentEntity::class,
         OpenedSpanEntity::class,
-        PointEntity::class
+        PointEntity::class,
+        SpatialIndexEntity::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = true
 )
 abstract class UdukaartDatabase : RoomDatabase() {
+
     abstract fun networkDao(): NetworkDao
     abstract fun brokenStatsDao(): BrokenStatsDao
     abstract fun pointDao(): PointDao
+    abstract fun spatialIndexDao(): SpatialIndexDao
 
     companion object {
         fun create(context: Context): UdukaartDatabase {
@@ -190,7 +213,10 @@ abstract class UdukaartDatabase : RoomDatabase() {
                 UdukaartDatabase::class.java,
                 "udukaart.db"
             )
-                .addMigrations(MIGRATION_1_2)
+                .addMigrations(
+                    MIGRATION_1_2,
+                    MIGRATION_2_3
+                )
                 .build()
         }
     }

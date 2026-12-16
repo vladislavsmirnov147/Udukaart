@@ -6,13 +6,56 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 val MIGRATION_1_2 = object : Migration(1, 2) {
 
     override fun migrate(db: SupportSQLiteDatabase) {
-        db.execSQL(
-            "ALTER TABLE points ADD COLUMN bearing REAL"
-        )
+        db.execSQL("ALTER TABLE points ADD COLUMN bearing REAL")
 
         db.execSQL(
             "CREATE INDEX IF NOT EXISTS index_points_timeMillis_bearing " +
                     "ON points (timeMillis, bearing)"
+        )
+    }
+}
+
+val MIGRATION_2_3 = object : Migration(2, 3) {
+
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE segments ADD COLUMN startLat REAL")
+        db.execSQL("ALTER TABLE segments ADD COLUMN startLon REAL")
+        db.execSQL("ALTER TABLE segments ADD COLUMN endLat REAL")
+        db.execSQL("ALTER TABLE segments ADD COLUMN endLon REAL")
+
+        db.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS spatial_index (
+                segmentId INTEGER NOT NULL,
+                minLat REAL NOT NULL,
+                maxLat REAL NOT NULL,
+                minLon REAL NOT NULL,
+                maxLon REAL NOT NULL,
+                PRIMARY KEY(segmentId),
+                FOREIGN KEY(segmentId) REFERENCES segments(id)
+                ON UPDATE NO ACTION ON DELETE CASCADE
+            )
+            """.trimIndent()
+        )
+
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS index_spatial_index_minLat " +
+                    "ON spatial_index (minLat)"
+        )
+
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS index_spatial_index_maxLat " +
+                    "ON spatial_index (maxLat)"
+        )
+
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS index_spatial_index_minLon " +
+                    "ON spatial_index (minLon)"
+        )
+
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS index_spatial_index_maxLon " +
+                    "ON spatial_index (maxLon)"
         )
     }
 }

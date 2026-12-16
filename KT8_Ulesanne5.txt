@@ -1,0 +1,35 @@
+KT8 – Ülesanne 5. Ruumiline indeks ja lähedusotsing
+
+Lõin failid SpatialIndex.kt ja SpatialIndexTest.kt.
+
+Lisasin andmebaasi ruumilise indeksi tabeli, mis sisaldab ainult lõigu ID-d ja nelja indekseeritud piiri.
+
+Registreerisin uue tabeli ja DAO andmebaasis. Muutsin andmebaasi versiooni 2-lt 3-le ja lisasin migratsiooni.
+
+Lõin funktsiooni, mis arvutab lõigu ümbritseva ristküliku. Otsinguruut arvutatakse meetrites määratud lävendi järgi. Meetrite teisendamine kraadideks toimub eraldi funktsioonides.
+
+Lõigu lisamine mõlemasse tabelisse toimub ühe tehinguga. Lõigu kustutamisel eemaldatakse seotud indeksirida CASCADE reegli abil.
+
+Kandidaatide otsing kasutab ainult piiride võrdlemist. Täpsem kaugus arvutatakse ainult leitud kandidaatidele.
+
+Lisasin seitse testi, mis kontrollivad ristküliku arvutamist, meetrite teisendamist, otsinguruutu, kaugete lõikude välistamist, tabelite kooskõla, kauguse arvutamist ja otsingu kiirust.
+
+Kiiruse mõõtmise tulemused:
+
+Lõikude arv: 10 000
+Otsingu lävend: 100 m
+Kandidaatide arv: 6
+Leitud lõikude arv: 6
+Naiivne otsing: 14,67724 ms
+Indeksiga otsing: 1,7985 ms
+Kiiruse erinevus: 8,16 korda
+
+Mõlemat otsingut mõõtsin sama näidisandmestikuga. Tulemused põhinevad viie otsingu keskmisel ajal.
+
+Mõlemad otsingud andsid sama tulemuse, kuid indeksiga otsing oli kiirem.
+
+Kõik testid läbiti edukalt ilma emulaatorita.
+
+Migratsiooni versioonilt 2 versioonile 3 olemasoleva andmebaasiga eraldi ei testitud. Vanad koordinaatideta lõigud ruumilises otsingus ei osale.
+
+Lõpptulemus: BUILD SUCCESSFUL.
