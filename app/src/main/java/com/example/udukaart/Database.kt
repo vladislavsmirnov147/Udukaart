@@ -49,7 +49,10 @@ data class WayEntity(
             onDelete = ForeignKey.CASCADE
         )
     ],
-    indices = [Index("wayId")]
+    indices = [
+        Index("wayId"),
+        Index(value = ["startLat", "startLon"])
+    ]
 )
 data class SegmentEntity(
     @PrimaryKey val id: Long,
@@ -161,6 +164,37 @@ interface NetworkDao {
     suspend fun segmentCount(): Int
 
     @Query(
+        """
+        SELECT COALESCE(MAX(lengthMeters), 0.0)
+        FROM segments
+        WHERE startLat IS NOT NULL
+        AND startLon IS NOT NULL
+        AND endLat IS NOT NULL
+        AND endLon IS NOT NULL
+        """
+    )
+    suspend fun longestViewportSegment(): Double
+
+    @Query(
+        """
+        SELECT * FROM segments
+        WHERE startLat BETWEEN :minLat AND :maxLat
+        AND startLon BETWEEN :minLon AND :maxLon
+        """
+    )
+    suspend fun viewportSegments(
+        minLat: Double,
+        maxLat: Double,
+        minLon: Double,
+        maxLon: Double
+    ): List<SegmentEntity>
+
+    @Insert
+    suspend fun insertViewportSegments(
+        segments: List<SegmentEntity>
+    )
+
+    @Query(
         """SELECT c.id AS cityId,
                   c.name AS cityName,
                   COUNT(DISTINCT s.id) AS segmentCount,
@@ -255,7 +289,7 @@ interface CityDownloadDao {
         DownloadedTile::class,
         DownloadedStreet::class
     ],
-    version = 5,
+    version = 6,
     exportSchema = true
 )
 abstract class UdukaartDatabase : RoomDatabase() {
@@ -277,7 +311,8 @@ abstract class UdukaartDatabase : RoomDatabase() {
                     MIGRATION_1_2,
                     MIGRATION_2_3,
                     MIGRATION_3_4,
-                    MIGRATION_4_5
+                    MIGRATION_4_5,
+                    MIGRATION_5_6
                 )
                 .build()
         }
