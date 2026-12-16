@@ -1,0 +1,53 @@
+KT6 – Ülesanne 7
+Teine teostus ja test
+
+Täiendasin StreetRepository liidest meetodiga streetById(id: Long), mis võimaldab leida tänava ID järgi.
+
+StreetRepository liidesel on kolm teostust:
+
+FakeStreetRepository – tagastab demonstratsiooniandmed.
+
+EmptyStreetRepository – tagastab tühja tänavate loendi ja iga ID korral null-i.
+
+FailingStreetRepository – mõlemad meetodid viskavad IllegalStateException erindi.
+
+Lõin testifaili StreetRepositoryTest.kt kaustas app/src/test/java/com/example/udukaart.
+
+Fail asub testide kaustas, sest tegemist on kohalike ühiktestidega, mis ei vaja Androidi emulaatorit.
+
+Kirjutasin kuus testi:
+
+1. emptyRepositoryReturnsNullForAnyId – kontrollib streetById meetodiga, et tühi allikas tagastab null-i.
+
+2. emptyRepositoryReturnsEmptyStreetList – kontrollib streets meetodiga, et tänavate loend on tühi.
+
+3. failingRepositoryThrowsExceptionForStreetId – kontrollib streetById meetodiga erindi tüüpi ja veateadet.
+
+4. failingRepositoryThrowsExceptionForStreetList – kontrollib streets meetodiga erindi tüüpi ja veateadet.
+
+5. fakeRepositoryReturnsKuuniForIdTwo – kontrollib streetById meetodiga, et ID 2 tagastab tänava Küüni.
+
+6. fakeRepositoryReturnsNullForUnknownId – kontrollib streetById meetodiga, et tundmatu ID tagastab null-i.
+
+Kõik testid kasutavad StreetRepository liidese meetodeid ega vaja teostuse sisemisi meetodeid.
+
+Kui FailingStreetRepository tagastaks erindi asemel null-i, siis erindi test ebaõnnestuks.
+
+runBlocking võimaldab testides kutsuda suspend-funktsioone ja oodata nende lõpetamist.
+
+Testid kontrollivad repositooriumi käitumist, kuid ei kontrolli kasutajaliidest, navigeerimist ega päris andmebaasi.
+
+Loengus 8 saab FakeStreetRepository asendada päris andmebaasi kasutava teostusega. StreetRepository liides ja olemasolevad testid võivad jääda samaks. Uue teostuse jaoks saab lisada eraldi testid.
+
+Käivitasin testid käsuga testDebugUnitTest.
+
+Testimise tulemused:
+
+StreetRepositoryTest: 6 testi.
+ExampleUnitTest: 1 test.
+Kokku: 7 testi.
+Ebaõnnestunud: 0.
+Vahele jäetud: 0.
+Õnnestunud: 100%.
+
+Tulemus: BUILD SUCCESSFUL.
