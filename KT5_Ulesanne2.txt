@@ -1,0 +1,49 @@
+KT5 – Ülesanne 2
+
+Paranda viis paigutuse- ja teemaviga
+
+Leitud vead ja parandused
+
+1. CityCardi ümber oli värvimata äär. Muutsin background ja padding järjekorda. Nüüd katab taust kogu kaardi.
+
+2. Tumedas eelvaates jäi kaart heledaks. Asendasin kindlad värvid ja fondisuuruse MaterialTheme värvide ja tekstistiilidega.
+
+3. StreetScreeni esimene tänav jäi ülemise riba alla. Kasutasin Scaffoldi innerPadding väärtust.
+
+4. LazyColumni padding piiras kerimisala. Asendasin selle contentPadding parameetriga.
+
+5. PhotoListi elementidel puudus püsiv identiteet. Lisasin key = { it.id }.
+
+Selgitused
+
+1. Miks padding enne ja pärast background annab erineva tulemuse?
+
+Kui padding on enne backgroundi, jääb täidis taustast väljapoole. Kui background on enne paddingut, katab taust ka täidise ala.
+
+2. Miks surface ja onSurface on paar?
+
+Surface määrab pinna taustavärvi ja onSurface sellel pinnal oleva teksti värvi. Need sobivad kokku nii heledas kui ka tumedas teemas.
+
+3. Miks tekstistiil valitakse rolli järgi, mitte suuruse järgi?
+
+Tekstistiil sõltub teksti ülesandest. Pealkirja jaoks kasutasin titleMedium ja tavalise teksti jaoks bodyMedium. Nii jääb kujundus ühtlane.
+
+4. Mille poolest erinevad contentPadding ja padding?
+
+Padding vähendab kogu nimekirja kerimisala. ContentPadding lisab täidise nimekirja sisule. Nii saab sisu kerida ülemise riba alt läbi.
+
+5. Mis juhtub ilma key-ta, kui nimekiri ümber järjestatakse?
+
+Ilma key-ta võib elemendi olek või animatsioon sattuda valele reale. Püsiv ID aitab Compose'il elementi õigesti tuvastada.
+
+6. Milline viga oleks päris rakenduses kõige märkamatum?
+
+Minu arvates oleks kõige märkamatum key puudumine, sest tavalises nimekirjas ei pruugi seda viga kohe näha. Probleem võib tekkida elementide ümberjärjestamisel.
+
+Kontrollimine
+
+Kontrollisin nelja eelvaadet. Hele ja tume kaart kuvatakse õigesti. Esimene tänav on nähtav ning fotode nimekiri kuvatakse korrektselt.
+
+Kerimist ja elementide ümberjärjestamist seadmes eraldi ei testinud.
+
+Kuna L05 näiteprojekt puudus, lisasin vajalikud Street ja PhotoItem andmeklassid faili BrokenScreen.kt.
