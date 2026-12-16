@@ -1,0 +1,57 @@
+KT6 – Ülesanne 1
+
+Jälgi väärtust läbi kihtide
+
+Andmete liikumine rakenduses:
+
+StreetRepository → MapViewModel → MapRoute → MapScreen
+
+1. StreetRepository
+
+Tänavate näidisandmed tulevad FakeStreetRepository kaudu. StreetRepository määrab, kuidas andmeid küsitakse. Kasutajaliides ei pea teadma, kust andmed tegelikult tulevad.
+
+2. MapViewModel
+
+MapViewModel saab vajalikud sõltuvused konstruktoris ja valmistab andmed ekraani jaoks ette. Ekraani olek edastatakse StateFlow kaudu.
+
+Avastatud protsent arvutatakse MapUiState-is:
+
+Avastatud protsent = läbitud meetrid / kõik meetrid × 100.
+
+Protsent arvutatakse MapUiState-is, sest see on ekraanil kuvatav tuletatud väärtus. MapScreen peab ainult andmeid kuvama ja Data.kt peab tegelema andmetega.
+
+3. MapRoute
+
+MapRoute ühendab ViewModel-i ja MapScreen-i. Ta kogub olekut collectAsStateWithLifecycle abil ning annab ekraanile vajalikud väärtused ja tagasikutsed.
+
+Marsruudikiht ühendab ka ekraani navigeerimisega.
+
+4. MapScreen
+
+MapScreen on olekuta ekraan, mis saab andmed ja tagasikutsed parameetritena. Ta ei tunne ViewModel-i ega NavController-it.
+
+5. AppContainer
+
+AppContainer määrab, millist repositooriumi teostust rakendus kasutab.
+
+Kui FakeStreetRepository asendada päris andmeallikaga, tuleb muuta AppContainer.kt faili ja lisada uus repositooriumi teostus.
+
+MapViewModel, MapRoute ja MapScreen ei pea muutuma, kui repositooriumi liides jääb samaks.
+
+ViewModel-i vajalikud sõltuvused antakse talle tehase kaudu AppContainer-ist.
+
+6. Impordid ja sõltuvused
+
+Data.kt ei sisalda Compose'i importe. Andmekiht ei sõltu kasutajaliidesest.
+
+MapViewModel kasutab andmekihi liideseid ja valmistab ette ekraani oleku.
+
+Sõltuvused liiguvad kasutajaliidesest andmete poole, mitte vastupidi.
+
+7. Eelvaated
+
+MapScreen-i saab eelvaadata näidisandmetega, sest ta ei vaja ViewModel-i ega NavController-it.
+
+MapRoute vajab töötavat ViewModel-i ja rakenduse sõltuvusi, mistõttu eelvaated kutsuvad MapScreen-i otse.
+
+Tartu täpset avastatud protsenti, sõltuvuste täpseid nimetusi, AppContainer-i konkreetseid koodiridu ja eelvaadete arvu ei saanud näiteprojekti põhjal kontrollida.
