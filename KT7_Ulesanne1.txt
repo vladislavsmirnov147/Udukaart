@@ -1,0 +1,59 @@
+KT7 – Ülesanne 1
+Jälgi elutsüklit ja oleku ellujäämist
+
+1. Seadme pööramine
+
+Seadme pööramisel luuakse Activity uuesti. remember-loendur läheb nulli, kuid rememberSaveable-loendur ja märkus jäävad alles.
+
+Oodatav elutsükli sündmuste järjekord:
+
+ON_PAUSE
+ON_STOP
+ON_DESTROY
+ON_CREATE
+ON_START
+ON_RESUME
+
+Vana Activity hävitatakse ja luuakse uus Activity.
+
+2. Protsessi surm
+
+Kui rakendus on taustal, saab protsessi lõpetada käsuga:
+
+adb shell am kill com.example.udukaart
+
+Protsessi lõpetamisel ei ole onDestroy väljakutse garanteeritud.
+
+Rakenduse taastamisel luuakse uus protsess, Application, Activity ja ViewModel.
+
+remember-olek ja ViewModeli tavalised väljad kaovad. rememberSaveable ja SavedStateHandle võimaldavad salvestatud olekut taastada.
+
+Märkus jääb alles, kui see on salvestatud rememberSaveable abil.
+
+3. Valitud foto
+
+L07 näiteprojektis peab valitud foto ID olema salvestatud taastatavasse olekusse. SavedStateHandle võimaldab ID taastada ka siis, kui vana MapViewModel on kadunud.
+
+4. Keele vahetamine
+
+Keele vahetamisel luuakse Activity uuesti ja valitakse sobivad keeleressursid.
+
+Eestikeelsed tekstid tulevad failist values/strings.xml ja ingliskeelsed tekstid failist values-en/strings.xml.
+
+Soomekeelse seadme korral kasutatakse vaikimisi ressursse, kui soomekeelne tõlge puudub.
+
+Salvestatud olek ei pea keele vahetamisel kaduma.
+
+5. MainActivity.kt
+
+Puhta käivituse ja taastamise eristamiseks kasutatakse tingimust savedInstanceState == null.
+
+Puhta käivituse korral on savedInstanceState null. Pärast pööramist või protsessi surmast taastamist on see tavaliselt olemas.
+
+Minu projektis logib MainActivity elutsükli sündmusi sildiga Udukaart, kuid eraldi puhta käivituse ja taastamise kontroll puudub.
+
+Järeldus
+
+remember sobib ajutise oleku hoidmiseks. rememberSaveable ja SavedStateHandle sobivad taastatava ekraanioleku hoidmiseks. ViewModel elab üle konfiguratsioonimuutuse, kuid mitte protsessi surma.
+
+Kirjeldatud tulemused põhinevad L07 õppematerjalil ja olemasoleva projekti koodil.
