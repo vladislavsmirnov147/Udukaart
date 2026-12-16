@@ -1,0 +1,36 @@
+KT8 – Ülesanne 1. Jälgi arvu andmebaasist ekraanile
+
+Avastatud tänavate osakaalu arvutatakse andmebaasi SQL-päringuga.
+
+Lugeja arvutatakse tabelitest opened_spans, segments, ways ja cities. Avatud meetrite arv saadakse avatud osade pikkuste summana.
+
+Nimetaja arvutatakse tabelitest segments, ways ja cities. See näitab linna arvestatavate teelõikude kogupikkust. Tingimus counted = 1 jätab arvestusest välja teed, mida ei loeta avastatava võrgu hulka.
+
+Osakaal arvutatakse avatud meetrite ja kõigi arvestatavate meetrite suhtena protsentides. Protsenti ei salvestata eraldi andmebaasi veergu.
+
+Andmete liikumine:
+
+StreetDao.coverage → AppContainer → MapViewModel → MapUiState → CoverageHeader
+
+AppContainer annab päringu otse MapViewModelile. Osakaalu arvutamine ei käi RoomStreetRepository kaudu.
+
+Päring tagastab Flow, mistõttu andmebaasi muutmisel jõuab uus tulemus automaatselt ekraanile.
+
+Loengus 8 muutuvad MapViewModel ja MapUiState. MapScreen jääb samaks, sest ekraan kuvab talle antud olekut ega pea teadma, kust andmed tulevad.
+
+Andmebaasi testi eesmärk on võrrelda osakaalu enne ja pärast uue avatud osa salvestamist. Pärast kirjutamist peab Flow andma uue väärtuse.
+
+Käivitasin oma Udukaart projektis käsu testDebugUnitTest.
+
+Testide tulemused:
+- Teste kokku: 7
+- StreetRepositoryTest: 6
+- ExampleUnitTest: 1
+- Ebaõnnestunud teste: 0
+- Vahele jäetud teste: 0
+- Testide kestus: 0,756 sekundit
+- Edukus: 100%
+
+BUILD SUCCESSFUL
+
+L08 näiteprojekt ei olnud kättesaadav, seega põhineb andmebaasi analüüs õppematerjalidel. Testide tulemused pärinevad minu olemasolevast Udukaart projektist.
