@@ -3,4 +3,11 @@
     <string name="discovery_enabled">Automaatne avastamine</string>
     <string name="discovery_accuracy">Minimaalne täpsus: %1$s m</string>
     <string name="photo_grid_empty">Fotosid veel ei ole, sest ühtegi fotot pole lisatud.</string>
+    <string name="setup_title">Avastamise seadistamine</string>
+    <string name="setup_city">Linn</string>
+    <string name="setup_accuracy">Täpsuse lävi (m)</string>
+    <string name="setup_save">Salvesta</string>
+    <string name="setup_city_error">Vali linn kataloogist.</string>
+    <string name="setup_accuracy_error">Sisesta väärtus vahemikus 5–50 m.</string>
+    <string name="setup_saved">Seaded salvestatud.</string>
 </resources>

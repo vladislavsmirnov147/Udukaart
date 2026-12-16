@@ -1,0 +1,35 @@
+KT5 – Ülesanne 5
+
+Vorm valideerimise ja fookusega
+
+Lõin faili DiscoverySetupForm.kt.
+
+DiscoverySetupForm on olekuta komponent. Väärtused, tagasikutsed ja veateated antakse komponendile väljast.
+
+DiscoverySetupRoute hoiab vormi olekut ja kontrollib andmeid salvestamisel. Linn peab olema kataloogis ja täpsuse lävi peab olema vahemikus 5–50 meetrit.
+
+Kliendipoolne valideerimine muudab vormi kasutamise mugavamaks, kuid ei ole turvameede. Sama kontroll tuleb teha ka serveris või rakenduse äriloogikas.
+
+Veateated kuvatakse isError ja supportingText abil otse vastava välja juures. Dialoogi ei ole vaja, sest kasutaja näeb kohe, millist välja tuleb parandada.
+
+Andmeid kontrollitakse salvestamisel, mitte iga tähemärgi sisestamisel. Nii ei segata kasutajat kirjutamise ajal.
+
+Linna väljal kasutatakse Text-klaviatuuri ja Next-tegevust. Next viib fookuse järgmisele väljale.
+
+Täpsuse väljal kasutatakse Number-klaviatuuri ja Done-tegevust. Done eemaldab fookuse ja sulgeb klaviatuuri.
+
+imePadding arvestab ekraaniklaviatuuri jaoks vajaliku ruumiga, et klaviatuur ei kataks vormi sisu.
+
+Loogiline fookuse järjekord aitab nii klaviatuuri kui ka ekraanilugeja kasutajat.
+
+Salvestusnupp on keelatud ainult siis, kui mõlemad väljad on tühjad. Nupp kasutab kogu laiust ja selle tekst tuleb strings.xml failist.
+
+Eelvaated
+
+1. Tühi vorm – salvestusnupp on keelatud.
+2. Vigane vorm – London ja 100, mõlema välja juures kuvatakse veateade.
+3. Korras vorm – Tallinn ja 20, veateateid ei ole ning salvestusnupp on aktiivne.
+
+Kõik kolm eelvaadet on private ja ümbritsetud UdukaartTheme teemaga.
+
+Projekt kompileerus edukalt ja kõik kolm eelvaadet töötavad.
