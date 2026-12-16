@@ -1,0 +1,64 @@
+KT7 – Ülesanne 5
+Linnavalija oma lepinguga
+
+1. Linnavalija
+
+Täiendasin olemasolevat CityPicker.kt faili ja lisasin eraldi CityPickerActivity.
+
+Linnavalija kuvab nelja linna: Tartu, Tallinn, Pärnu ja Narva.
+
+Linna valimisel tagastatakse tulemus setResult(RESULT_OK, Intent().putExtra(EXTRA_CITY, city)) abil ning tegevus suletakse finish() funktsiooniga.
+
+2. Manifest
+
+Registreerisin CityPickerActivity AndroidManifest.xml failis.
+
+Kasutasin android:exported="false" ja android:theme="@style/Theme.Udukaart".
+
+3. Oma leping
+
+Lõin faili PickCity.kt ja klassi PickCity, mis kasutab ActivityResultContract<String, String?> lepingut.
+
+createIntent edastab praeguse linna linnavalijale.
+
+parseResult tagastab valitud linna ainult RESULT_OK korral. Muul juhul tagastatakse null.
+
+4. Vahekaart Kavatsused
+
+Lisasin vahekaardile Kavatsused linnavaliku rea.
+
+Silt Linn tuleb ressursist R.string.city_label ning nupul kuvatakse valitud linn.
+
+Käivitaja rememberLauncherForActivityResult registreeritakse tingimusteta komposiidi tipptasemel.
+
+Tänavate edenemine ja jagatav tekst sõltuvad valitud linnast.
+
+5. Tagasinupp
+
+Tagasinupu vajutamisel peab eelnevalt valitud linn alles jääma.
+
+Lepingus määrab selle else-haru, mis tagastab null-i.
+
+IntentsScreen muudab valitud linna ainult siis, kui tulemus ei ole null.
+
+6. Seadme pööramine
+
+Valitud linna säilitamiseks kasutasin rememberSaveable funktsiooni.
+
+Kui seadet pööratakse linnavalija ajal, peab pärast linna valimist tulemus jõudma tagasi vahekaardile Kavatsused.
+
+7. Ära hoia tegevusi alles
+
+Kui arendaja valikutes on sisse lülitatud „Ära hoia tegevusi alles“, võib MainActivity linnavalija avamisel hävida.
+
+Tegevuse taastamisel peab Activity Result API edastama tulemuse uuesti registreeritud käivitajale ning valitud linn peab ekraanil uuenema.
+
+8. PickCity ja GetContent
+
+PickCity on enda loodud leping, mis käivitab CityPickerActivity, võtab sisendina praeguse linna ja tagastab valitud linna String-väärtusena või null-i.
+
+GetContent on valmis süsteemne leping, mis võimaldab valida määratud MIME-tüübiga sisu ning tagastab selle URI või null-i.
+
+9. Tulemus
+
+Projekti kompileerimine käsuga gradlew assembleDebug lõppes edukalt: BUILD SUCCESSFUL.

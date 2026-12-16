@@ -13,4 +13,5 @@
     <string name="street_progress_summary">Läbitud %1$d tänavat %2$d-st</string>
     <string name="shared_photo_missing">Fotot ID-ga %1$d ei leitud.</string>
     <string name="walked_of">Läbitud %1$s / %2$s</string>
+    <string name="city_label">Linn</string>
 </resources>
