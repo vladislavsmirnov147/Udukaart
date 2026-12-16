@@ -39,7 +39,9 @@ class BrokenProgressViewModel(
 ) : ViewModel() {
 
     init {
-        Log.d("BrokenProgressVM", "ViewModel init")
+        if (BuildConfig.DEBUG) {
+            Log.d("BrokenProgressVM", "ViewModel init")
+        }
     }
 
     val uiState: StateFlow<BrokenProgressUiState> =

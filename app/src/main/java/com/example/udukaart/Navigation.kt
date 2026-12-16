@@ -197,22 +197,24 @@ fun UdukaartNavigation(
                 }
             }
 
-            composable<SurvivalRoute> {
-                BrokenLifecycleScreen()
-            }
+            if (BuildConfig.DIAGNOSTICS) {
+                composable<SurvivalRoute> {
+                    BrokenLifecycleScreen()
+                }
 
-            composable<SearchRoute> {
-                SearchRouteContent()
-            }
+                composable<SearchRoute> {
+                    SearchRouteContent()
+                }
 
-            composable<IntentsRoute> {
-                IntentsScreen(
-                    onOpenMap = { cityName ->
-                        navController.navigate(CityRoute(cityName)) {
-                            launchSingleTop = true
+                composable<IntentsRoute> {
+                    IntentsScreen(
+                        onOpenMap = { cityName ->
+                            navController.navigate(CityRoute(cityName)) {
+                                launchSingleTop = true
+                            }
                         }
-                    }
-                )
+                    )
+                }
             }
         }
 
@@ -253,52 +255,54 @@ fun UdukaartNavigation(
                 Text("Album")
             }
 
-            Button(
-                onClick = {
-                    navController.navigate(SurvivalRoute) {
-                        popUpTo(
-                            navController.graph.findStartDestination().id
-                        ) {
-                            saveState = true
+            if (BuildConfig.DIAGNOSTICS) {
+                Button(
+                    onClick = {
+                        navController.navigate(SurvivalRoute) {
+                            popUpTo(
+                                navController.graph.findStartDestination().id
+                            ) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
                         }
-                        launchSingleTop = true
-                        restoreState = true
                     }
+                ) {
+                    Text("Ellujäämine")
                 }
-            ) {
-                Text("Ellujäämine")
-            }
 
-            Button(
-                onClick = {
-                    navController.navigate(SearchRoute) {
-                        popUpTo(
-                            navController.graph.findStartDestination().id
-                        ) {
-                            saveState = true
+                Button(
+                    onClick = {
+                        navController.navigate(SearchRoute) {
+                            popUpTo(
+                                navController.graph.findStartDestination().id
+                            ) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
                         }
-                        launchSingleTop = true
-                        restoreState = true
                     }
+                ) {
+                    Text("Otsing")
                 }
-            ) {
-                Text("Otsing")
-            }
 
-            Button(
-                onClick = {
-                    navController.navigate(IntentsRoute) {
-                        popUpTo(
-                            navController.graph.findStartDestination().id
-                        ) {
-                            saveState = true
+                Button(
+                    onClick = {
+                        navController.navigate(IntentsRoute) {
+                            popUpTo(
+                                navController.graph.findStartDestination().id
+                            ) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
                         }
-                        launchSingleTop = true
-                        restoreState = true
                     }
+                ) {
+                    Text("Kavatsused")
                 }
-            ) {
-                Text("Kavatsused")
             }
         }
     }

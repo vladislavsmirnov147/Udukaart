@@ -4,6 +4,10 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+val diagnosticsOverride = providers
+    .gradleProperty("udukaart.diagnostics")
+    .map { it.toBooleanStrict() }
+
 android {
     namespace = "com.example.udukaart"
     compileSdk {
@@ -21,7 +25,21 @@ android {
     }
 
     buildTypes {
+        debug {
+            buildConfigField(
+                "boolean",
+                "DIAGNOSTICS",
+                diagnosticsOverride.orElse(true).get().toString()
+            )
+        }
+
         release {
+            buildConfigField(
+                "boolean",
+                "DIAGNOSTICS",
+                diagnosticsOverride.orElse(false).get().toString()
+            )
+
             optimization {
                 enable = true
                 packageScope = setOf("android.**", "kotlin.**", "kotlinx.**")
@@ -36,6 +54,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 

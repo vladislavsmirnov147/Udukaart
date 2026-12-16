@@ -63,7 +63,9 @@ class BrokenGridViewModel(
     }
 
     fun refresh(id: Long?) {
-        Log.d(TAG, "värskendus, valitud tänav: ${id ?: "-"}")
+        if (BuildConfig.DEBUG) {
+            Log.d(TAG, "värskendus")
+        }
     }
 
     companion object {
@@ -113,7 +115,9 @@ fun BrokenLifecycleScreen(modifier: Modifier = Modifier) {
             StreetCell(
                 street = street,
                 selected = street.id == selectedId,
-                onClick = { viewModel.onSelect(street.id) }
+                onClick = {
+                    viewModel.onSelect(street.id)
+                }
             )
         }
     }

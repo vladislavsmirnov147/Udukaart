@@ -1,0 +1,34 @@
+KT7 – Ülesanne 8. Ehitustüübid ja diagnostika
+
+Failis app/build.gradle.kts lisasin BuildConfig-välja DIAGNOSTICS ning lubasin BuildConfig-klassi genereerimise.
+
+Kontrollisin mõlemat genereeritud BuildConfig.java faili.
+
+Debug:
+DEBUG = true
+DIAGNOSTICS = true
+
+Release:
+DEBUG = false
+DIAGNOSTICS = false
+
+DIAGNOSTICS väärtus määratakse ehitustüübi järgi. DEBUG on automaatselt genereeritud väli.
+
+Failis Navigation.kt lisasin tingimuse BuildConfig.DIAGNOSTICS nii arendaja vahekaartidele kui ka nende sihtkohtadele. Minu projektis on need vahekaardid Ellujäämine, Otsing ja Kavatsused. Kui DIAGNOSTICS on false, jäävad nähtavaks ainult Kaart ja Album.
+
+Lisasin kasutaja kaustas olevasse .gradle/gradle.properties faili omaduse udukaart.diagnostics=false. Pärast ehitamist kontrollisin BuildConfig.java faili. DEBUG väärtus jäi true, kuid DIAGNOSTICS muutus false. Sellise seadistusega peavad arendaja vahekaardid olema peidetud ka silumisehituses.
+
+Pärast katset eemaldasin lisatud omaduse ja ehitasin mõlemad variandid uuesti. Esialgsed väärtused taastusid.
+
+Kontrollisin projektis kõiki 13 Log-väljakutset neljas failis:
+
+- AppContainer.kt – INFO-tasemel käivitamise teade jääb alles ka väljalaskehituses.
+- BrokenArchitecture.kt – ViewModeli loomise teade töötab ainult silumisehituses.
+- BrokenLifecycle.kt – värskendamise teade töötab ainult silumisehituses. Eemaldasin teatest valitud tänava ID.
+- MainActivity.kt – elutsükli sündmuste ja diagnostika teated töötavad ainult silumisehituses. Eemaldasin logist kasutaja seadistuste väärtused.
+
+Logidesse ei kirjutata koordinaate ega kasutaja sisestatud teksti.
+
+Gradle'i omadust loetakse ehitusskriptis, sest selle väärtus peab olema teada juba rakenduse ehitamise ajal. Nii saab diagnostikat muuta ilma rakenduse lähtekoodi muutmata.
+
+Debug- ja release-ehitused lõppesid edukalt: BUILD SUCCESSFUL.

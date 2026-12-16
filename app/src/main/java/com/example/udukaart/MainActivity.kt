@@ -37,7 +37,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Log.d("Udukaart", "onCreate")
+
+        if (BuildConfig.DEBUG) {
+            Log.d("Udukaart", "onCreate")
+        }
 
         sharedText = readSharedText(intent)
 
@@ -54,16 +57,17 @@ class MainActivity : ComponentActivity() {
                 }
 
                 LaunchedEffect(discoveryEnabled, minAccuracy) {
-                    Log.d(
-                        "Udukaart",
-                        "Discovery enabled=$discoveryEnabled, accuracy=$minAccuracy"
-                    )
+                    if (BuildConfig.DEBUG) {
+                        Log.d("Udukaart", "Discovery settings changed")
+                    }
                 }
 
                 DisposableEffect(discoveryEnabled, walkDetection) {
                     if (discoveryEnabled) {
                         walkDetection.subscribe {
-                            Log.d("Udukaart", "Walk detected")
+                            if (BuildConfig.DEBUG) {
+                                Log.d("Udukaart", "Walk detected")
+                            }
                         }
                     }
 
@@ -80,9 +84,11 @@ class MainActivity : ComponentActivity() {
                             .fillMaxSize()
                             .padding(innerPadding)
                     ) {
-                        SharedTextPanel(
-                            text = sharedText
-                        )
+                        if (BuildConfig.DIAGNOSTICS) {
+                            SharedTextPanel(
+                                text = sharedText
+                            )
+                        }
 
                         UdukaartNavigation(
                             modifier = Modifier
@@ -120,32 +126,58 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         sharedText = readSharedText(intent)
-        Log.d("Udukaart", "onNewIntent")
+
+        if (BuildConfig.DEBUG) {
+            Log.d("Udukaart", "onNewIntent")
+        }
     }
 
     override fun onStart() {
         super.onStart()
-        Log.d("Udukaart", "onStart")
+
+        if (BuildConfig.DEBUG) {
+            Log.d("Udukaart", "onStart")
+        }
+    }
+
+    override fun onRestart() {
+        super.onRestart()
+
+        if (BuildConfig.DEBUG) {
+            Log.d("Udukaart", "onRestart")
+        }
     }
 
     override fun onResume() {
         super.onResume()
-        Log.d("Udukaart", "onResume")
+
+        if (BuildConfig.DEBUG) {
+            Log.d("Udukaart", "onResume")
+        }
     }
 
     override fun onPause() {
         super.onPause()
-        Log.d("Udukaart", "onPause")
+
+        if (BuildConfig.DEBUG) {
+            Log.d("Udukaart", "onPause")
+        }
     }
 
     override fun onStop() {
         super.onStop()
-        Log.d("Udukaart", "onStop")
+
+        if (BuildConfig.DEBUG) {
+            Log.d("Udukaart", "onStop")
+        }
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        Log.d("Udukaart", "onDestroy")
+
+        if (BuildConfig.DEBUG) {
+            Log.d("Udukaart", "onDestroy")
+        }
     }
 }
 
