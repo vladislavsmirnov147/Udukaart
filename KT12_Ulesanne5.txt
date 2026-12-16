@@ -1,0 +1,91 @@
+KT12 – Ülesanne 5
+
+Turvaline kolimine uude telefoni
+
+Lisasin failid MoveFormat.kt, MoveFile.kt ja MoveFileTest.kt.
+
+Faili kontrollimine
+
+Enne andmete taastamist kontrollitakse XML-faili suurust, struktuuri, versiooni ja linna.
+
+Faili maksimaalseks suuruseks valisin 20 MiB ja kirjete maksimaalseks arvuks 100 000.
+
+XML-faili loetakse SAX-parseriga. Välised XML-olemid ja DOCTYPE on keelatud.
+
+Kontrollitakse tegelikku kirjete arvu, mitte ainult faili päises olevat arvu.
+
+Iga teelõigu puhul kontrollitakse selle olemasolu kohalikus teedevõrgus, pikkust, meetrite vahemikku ja avamise aega.
+
+Samuti kontrollitakse kattuvaid vahemikke ning asukohapunktide koordinaate ja aega.
+
+Vigaste kirjete käsitlemine
+
+Valisin lahenduse, kus ühe vigase kirje korral lükatakse kogu fail tagasi.
+
+Veateade sisaldab vigase kirje numbrit ja välja nimetust.
+
+Kui vigased kirjed vahele jätta, jääks testfailis alles üks korrektne teelõigu kirje ja üks asukohapunkt.
+
+Minu lahenduses lükati kogu vigane fail tagasi.
+
+Limiidi testis oli lubatud kolm kirjet. Lugemine peatati neljanda kirje juures.
+
+Liiga suureks märgitud faili ei avatud.
+
+Autentimine
+
+Kontrollisin viit lukustuse olekut:
+
+Ready – taastamine on pärast edukat autentimist lubatud.
+
+Unsupported – taastamine ei ole lubatud.
+
+TemporarilyDown – taastamine ei ole ajutiselt võimalik.
+
+NotEnrolled – autentimine ei ole seadistatud.
+
+ReenrollmentRequired – autentimine tuleb uuesti seadistada.
+
+ReenrollmentRequired võib tekkida näiteks siis, kui biomeetriliste andmete muutmise tõttu ei saa vana võtit enam kasutada.
+
+Biomeetriline autentimine kinnitab kasutaja õigust kasutada kaitstud võtit. See ei tõesta, et imporditava faili andmed on õiged või pärinevad usaldusväärsest allikast.
+
+Taastamiseks on vaja edukat autentimist ja kasutamata Cipher-objekti.
+
+Testimise tulemused
+
+Unsupported: 0 kirjutamist.
+TemporarilyDown: 0 kirjutamist.
+NotEnrolled: 0 kirjutamist.
+ReenrollmentRequired: 0 kirjutamist.
+Cancelled: 0 kirjutamist.
+Failed: 0 kirjutamist.
+Error: 0 kirjutamist.
+Kasutatud Cipher: 0 kirjutamist.
+
+Eduka autentimise korral:
+
+Taastamise operatsioone: 1.
+Taastatud teelõigu kirjeid: 1.
+Taastatud asukohapunkte: 1.
+Krüpteeritud arhiivi suurus: 62 baiti.
+
+Teste kokku: 22.
+Ebaõnnestunud teste: 0.
+Vigu: 0.
+
+Kõik 22 testi läbisid edukalt.
+
+Piirangud
+
+Testimiseks kasutasin imiteeritud lukustust ja andmehoidlat.
+
+Päris biomeetrilist dialoogi ega Roomi andmebaasi taastamise tehingut ei testinud.
+
+Arhiivi salvestamine ei ole veel ühendatud rakenduse tegeliku andmebaasiga.
+
+Teedevõrgu sobivust kontrollitakse teelõikude tunnuste ja pikkuste järgi. Eraldi teedevõrgu versiooni kontrolli ei ole.
+
+Faili suurust kontrollitakse enne avamist etteantud suuruse põhjal. Tegelikku loetud baitide arvu eraldi ei piirata.
+
+L12 näiteprojekti puudumise tõttu kasutasin enda loodud abifunktsioone.
