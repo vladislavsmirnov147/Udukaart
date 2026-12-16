@@ -1,0 +1,38 @@
+KT5 – Ülesanne 4
+
+Nimekiri kolme olekuga
+
+Lõin faili PhotoGrid.kt ja sealed interface PhotoGridState kolme olekuga:
+
+1. Loading – andmete laadimine.
+2. Empty – tühi nimekiri.
+3. Filled – täidetud nimekiri.
+
+PhotoGrid kasutab when-lauset, mis käsitleb kõiki kolme olekut ilma else-haruta.
+
+Laadimisolekus kuvatakse CircularProgressIndicator ekraani keskel.
+
+Tühjas olekus kuvatakse selgitav tekst, mis tuleb strings.xml failist.
+
+Täidetud olekus kasutasin LazyVerticalGrid ja GridCells.Adaptive. Veergude arv sõltub ekraani laiusest. Minimaalne veeru laius on 140 dp.
+
+Igal elemendil on püsiv võti key = { it.id }, mis aitab Compose'il elemente tuvastada.
+
+ContentPadding tuleb parameetrina ja antakse edasi ruudustikule.
+
+Komponent on olekuta ega sisalda remember-kutseid.
+
+Eelvaated
+
+1. Loading – laadimisnäidik asub keskel.
+2. Empty – kuvatakse selgitav tekst.
+3. Kitsas ekraan (320 dp) – kaks veergu ja neli elementi.
+4. Lai ekraan (600 dp) – neli veergu ja neli elementi.
+
+Kõik eelvaatefunktsioonid on private ja ümbritsetud UdukaartTheme teemaga.
+
+Fotode asemel kasutasin nelja näidiskaarti.
+
+Kontrollisin kõiki eelvaateid. Veergude arv muutub automaatselt vastavalt ekraani laiusele.
+
+Projekt kompileerus edukalt.
