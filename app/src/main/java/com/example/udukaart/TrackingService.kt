@@ -8,6 +8,7 @@ import android.os.IBinder
 import androidx.core.app.NotificationCompat
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.collect
+import java.io.File
 
 class TrackingService : Service() {
 
@@ -18,6 +19,16 @@ class TrackingService : Service() {
 
     private val preferences by lazy {
         getSharedPreferences("walking_session", MODE_PRIVATE)
+    }
+
+    private val recorder by lazy {
+        ReplayRecorder(
+            File(filesDir, "walking_track.csv")
+        )
+    }
+
+    private val settings by lazy {
+        ReplaySettings(this)
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -32,18 +43,54 @@ class TrackingService : Service() {
                 trackingJob?.cancel()
                 preferences.edit().clear().apply()
                 stopSelf()
-                return START_NOT_STICKY
             }
 
             "START_WALKING" -> {
-                startTracking()
+                startTracking(
+                    walking = intent.getBooleanExtra(
+                        "walking",
+                        false
+                    ),
+                    expectedWalking =
+                        if (intent.hasExtra("expected_walking")) {
+                            intent.getBooleanExtra(
+                                "expected_walking",
+                                false
+                            )
+                        } else {
+                            null
+                        }
+                )
+            }
+
+            "REPLAY_TRACK" -> {
+                scope.launch {
+                    val result = withContext(Dispatchers.IO) {
+                        replayTrack(
+                            recorder.read(),
+                            settings.load()
+                        )
+                    }
+
+                    android.util.Log.i(
+                        "Replay",
+                        result.toString()
+                    )
+
+                    if (trackingJob?.isActive != true) {
+                        stopSelf()
+                    }
+                }
             }
         }
 
         return START_NOT_STICKY
     }
 
-    private fun startTracking() {
+    private fun startTracking(
+        walking: Boolean,
+        expectedWalking: Boolean?
+    ) {
         if (trackingJob?.isActive == true) return
 
         val manager =
@@ -99,44 +146,41 @@ class TrackingService : Service() {
 
             try {
                 brokenTrack().collect { point ->
-                    val previous = previousPoint
-
-                    if (point.accuracyMeters > TRACK_MAX_ACCURACY) {
-                        return@collect
-                    }
-
-                    if (previous == null) {
-                        previousPoint = point
-                        previousSteps = steps
-                        return@collect
-                    }
-
                     val delta = stepDelta(
                         previousSteps,
                         steps
                     )
 
-                    val speed = point.speedMs?.toDouble()
-                        ?: (
-                                trackDistance(previous, point) /
-                                        ((point.timeMillis -
-                                                previous.timeMillis) / 1000.0)
-                                )
+                    val decision = replayDecision(
+                        previousPoint,
+                        point,
+                        walking,
+                        delta,
+                        settings.load()
+                    )
 
-                    val accepted =
-                        pairAccepts(previous, point) &&
-                                walkingDecision(
-                                    walkingTransition = true,
-                                    walkingSpeed = speed in 0.3..2.5,
-                                    steps = delta
-                                )
+                    val entry = ReplayEntry(
+                        point = point,
+                        walking = walking,
+                        steps = delta,
+                        expectedWalking = expectedWalking,
+                        decision = decision
+                    )
+
+                    withContext(Dispatchers.IO) {
+                        recorder.append(entry)
+                    }
 
                     android.util.Log.i(
                         "Tracking",
-                        "Accepted=$accepted steps=$delta speed=$speed"
+                        "Accepted=${decision.accepted} " +
+                                "Reason=${decision.reason}"
                     )
 
-                    if (accepted) {
+                    if (
+                        decision.accepted ||
+                        decision.reason == "FIRST_POINT"
+                    ) {
                         previousPoint = point
                         previousSteps = steps
                     }

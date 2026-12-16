@@ -1,0 +1,15 @@
+KT10 – Ülesanne 5
+
+Lisasin failid Replay.kt ja ReplaySettings.kt.
+
+Asukohapunktid salvestatakse CSV-faili koos otsuse ja põhjusega. Salvestatakse ka filtreeritud punktid.
+
+Salvestamine toimub TrackingService'is.
+
+Lisasin salvestatud raja kordusesituse ja lävendite muutmise võimaluse. Lävendid salvestatakse SharedPreferences abil.
+
+Kordusesitus loendab punktide koguarvu, filtreeritud punkte, kõnnina vastu võetud punkte, valepositiive ja valenegatiive.
+
+Lisasin kaheksa automaattesti. Testisin ka ühe lävendi muutmise mõju tulemusele.
+
+Testide käivitamine õnnestus (BUILD SUCCESSFUL).
