@@ -22,7 +22,9 @@ import com.example.udukaart.ui.theme.UdukaartTheme
 data class Street(
     val name: String,
     val id: Long = 0L,
-    val fullyWalked: Boolean = false
+    val fullyWalked: Boolean = false,
+    val meters: Double = 1000.0,
+    val walkedMeters: Double = if (fullyWalked) meters else 0.0
 )
 
 data class PhotoItem(val id: Int, val label: String)

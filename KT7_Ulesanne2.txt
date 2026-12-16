@@ -1,0 +1,64 @@
+KT7 – Ülesanne 2
+Paranda neli elutsükli viga
+
+1. Automaatne värskendamine
+
+Algses koodis lisati tänava valimisel uus elutsükli jälgija, kuid vana jälgijat ei eemaldatud.
+
+Asendasin DisposableEffecti ja LifecycleEventObserveri lahendusega LaunchedEffect ja repeatOnLifecycle.
+
+Rida:
+
+owner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED)
+
+määrab, millal värskendamine algab ja lõpeb.
+
+Pärast parandust peab Logcatis sildiga Ruudustik ilmuma üks värskendusrida iga viie sekundi järel. Taustal ei tohi ilmuda ühtegi värskendusrida.
+
+2. Ruudustiku veerud
+
+Algses koodis hoiti veergude arvu ViewModelis. Seadme pööramisel jäi vana veergude arv alles.
+
+Kasutasin järgmist lahendust:
+
+columns = GridCells.Adaptive(minSize = 160.dp)
+
+Nüüd sõltub veergude arv ekraani tegelikust laiusest. Horisontaalasendis mahub ekraanile rohkem veerge kui vertikaalasendis.
+
+3. Valitud tänava säilitamine
+
+Algses koodis muudeti valitud tänava ID-d ainult MutableStateFlow kaudu. Uut väärtust ei salvestatud SavedStateHandle'i.
+
+Parandatud koodis salvestatakse valik reaga:
+
+savedState[KEY_SELECTED] = id
+
+Valitud tänava ID loetakse getStateFlow abil. See võimaldab valiku taastada pärast protsessi surma, kui süsteem taastab rakenduse salvestatud oleku.
+
+4. Meetrite kuvamine
+
+Algses koodis kasutati maxLines = 1 ja TextOverflow.Ellipsis. Suure fondi korral võis meetrite tekst olla osaliselt peidetud.
+
+Eemaldasin mõlemad piirangud. Nüüd saab tekst vajaduse korral mitmele reale liikuda.
+
+5. Vigade leidmine
+
+Elutsükli jälgija ja tänava valiku salvestamise vead on leitavad koodi lugedes.
+
+Veergude arvu ja teksti kuvamise probleeme saab kõige paremini kontrollida seadme pööramise ning fondisuuruse muutmisega.
+
+Minu arvates oleks päris projektis kõige kallim automaatse värskendamise viga, sest korduvad värskendused võivad suurendada aku-, võrgu- ja ressursikulu.
+
+6. Projekti kohandamine
+
+Lisasin Street-andmeklassile väljad meters ja walkedMeters ning kasutasin näidisandmeid.
+
+Lisasin walked_of tekstiressursi ja SurvivalRoute sihtkoha. Ekraan avaneb nupu Ellujäämine kaudu.
+
+Faili ja funktsioonide nimed jäid samaks.
+
+7. Tulemus
+
+Kõik neli koodiviga on parandatud.
+
+Projekti kompileerimine käsuga gradlew assembleDebug lõppes edukalt: BUILD SUCCESSFUL.

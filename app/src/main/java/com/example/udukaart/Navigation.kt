@@ -42,6 +42,9 @@ object AlbumRoute
 @Serializable
 data class AlbumPhotoRoute(val photoId: Int)
 
+@Serializable
+object SurvivalRoute
+
 @Composable
 fun UdukaartNavigation(
     modifier: Modifier = Modifier,
@@ -81,6 +84,22 @@ fun UdukaartNavigation(
                 }
             ) {
                 Text("Album")
+            }
+
+            Button(
+                onClick = {
+                    navController.navigate(SurvivalRoute) {
+                        popUpTo(
+                            navController.graph.findStartDestination().id
+                        ) {
+                            saveState = true
+                        }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                }
+            ) {
+                Text("Ellujäämine")
             }
         }
 
@@ -218,6 +237,10 @@ fun UdukaartNavigation(
                         }
                     }
                 }
+            }
+
+            composable<SurvivalRoute> {
+                BrokenLifecycleScreen()
             }
         }
     }
