@@ -1,0 +1,13 @@
+KT9 – Ülesanne 5
+
+Lisasin Overpassi võrgupäringutele automaatse taasproovimise.
+
+Ühenduse vea ning serveri vigade 429 ja 5xx korral proovitakse päringut uuesti. Katsete maksimaalne arv on kolm.
+
+Katsete vahel suureneb ooteaeg ja lisatakse juhuslik viivitus. Arvestatakse ka serveri Retry-After päisega.
+
+Vea 400 ja vigase JSON-i korral päringut ei korrata. Ootamise ajal saab päringu katkestada.
+
+Ühendasin uue võrgukliendi AppContaineris. CityRepository jäi muutmata.
+
+Lisasin kaheksa automaattesti. Testide käivitamine õnnestus (BUILD SUCCESSFUL).

@@ -14,21 +14,23 @@ import kotlinx.coroutines.launch
 
 class FakeAlbumRepository : AlbumRepository {
 
-    override fun photos(): Flow<List<PhotoItem>> {
-        return flowOf(
+    override fun photos(): Flow<List<PhotoItem>> =
+        flowOf(
             listOf(
                 PhotoItem(1, "Foto 1"),
                 PhotoItem(2, "Foto 2"),
                 PhotoItem(3, "Foto 3")
             )
         )
-    }
 }
 
 class AppContainer(context: Context) {
 
-    val streetRepository: StreetRepository = FakeStreetRepository()
-    val albumRepository: AlbumRepository = FakeAlbumRepository()
+    val streetRepository: StreetRepository =
+        FakeStreetRepository()
+
+    val albumRepository: AlbumRepository =
+        FakeAlbumRepository()
 
     val database: UdukaartDatabase by lazy {
         UdukaartDatabase.create(context.applicationContext)
@@ -36,6 +38,18 @@ class AppContainer(context: Context) {
 
     val storageSettings: StorageSettings by lazy {
         StorageSettings(context.applicationContext)
+    }
+
+    val overpassApi: PreviewApi by lazy {
+        PoliteOverpass(buildPreviewApi())
+    }
+
+    val cityRepository: CityRepository by lazy {
+        CityRepository(database, overpassApi)
+    }
+
+    val cacheRepository: CacheRepository by lazy {
+        CacheRepository(database, overpassApi)
     }
 
     suspend fun initializeCities() {
@@ -107,6 +121,7 @@ class UdukaartApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+
         Log.i("Startup", "Application onCreate")
 
         applicationScope.launch {

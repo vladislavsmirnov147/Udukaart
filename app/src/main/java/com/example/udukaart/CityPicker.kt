@@ -74,8 +74,8 @@ fun CityPickerScreen(
 
     val database = application.container.database
 
-    val api = remember {
-        buildPreviewApi()
+    val api = remember(application) {
+        application.container.overpassApi
     }
 
     val repository = remember(database, api) {
