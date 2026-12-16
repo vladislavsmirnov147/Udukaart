@@ -1,0 +1,88 @@
+KT13 – Ülesanne 3
+
+Fotomarkerite klasterdamine
+
+Lisasin failid Clustering.kt ja ClusteringTest.kt.
+
+Klasterdamise tööpõhimõte
+
+Kui kaardil on palju fotosid, võivad nende markerid üksteist katta.
+
+Klasterdamine ühendab lähestikku asuvad fotod ühte gruppi.
+
+Lõin tüübi PhotoCluster, mis sisaldab klastri keskpunkti, liikmeid ja liikmete arvu.
+
+Klasterdamise funktsioon ei kasuta Androidi ega Google Mapsi klasse.
+
+Funktsioon gridCell arvutab foto asukoha kaardiruudustikus.
+
+Funktsioon bucketsOf jagab fotod vastavalt nende ruutudele gruppidesse.
+
+Ruudu küljeks valisin 64 pikslit.
+
+Kaardi suurendamisel vastab sama pikslite arv väiksemale geograafilisele alale. Seetõttu jagunevad klastrid väiksemateks gruppideks ja üksikuteks markeriteks.
+
+Klastri keskpunkt
+
+Klastri keskpunkt arvutatakse kõigi liikmete laius- ja pikkuskraadide keskmisena.
+
+Testis saadud keskpunkt:
+
+Laiuskraad: 59.437005.
+Pikkuskraad: 24.753005.
+
+Kui ruudus on ainult üks foto, jääb see üksikuks markeriks.
+
+Suurendamise test
+
+Suurendusastmel 12 moodustasid kaks lähedast fotot ühe klastri.
+
+Suurendusastmel 24 jagunes klaster kaheks üksikuks markeriks.
+
+Andmete säilimine
+
+100 fotoga testis saadi järgmised tulemused:
+
+Sisendfotode arv: 100.
+Väljundfotode arv: 100.
+Klastrite arv: 11.
+Üksikute markerite arv: 0.
+Kadunud fotode arv: 0.
+Dubleeritud fotode arv: 0.
+
+Sama sisendiga saadakse alati sama tulemus.
+
+Asukohata fotosid kaardil ei kuvata.
+
+Kahe fotoga testis oli ühel fotol asukoht ja teisel puudus asukoht. Kaardile jõudis üks foto.
+
+Algoritmi keerukus
+
+Klasterdamise keskmine ajaline keerukus on O(n).
+
+Iga foto jaoks arvutatakse ruudu tunnus ja foto lisatakse vastavasse gruppi.
+
+Kõiki fotosid ei võrrelda omavahel paarikaupa. Paarikaupa võrdlemise keerukus oleks O(n²).
+
+Mälukasutuse keerukus on O(n), sest fotode grupid ja liikmed tuleb meeles hoida.
+
+Suure andmehulga test
+
+Sisendfotode arv: 10 000.
+Väljundfotode arv: 10 000.
+Klastrite arv: 40.
+Klasterdamise aeg: 4,1691 ms.
+
+Ükski foto ei kadunud.
+
+Mõõtmine toimus arvutis automaatse testi käigus, mitte telefonis.
+
+Testimise tulemused
+
+Teste kokku: 10.
+Ebaõnnestunud teste: 0.
+Vigu: 0.
+
+Kõik kümme testi läbisid edukalt.
+
+BUILD SUCCESSFUL in 24s.
