@@ -1,0 +1,53 @@
+KT14 – Ülesanne 4
+
+Lisasin rakendusse WorkManageri taustatööde ahela.
+
+1. Tööde järjekord
+
+Ahel koosneb kolmest sammust:
+
+- Andmete laadimine.
+- Andmete töötlemine.
+- Andmete salvestamine.
+
+Kasutasin beginUniqueWork ja then meetodeid. Järgmine samm saab alata pärast eelmise sammu edukat lõpetamist.
+
+2. Edenemise arvutamine
+
+Ahela edenemine arvutatakse sammu järjekorra ja sammu edenemise põhjal.
+
+Esimese sammu algus: 0%.
+Esimese sammu keskpunkt: 16%.
+Esimese sammu lõpp: 33%.
+Teise sammu keskpunkt: 50%.
+Teise sammu lõpp: 66%.
+Kolmanda sammu keskpunkt: 83%.
+Ahela lõpp: 100%.
+
+Edenemise arvutamine ei sõltu Androidi klassidest.
+
+3. Kasutajaliides
+
+Lisasin seadetesse taustatööde ahela vaate.
+
+Kasutajale kuvatakse praeguse sammu nimi, edenemise protsent ja edenemisriba. Edenemise edastamiseks kasutatakse setProgress meetodit.
+
+Lisasin nupud töö alustamiseks ja katkestamiseks.
+
+4. Vead ja katkestamine
+
+Kui eelmine samm ebaõnnestub, ei saa järgmine samm alata. Vea korral kuvatakse kasutajale veateade.
+
+Katkestamiseks kasutatakse cancelUniqueWork meetodit.
+
+Andmete laadimise samm vajab internetiühendust.
+
+5. Testimine
+
+Kirjutasin 18 automaatset testi. Kontrollisin sammude järjekorda, edenemise arvutamist, protsendi piire, vigade mõju ja järgmise sammu alustamise tingimusi.
+
+Testide arv: 18.
+Õnnestunud testid: 18.
+Ebaõnnestunud testid: 0.
+
+BUILD SUCCESSFUL in 4s.

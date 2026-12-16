@@ -70,6 +70,7 @@ fun DiscoverySettings(
         )
 
         DiscoveryTileSettings()
+        WorkChainScreen()
     }
 }
 
