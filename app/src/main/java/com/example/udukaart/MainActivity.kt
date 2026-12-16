@@ -36,7 +36,7 @@ import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
 
-    private val walkDetection = DemoWalkDetection()
+    private val walkDetection by lazy { RealWalkDetection(applicationContext) }
 
     private var sharedText by mutableStateOf<String?>(null)
 
@@ -150,7 +150,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             UdukaartTheme {
                 var discoveryEnabled by rememberSaveable {
-                    mutableStateOf(true)
+                    mutableStateOf(getSharedPreferences("discovery_settings", MODE_PRIVATE).getBoolean("enabled", false))
                 }
 
                 var minAccuracy by rememberSaveable {
@@ -169,24 +169,19 @@ class MainActivity : ComponentActivity() {
                     }
                 }
 
-                DisposableEffect(
-                    discoveryEnabled,
-                    walkDetection
-                ) {
-                    if (discoveryEnabled) {
-                        walkDetection.subscribe {
-                            if (BuildConfig.DEBUG) {
-                                Log.d(
-                                    "Udukaart",
-                                    "Walk detected"
-                                )
+                LaunchedEffect(discoveryEnabled) {
+                    onDiscoverySwitch(
+                        discoveryEnabled,
+                        discoveryActions(
+                            applicationContext,
+                            subscribeAction = {
+                                walkDetection.subscribe {}
+                            },
+                            unsubscribeAction = {
+                                walkDetection.unsubscribe()
                             }
-                        }
-                    }
-
-                    onDispose {
-                        walkDetection.unsubscribe()
-                    }
+                        )
+                    )
                 }
 
                 BackHandler(

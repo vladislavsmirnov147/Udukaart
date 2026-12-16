@@ -1,0 +1,43 @@
+KT14 – Ülesanne 2
+
+Parandasin faili BrokenBackground.kt vead ning lisasin külastuste salvestamiseks andmebaasi uue tabeli. Andmebaasi versioon muutus 7-lt 8-le.
+
+1. Külastuse lõpetamine
+
+Varem sõltus külastuse lõppaeg taustatöö käivitamise ajast. Nüüd arvutatakse lõppaeg viimase uue meetri avastamise aja järgi.
+
+Viimane uus meeter: 08.40.
+Taustatöö käivitamine: 11.40.
+Külastuse õige lõppaeg: 09.10.
+
+Kasutasin 30-minutilist ooteaega.
+
+2. Taustatöö planeerimine
+
+Asendasin KEEP poliitika REPLACE poliitikaga. Uus kontroll asendab vana kontrolli. Eemaldasin internetiühenduse nõude, sest külastuse lõpetamiseks ei ole internetti vaja.
+
+3. Teavitused
+
+Igal külastuse aruandel on erinev PendingIntent. Esimese ja teise külastuse aruanded avavad erinevad külastused.
+
+Külastuse alustamise teavitus on lukustuskuval peidetud. Aruanded kuuluvad samasse gruppi ja grupi kokkuvõte on privaatne.
+
+4. Avastamise lüliti
+
+Avastamise väljalülitamisel eemaldatakse kõndimise jälgimise tellimus ja peatatakse salvestamine.
+
+Avastamise sisselülitamisel kontrollitakse vajalikke õigusi. Kui õigused puuduvad, siis jälgimist ei alustata.
+
+Lisasin Google Play Services kaudu kõndimise tuvastamise ning ühendasin selle avastamise lülitiga.
+
+5. Testimine
+
+Kasutasin Roomi mälusisest andmebaasi, Robolectricut ja WorkManageri testimise vahendeid.
+
+Kontrollisin külastuse lõppaega, liiga varajast lõpetamist, korduvat lõpetamist, taustatöö asendamist, PendingIntentide erinevust, teavituste privaatsust, grupeerimist ja avastamise lüliti käitumist.
+
+Testide arv: 10.
+Õnnestunud testid: 10.
+Ebaõnnestunud testid: 0.
+
+BUILD SUCCESSFUL.

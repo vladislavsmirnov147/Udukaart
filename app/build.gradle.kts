@@ -116,4 +116,6 @@ dependencies {
     implementation("com.google.maps.android:maps-compose:6.4.1")
     implementation("androidx.exifinterface:exifinterface:1.3.7")
     implementation("io.coil-kt:coil:2.7.0")
+    implementation("androidx.work:work-runtime-ktx:2.10.1")
+    testImplementation("androidx.work:work-testing:2.10.1")
 }

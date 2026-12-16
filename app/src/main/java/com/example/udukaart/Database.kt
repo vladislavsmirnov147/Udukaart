@@ -343,9 +343,10 @@ interface CityDownloadDao {
         EncryptedPoint::class,
         SpatialIndexEntity::class,
         DownloadedTile::class,
-        DownloadedStreet::class
+        DownloadedStreet::class,
+        VisitEntity::class
     ],
-    version = 7,
+    version = 8,
     exportSchema = true
 )
 abstract class UdukaartDatabase : RoomDatabase() {
@@ -355,6 +356,7 @@ abstract class UdukaartDatabase : RoomDatabase() {
     abstract fun encryptedPointDao(): EncryptedPointDao
     abstract fun spatialIndexDao(): SpatialIndexDao
     abstract fun cityDownloadDao(): CityDownloadDao
+    abstract fun visitDao(): VisitDao
 
     fun pointDao(): PointDao {
         return PointDao(
@@ -378,7 +380,8 @@ abstract class UdukaartDatabase : RoomDatabase() {
                     MIGRATION_5_6,
                     pointMigration(
                         AesSecretCipher(pointsKey())
-                    )
+                    ),
+                    MIGRATION_7_8
                 )
                 .build()
         }

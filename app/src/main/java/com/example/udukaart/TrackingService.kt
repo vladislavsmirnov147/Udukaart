@@ -201,6 +201,7 @@ class TrackingService : Service() {
     }
 
     override fun onDestroy() {
+        scheduleVisitCheck(this)
         scope.cancel()
         super.onDestroy()
     }
