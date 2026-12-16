@@ -91,16 +91,7 @@ class PhotoStore(context: Context) {
         require(bounds.outWidth > 0)
         require(bounds.outHeight > 0)
 
-        var sample = 1
-
-        while (
-            maxOf(
-                bounds.outWidth,
-                bounds.outHeight
-            ) / sample > 600
-        ) {
-            sample *= 2
-        }
+        val sample = sampleSizeFor(bounds.outWidth, bounds.outHeight, 300)
 
         val options = BitmapFactory.Options().apply {
             inSampleSize = sample

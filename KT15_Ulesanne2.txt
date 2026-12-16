@@ -1,0 +1,55 @@
+KT15 – Ülesanne 2
+
+1. Esialgsed testid
+
+Kohandasin BrokenTests.kt faili oma Udukaardi projektile.
+
+Käivitasin viis esialgset testi. Kõik viis testi läbisid kontrolli.
+
+BUILD SUCCESSFUL in 5s.
+
+2. Testide probleemid ja parandused
+
+Test 1 – sobitamine
+
+assertTrue(true) kehtib alati ega kontrolli sobitamise tulemust.
+
+Parandatud test kontrollib õige teelõigu ID-d, kaugel asuvat punkti ja tühja teelõikude nimekirja.
+
+Test 2 – vähendustegur
+
+Positiivne vähendustegur ei tähenda, et tulemus on õige.
+
+Parandatud test kontrollib täpseid vähendustegureid 1, 2 ja 8 erinevate pildisuuruste korral.
+
+Test 3 – võltsallikas
+
+Objekti olemasolu kontrollimine ei tõesta, et allikas väljastab õigeid GPS-punkte.
+
+Parandatud test kontrollib punktide arvu, sisu ja järjekorda ning tühja nimekirja.
+
+Test 4 – asukoha värskus
+
+Esialgne test kasutab süsteemi aega ja kontrollib ainult ühte olukorda.
+
+Parandatud test kasutab fikseeritud aega ning kontrollib värske, vananenud ja tundmatu asukoha piirväärtusi.
+
+Test 5 – kauguse vormindamine
+
+Esialgne test kontrollib ainult seda, et tekst ei oleks tühi. Erindid jäetakse tähelepanuta.
+
+Parandatud test kontrollib täpset teksti eesti, inglise ja vene lokaadiga ning meetermõõdustiku ja miilide kasutamist.
+
+3. Testide kontrollimine vigase koodiga
+
+Testide tugevust saab kontrollida, muutes ajutiselt sobitamise kaugust, vähendustegurit, GPS-punktide allikat, värskuse piirväärtust ja kauguse teisendamist.
+
+Seda katset eraldi ei teinud.
+
+4. Kokkuvõte
+
+Hea test kontrollib tegelikku tulemust, mitte ainult funktsiooni käivitamist või objekti olemasolu.
+
+Testid peavad olema korratavad ja sõltumatud arvuti keelest ning süsteemi ajast.
+
+Eraldi L15 näiteprojekti ei olnud. Kasutasin oma Udukaardi projekti ja lisasin puuduvad funktsioonid faili TestSupport.kt.
