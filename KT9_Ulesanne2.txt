@@ -1,0 +1,27 @@
+KT9 – Ülesanne 2. Paranda viis võrgukoodi viga
+
+Lisasin projekti Retrofit, OkHttp, Serialization Converter ja MockWebServeri teegid.
+
+Lõin failid Network.kt, BrokenNetwork.kt ja BrokenNetworkTest.kt.
+
+Parandasin viis viga:
+
+1. Asendasin JSON-i välja lng väljaga lon.
+2. Parandasin koordinaatide järjekorra Overpassi päringus.
+3. Rakendasin ajalimiidi igale võrgupäringule eraldi.
+4. Asendasin HTTP turvalise HTTPS-ühendusega.
+5. Seadistasin logimise ainult debug-versioonis BASIC tasemel.
+
+Lisasin kaks testi, mis kontrollivad tee pikkuse arvutamist ja päringu õigsust.
+
+Testid kasutavad MockWebServerit ega vaja päris võrguühendust.
+
+Kõik ühiktestid läbiti edukalt.
+
+Tulemus: BUILD SUCCESSFUL.
+
+Kõik viis koodiviga on parandatud.
+
+L09 näiteprojekti puudumise tõttu kohandasin võrgukomponendid oma projektile.
+
+Ajapuuduse tõttu jäid tegemata parandamiseelne testikäivitus, MainActivity eelvaate ühendamine ja tegelikud võrgukatsed seadmes.
