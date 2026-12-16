@@ -3,7 +3,7 @@ package com.example.udukaart
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.After
@@ -41,7 +41,7 @@ class PoliteOverpassTest {
     }
 
     @Test
-    fun successOnThirdAttempt() = runTest {
+    fun successOnThirdAttempt() = runBlocking {
         server.enqueue(
             MockResponse().setResponseCode(503)
         )
@@ -72,7 +72,7 @@ class PoliteOverpassTest {
     }
 
     @Test
-    fun badRequestIsNotRetried() = runTest {
+    fun badRequestIsNotRetried() = runBlocking {
         server.enqueue(
             MockResponse().setResponseCode(400)
         )
@@ -92,7 +92,7 @@ class PoliteOverpassTest {
     }
 
     @Test
-    fun invalidJsonIsNotRetried() = runTest {
+    fun invalidJsonIsNotRetried() = runBlocking {
         server.enqueue(
             MockResponse()
                 .setResponseCode(200)
@@ -114,7 +114,7 @@ class PoliteOverpassTest {
     }
 
     @Test
-    fun cancellationStopsRetry() = runTest {
+    fun cancellationStopsRetry() = runBlocking {
         server.enqueue(
             MockResponse().setResponseCode(503)
         )
@@ -133,7 +133,10 @@ class PoliteOverpassTest {
             )
         }
 
-        waiting.await()
+        kotlinx.coroutines.withTimeout(10000L) {
+            waiting.await()
+        }
+
         job.cancelAndJoin()
 
         assertEquals(1, server.requestCount)
@@ -167,7 +170,7 @@ class PoliteOverpassTest {
         assertNull(
             retryDelay(
                 code = 503,
-                attempt = MAX_RETRY_ATTEMPTS
+                attempt = MAX_ATTEMPTS
             )
         )
     }

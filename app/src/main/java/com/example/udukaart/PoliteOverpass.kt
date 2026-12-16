@@ -1,188 +1,147 @@
 package com.example.udukaart
 
-import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.cancelAndJoin
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
-import okhttp3.mockwebserver.MockResponse
-import okhttp3.mockwebserver.MockWebServer
-import org.junit.After
-import org.junit.Before
-import org.junit.Assert.*
-import org.junit.Test
+import android.util.Log
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withTimeout
+import kotlinx.serialization.SerializationException
+import okhttp3.RequestBody
+import retrofit2.HttpException
+import java.io.IOException
+import java.text.SimpleDateFormat
+import java.util.Locale
+import java.util.TimeZone
+import kotlin.random.Random
 
-class PoliteOverpassTest {
+const val MAX_ATTEMPTS = 3
+const val MAX_RETRY_ATTEMPTS = 3
+const val RETRY_BASE_MS = 1000L
 
-    private lateinit var server: MockWebServer
+fun retryDelay(
+    code: Int?,
+    attempt: Int,
+    retryAfterMs: Long? = null,
+    jitterMs: Long = 0L,
+    remainingMs: Long = NETWORK_TIMEOUT_MS
+): Long? {
+    if (attempt !in 1 until MAX_ATTEMPTS) return null
 
-    @Before
-    fun setup() {
-        server = MockWebServer()
-        server.start()
+    val retryable =
+        code == null || code == 429 || code in 500..599
+
+    if (!retryable) return null
+
+    val calculated =
+        RETRY_BASE_MS * (1L shl (attempt - 1)) +
+                jitterMs.coerceAtLeast(0L)
+
+    val waiting = if (code == 429 && retryAfterMs != null) {
+        retryAfterMs.coerceAtLeast(0L)
+    } else {
+        calculated
     }
 
-    @After
-    fun cleanup() {
-        server.shutdown()
+    return waiting.takeIf { it < remainingMs }
+}
+
+fun parseRetryAfter(
+    value: String?,
+    now: Long = System.currentTimeMillis()
+): Long? {
+    if (value == null) return null
+
+    val seconds = value.trim().toLongOrNull()
+
+    if (seconds != null) {
+        return seconds.coerceIn(
+            0L,
+            Long.MAX_VALUE / 1000L
+        ) * 1000L
     }
 
-    private fun client(
-        wait: suspend (Long) -> Unit = {}
-    ): PoliteOverpass {
-        return PoliteOverpass(
-            api = buildPreviewApi(
-                server.url("/").toString()
-            ),
-            wait = wait,
-            jitter = { 0L },
-            clock = { 0L },
-            logger = {}
+    return try {
+        val format = SimpleDateFormat(
+            "EEE, dd MMM yyyy HH:mm:ss zzz",
+            Locale.US
         )
+
+        format.timeZone = TimeZone.getTimeZone("GMT")
+
+        format.parse(value)?.time?.let {
+            (it - now).coerceAtLeast(0L)
+        }
+    } catch (e: Exception) {
+        null
     }
+}
 
-    @Test
-    fun successOnThirdAttempt() = runBlocking {
-        server.enqueue(
-            MockResponse().setResponseCode(503)
-        )
+class PoliteOverpass(
+    private val api: PreviewApi,
+    private val wait: suspend (Long) -> Unit = {
+        delay(it)
+    },
+    private val jitter: () -> Long = {
+        Random.nextLong(0L, 501L)
+    },
+    private val clock: () -> Long = {
+        System.nanoTime() / 1_000_000L
+    },
+    private val logger: (String) -> Unit = {
+        Log.i("PoliteOverpass", it)
+    }
+) : PreviewApi {
 
-        server.enqueue(
-            MockResponse().setResponseCode(503)
-        )
+    override suspend fun interpreter(
+        query: RequestBody
+    ): PreviewResponse = withTimeout(NETWORK_TIMEOUT_MS) {
+        val started = clock()
+        var attempt = 1
 
-        server.enqueue(
-            MockResponse()
-                .setResponseCode(200)
-                .setBody("""{"elements":[]}""")
-        )
+        while (true) {
+            logger("Request attempt $attempt")
 
-        val waits = mutableListOf<Long>()
+            try {
+                return@withTimeout api.interpreter(query)
 
-        val api = client {
-            waits.add(it)
+            } catch (e: CancellationException) {
+                throw e
+
+            } catch (e: SerializationException) {
+                throw e
+
+            } catch (e: Exception) {
+                val code = when (e) {
+                    is HttpException -> e.code()
+                    is IOException -> null
+                    else -> throw e
+                }
+
+                val retryAfter = if (e is HttpException) {
+                    parseRetryAfter(
+                        e.response()?.headers()?.get("Retry-After")
+                    )
+                } else {
+                    null
+                }
+
+                val remaining =
+                    NETWORK_TIMEOUT_MS - (clock() - started)
+
+                val waiting = retryDelay(
+                    code = code,
+                    attempt = attempt,
+                    retryAfterMs = retryAfter,
+                    jitterMs = jitter(),
+                    remainingMs = remaining
+                ) ?: throw e
+
+                logger("Waiting $waiting ms")
+
+                wait(waiting)
+                attempt++
+            }
         }
 
-        val result = api.interpreter(
-            previewQuery(TALLINN_BOX)
-        )
-
-        assertTrue(result.elements.isEmpty())
-        assertEquals(3, server.requestCount)
-        assertEquals(listOf(1000L, 2000L), waits)
-    }
-
-    @Test
-    fun badRequestIsNotRetried() = runBlocking {
-        server.enqueue(
-            MockResponse().setResponseCode(400)
-        )
-
-        val result = safeCall {
-            client().interpreter(
-                previewQuery(TALLINN_BOX)
-            )
-        }
-
-        assertEquals(
-            NetworkResult.HttpError(400),
-            result
-        )
-
-        assertEquals(1, server.requestCount)
-    }
-
-    @Test
-    fun invalidJsonIsNotRetried() = runBlocking {
-        server.enqueue(
-            MockResponse()
-                .setResponseCode(200)
-                .setBody("invalid json")
-        )
-
-        val result = safeCall {
-            client().interpreter(
-                previewQuery(TALLINN_BOX)
-            )
-        }
-
-        assertEquals(
-            NetworkResult.ParseError,
-            result
-        )
-
-        assertEquals(1, server.requestCount)
-    }
-
-    @Test
-    fun cancellationStopsRetry() = runBlocking {
-        server.enqueue(
-            MockResponse().setResponseCode(503)
-        )
-
-        val waiting = CompletableDeferred<Unit>()
-        val never = CompletableDeferred<Unit>()
-
-        val api = client {
-            waiting.complete(Unit)
-            never.await()
-        }
-
-        val job = launch {
-            api.interpreter(
-                previewQuery(TALLINN_BOX)
-            )
-        }
-
-        kotlinx.coroutines.withTimeout(10000L) {
-            waiting.await()
-        }
-
-        job.cancelAndJoin()
-
-        assertEquals(1, server.requestCount)
-    }
-
-    @Test
-    fun retryAfterHasPriority() {
-        assertEquals(
-            5000L,
-            retryDelay(
-                code = 429,
-                attempt = 1,
-                retryAfterMs = 5000L
-            )
-        )
-    }
-
-    @Test
-    fun excessiveRetryAfterIsRejected() {
-        assertNull(
-            retryDelay(
-                code = 429,
-                attempt = 1,
-                retryAfterMs = NETWORK_TIMEOUT_MS + 1
-            )
-        )
-    }
-
-    @Test
-    fun retryLimitIsRespected() {
-        assertNull(
-            retryDelay(
-                code = 503,
-                attempt = MAX_ATTEMPTS
-            )
-        )
-    }
-
-    @Test
-    fun connectionErrorCanBeRetried() {
-        assertEquals(
-            1000L,
-            retryDelay(
-                code = null,
-                attempt = 1
-            )
-        )
+        error("Unreachable")
     }
 }
