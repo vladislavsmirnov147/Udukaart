@@ -1,0 +1,41 @@
+KT8 – Ülesanne 2. Paranda neli püsivuse viga
+
+Lisasin projekti Roomi andmebaasi, BrokenPersistence.kt faili ja BrokenPersistenceTest.kt testid.
+
+1. Lõigu pikkuse arvutamine
+
+Enne parandust näitas test linnaosa pikkuseks 200 meetrit, kuigi tegelik pikkus oli 100 meetrit. Põhjuseks oli see, et kahe avatud osaga lõigu pikkus liideti kaks korda. Pärast parandust on lõigu pikkus 100 meetrit ja avatud osade pikkus kokku 50 meetrit.
+
+2. Linnaosata lõigud
+
+Enne parandust oli linnaosade meetrite summa 100 meetrit, kuigi kogu võrgu pikkus oli 160 meetrit. Puudu oli 60 meetrit. Eemaldasin tingimuse, mis jättis linnaosata lõigud välja. Nüüd on need eraldi real ning linnaosade meetrite summa võrdub osakaalu nimetajaga.
+
+3. Osakaalu automaatne uuendamine
+
+Enne parandust andis Flow algväärtuse 0% ja lõpetas töö. Pärast andmebaasi kirjutamist uut väärtust ei tulnud. Test näitas teadet „Expected item but found Complete“.
+
+Lisasin Roomi päringu, mis tagastab Flow. Pärast parandust muutub osakaal automaatselt 0%-lt 25%-le.
+
+4. Päevade järjestamine
+
+Enne parandust oli kuupäevade järjekord 31.01.2026 ja 01.02.2026. Kuupäevi järjestati tekstina.
+
+Pärast parandust järjestatakse päevad avamise aja järgi. Õige järjekord on 01.02.2026 ja 31.01.2026.
+
+Testimise tulemused
+
+Enne parandusi: 11 testi, 4 ebaõnnestunud.
+
+Pärast esimest parandust: 11 testi, 3 ebaõnnestunud. Test segmentLengthCountedOnce läbis kontrolli.
+
+Pärast teist parandust: 11 testi, 2 ebaõnnestunud. Test districtlessSegmentIncluded läbis kontrolli.
+
+Pärast kolmandat parandust: 11 testi, 1 ebaõnnestunud. Test coverageUpdatesAfterWrite läbis kontrolli.
+
+Pärast neljandat parandust: kõik 11 testi läbisid kontrolli. Test daysSortedChronologically läbis samuti kontrolli.
+
+Näidisandmetes ei ilmnenud vead, sest puudusid neid esile kutsuvad olukorrad: mitu avatud osa ühel lõigul, linnaosata lõigud, kirjutamine Flow kogumise ajal ja kuupäevad erinevatest kuudest.
+
+Kuna L08 näiteprojekt ei olnud kättesaadav, lõin vajaliku Roomi andmebaasi struktuuri ja testandmed olemasolevas Udukaart projektis.
+
+Lõpptulemus: BUILD SUCCESSFUL.
