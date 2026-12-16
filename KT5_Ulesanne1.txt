@@ -1,0 +1,71 @@
+KT5 — Ülesanne 1: Loe paigutus eelvaadetest välja
+
+1. StreetList.kt eelvaated
+
+Nimekirjal on kolm põhilist olekut:
+
+- Laadimisolek – andmeid alles laaditakse.
+- Tühi olek – nimekirjas ei ole andmeid ja kasutajale kuvatakse selgitav tekst.
+- Täidetud olek – nimekirjas kuvatakse tänavate andmed.
+
+Eelvaadete erinevus tuleb komponendile antud olekust, mitte erinevast komponendi koodist.
+
+Neljanda eelvaate täpset sisu ei saanud ilma L05 näiteprojektita kontrollida.
+
+2. SettingsForm.kt vigase välja eelvaade
+
+Viga antakse komponendile väljast cityError parameetriga.
+
+isError muudab sisestusvälja veavärvi.
+
+supportingText kuvab selgitava teksti, mis aitab kasutajal viga parandada.
+
+3. MainActivity.kt tume eelvaade
+
+Tumeda režiimi eelvaates kasutatakse dynamicColor = false.
+
+See lülitab dünaamilised värvid välja ja võimaldab näha rakenduse enda värvipaletti.
+
+4. Suure fondi eelvaade
+
+Suure fondi korral muutub tekst suuremaks ja võib võtta rohkem ruumi.
+
+Paigutus peab kohanduma teksti suurusega. Tekst ei tohi jääda lõigatuks ega teiste elementide alla.
+
+5. Miks tühi ja laadimisolek on ekraani osa?
+
+Andmete laadimine ja andmete puudumine on rakenduse tavalised olekud.
+
+Kasutaja peab aru saama, kas andmeid laaditakse või nimekiri on tühi.
+
+Seetõttu tuleb mõlemad olekud kasutajaliideses läbi mõelda.
+
+6. Miks tekstisuurus tuleb teema tüpograafiaskaalast?
+
+MaterialTheme.typography annab tekstile sobiva stiili vastavalt tema rollile.
+
+See muudab rakenduse välimuse ühtlaseks ja aitab arvestada kasutaja valitud fondisuurusega.
+
+7. Miks StreetList kasutab contentPadding'ut?
+
+contentPadding lisab vahed keritava nimekirja sisule.
+
+See võimaldab nimekirjal kerida ülemise ja alumise riba alt läbi.
+
+Tavaline padding vähendab nimekirja enda kasutatavat ala.
+
+8. Kust tulevad näidisandmed?
+
+Näidisandmeid kasutatakse komponentide eelvaadetes ilma andmebaasi ja võrguühenduseta.
+
+Neid hoitakse ühes kohas, et samu andmeid saaks kasutada erinevates eelvaadetes ja neid oleks lihtne muuta.
+
+Täpse faili nime ei saanud ilma näiteprojektita kontrollida.
+
+9. Mitu eelvaadet on projektis kokku?
+
+Ülesande järgi lisandus L05 projektis üheksa uut eelvaadet.
+
+Kõigi projektis olevate eelvaadete täpset arvu ei saanud kontrollida, sest L05 näiteprojekti lähtekood ei olnud kättesaadav.
+
+Vastused põhinevad L05 loengumaterjalil ja C05 ülesande kirjeldusel.
