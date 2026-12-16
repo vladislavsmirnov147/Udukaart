@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="street_progress_summary">Completed %1$d of %2$d streets</string>
+</resources>

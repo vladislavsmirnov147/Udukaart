@@ -62,20 +62,31 @@ class MainActivity : ComponentActivity() {
                     }
                 }
 
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Column(
+                Scaffold(
+                    modifier = Modifier.fillMaxSize()
+                ) { innerPadding ->
+                    UdukaartNavigation(
                         modifier = Modifier
+                            .fillMaxSize()
                             .padding(innerPadding)
-                            .verticalScroll(rememberScrollState())
                     ) {
-                        MapRoute()
+                        Column(
+                            modifier = Modifier
+                                .verticalScroll(rememberScrollState())
+                        ) {
+                            MapRoute()
 
-                        DiscoverySettings(
-                            enabled = discoveryEnabled,
-                            onEnabledChange = { discoveryEnabled = it },
-                            minAccuracy = minAccuracy,
-                            onMinAccuracyChange = { minAccuracy = it }
-                        )
+                            DiscoverySettings(
+                                enabled = discoveryEnabled,
+                                onEnabledChange = {
+                                    discoveryEnabled = it
+                                },
+                                minAccuracy = minAccuracy,
+                                onMinAccuracyChange = {
+                                    minAccuracy = it
+                                }
+                            )
+                        }
                     }
                 }
             }

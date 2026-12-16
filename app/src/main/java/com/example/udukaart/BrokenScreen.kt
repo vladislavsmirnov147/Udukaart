@@ -19,7 +19,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.udukaart.ui.theme.UdukaartTheme
 
-data class Street(val name: String)
+data class Street(
+    val name: String,
+    val id: Long = 0L,
+    val fullyWalked: Boolean = false
+)
 
 data class PhotoItem(val id: Int, val label: String)
 

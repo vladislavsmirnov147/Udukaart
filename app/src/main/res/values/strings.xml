@@ -10,4 +10,5 @@
     <string name="setup_city_error">Vali linn kataloogist.</string>
     <string name="setup_accuracy_error">Sisesta väärtus vahemikus 5–50 m.</string>
     <string name="setup_saved">Seaded salvestatud.</string>
+    <string name="street_progress_summary">Läbitud %1$d tänavat %2$d-st</string>
 </resources>

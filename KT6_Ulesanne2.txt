@@ -1,0 +1,45 @@
+KT6 – Ülesanne 2
+
+Paranda neli arhitektuuriviga
+
+1. ViewModel-i loomine
+
+Algses koodis loodi ViewModel remember-i abil. Seadme pööramisel võib see põhjustada uue ViewModel-i loomise. Vana ViewModel ei ole seotud ViewModelStoreOwner-i elutsükliga ja seda ei puhastata automaatselt õigel ajal.
+
+Parandatud koodis kasutatakse viewModel() funktsiooni ja Factory-t. ViewModel-i eluiga määrab navigeerimise sihtkoha ViewModelStoreOwner. Pärast parandust peaks seadme pööramisel init-rida Logcatis ilmuma ainult üks kord.
+
+2. Olek ja tekstiresursid
+
+Algses koodis oli kokkuvõtte tekst otse ViewModel-is eesti keeles. Nüüd sisaldab BrokenProgressUiState ainult läbitud tänavate arvu, tänavate koguarvu ja läbimata tänavate loendit.
+
+Kokkuvõtte tekst tuleb stringResource() kaudu failidest values/strings.xml ja values-en/strings.xml.
+
+3. Marsruudikiht ja olekuta ekraan
+
+Jagasin ekraani kaheks: BrokenProgressRoute ja BrokenProgressScreen.
+
+BrokenProgressRoute loob ViewModel-i ja kogub olekut collectAsStateWithLifecycle() abil. BrokenProgressScreen saab oleku ja tagasikutse parameetritena.
+
+Varem takistas eelvaate loomist sõltuvus rakenduse kontekstist ja ViewModel-ist. Nüüd on kaks töötavat eelvaadet: ProgressEstonianPreview ja ProgressEnglishPreview.
+
+4. Navigeerimine
+
+Eemaldasin ViewModel-ist onOpenStreet tagasikutse. Navigeerimine toimub nüüd Navigation.kt failis.
+
+Vana tagasikutse hoidmine ViewModel-is võib pärast seadme pööramist põhjustada vale või mittetöötava navigeerimise. Uues lahenduses antakse tagasikutse otse ekraanile.
+
+5. Kõige kallim arhitektuuriviga
+
+Minu arvates oleks kõige kallim viga ViewModel-i vale loomine, sest see võib põhjustada oleku kadumist, korduvat andmete laadimist ja ressursside liigset kasutamist.
+
+6. Kontrollimine
+
+Projekti kompileerimine õnnestus (BUILD SUCCESSFUL).
+
+Mõlemad eelvaated töötavad ja näitavad õiget kokkuvõtet:
+
+Eesti keeles: Läbitud 2 tänavat 5-st.
+
+Inglise keeles: Completed 2 of 5 streets.
+
+Mõlemas eelvaates kuvatakse kolm läbimata tänavat. Kontrollimiseks kasutasin FakeStreetRepository näidisandmeid.
