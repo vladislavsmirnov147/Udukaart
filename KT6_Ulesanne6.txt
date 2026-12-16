@@ -1,0 +1,40 @@
+KT6 – Ülesanne 6
+Ühekordne teade kanaliga
+
+Lõin faili SharedMapViewModel.kt. ViewModel saab linna nime ja foto ID tehase kaudu.
+
+Lõin sündmuse SharedMapEvent.PhotoMissing, mis sisaldab puuduva foto ID-d. Sündmus saadetakse init-plokis, kui lingis määratud fotot ei ole.
+
+Kasutasin kolme erinevat lahendust.
+
+1. SharedFlow
+
+MutableSharedFlow kasutab replay = 0. Kui sündmus saadetakse enne kogumise alustamist, läheb sündmus kaduma.
+
+Oodatav tulemus: avamisel 0 teadet ja pärast kolme pööramist kokku 0 teadet.
+
+2. Channel
+
+Channel.BUFFERED säilitab sündmuse kuni selle vastuvõtmiseni. receiveAsFlow() võimaldab sündmusi koguda Flow kaudu.
+
+Oodatav tulemus: avamisel 1 teade ja pärast kolme pööramist kokku 1 teade.
+
+3. StateFlow
+
+MutableStateFlow säilitab viimase väärtuse. Ilma kviteeringuta saab uus koguja pärast seadme pööramist sama sündmuse uuesti.
+
+Oodatav tulemus: avamisel 1 teade ja pärast kolme pööramist kokku 4 teadet.
+
+Sündmus saadetakse ViewModeli init-plokis trySend() meetodiga. Sündmuste kogumine algab SharedMapContent-is LaunchedEffect-i sees. Sündmuse saatmine toimub enne kogumise alustamist.
+
+Kui seadet pööratakse Snackbar-i kuvamise ajal, siis Channel-i korral teade kaob koos vana ekraaniga ja juba vastu võetud sündmust uuesti ei kuvata.
+
+Lõplikuks lahenduseks valisin Channel-i, sest see säilitab sündmuse kuni vastuvõtmiseni ega korda juba vastu võetud sündmust.
+
+Sündmuste voog on väljapoole nähtav Flow-na. Snackbar-i tekst tuleb strings.xml ressursist. MapScreen ei tegele sündmustega.
+
+Olemasoleva foto korral sündmust ei saadeta.
+
+Kõik kolm lahendust kompileerusid edukalt. Lõplik Channel-i lahendus kompileerus samuti edukalt.
+
+Tulemus: BUILD SUCCESSFUL.
