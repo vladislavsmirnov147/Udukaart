@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Column
@@ -35,6 +36,32 @@ class MainActivity : ComponentActivity() {
 
     private var sharedText by mutableStateOf<String?>(null)
 
+    private var deepLinkResult by
+    mutableStateOf<DeepLinkResult?>(null)
+
+    private fun handleIncomingIntent(intent: Intent?) {
+        sharedText = readSharedText(intent)
+
+        if (intent?.action != Intent.ACTION_VIEW) {
+            deepLinkResult = null
+            return
+        }
+
+        val uri = intent.data
+
+        if (
+            uri?.scheme == "udukaart" &&
+            uri.host == "shared"
+        ) {
+            deepLinkResult = null
+            return
+        }
+
+        deepLinkResult = parseDeepLink(
+            uri?.toString().orEmpty()
+        )
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -42,7 +69,7 @@ class MainActivity : ComponentActivity() {
             Log.d("Udukaart", "onCreate")
         }
 
-        sharedText = readSharedText(intent)
+        handleIncomingIntent(intent)
 
         enableEdgeToEdge()
 
@@ -56,17 +83,29 @@ class MainActivity : ComponentActivity() {
                     mutableFloatStateOf(15f)
                 }
 
-                LaunchedEffect(discoveryEnabled, minAccuracy) {
+                LaunchedEffect(
+                    discoveryEnabled,
+                    minAccuracy
+                ) {
                     if (BuildConfig.DEBUG) {
-                        Log.d("Udukaart", "Discovery settings changed")
+                        Log.d(
+                            "Udukaart",
+                            "Discovery settings changed"
+                        )
                     }
                 }
 
-                DisposableEffect(discoveryEnabled, walkDetection) {
+                DisposableEffect(
+                    discoveryEnabled,
+                    walkDetection
+                ) {
                     if (discoveryEnabled) {
                         walkDetection.subscribe {
                             if (BuildConfig.DEBUG) {
-                                Log.d("Udukaart", "Walk detected")
+                                Log.d(
+                                    "Udukaart",
+                                    "Walk detected"
+                                )
                             }
                         }
                     }
@@ -76,44 +115,67 @@ class MainActivity : ComponentActivity() {
                     }
                 }
 
+                BackHandler(
+                    enabled = deepLinkResult != null
+                ) {
+                    deepLinkResult = null
+                }
+
                 Scaffold(
                     modifier = Modifier.fillMaxSize()
                 ) { innerPadding ->
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(innerPadding)
-                    ) {
-                        if (BuildConfig.DIAGNOSTICS) {
-                            SharedTextPanel(
-                                text = sharedText
+                    val result = deepLinkResult
+
+                    if (result != null) {
+                        DeepLinkScreen(
+                            result = result,
+                            onClose = {
+                                deepLinkResult = null
+                            },
+                            modifier = Modifier.padding(
+                                innerPadding
                             )
-                        }
-
-                        UdukaartNavigation(
+                        )
+                    } else {
+                        Column(
                             modifier = Modifier
-                                .weight(1f)
-                                .fillMaxWidth()
-                        ) { cityName, onCityPickerClick ->
-                            Column(
-                                modifier = Modifier
-                                    .verticalScroll(rememberScrollState())
-                            ) {
-                                MapRoute(
-                                    cityName = cityName,
-                                    onCityPickerClick = onCityPickerClick
+                                .fillMaxSize()
+                                .padding(innerPadding)
+                        ) {
+                            if (BuildConfig.DIAGNOSTICS) {
+                                SharedTextPanel(
+                                    text = sharedText
                                 )
+                            }
 
-                                DiscoverySettings(
-                                    enabled = discoveryEnabled,
-                                    onEnabledChange = {
-                                        discoveryEnabled = it
-                                    },
-                                    minAccuracy = minAccuracy,
-                                    onMinAccuracyChange = {
-                                        minAccuracy = it
-                                    }
-                                )
+                            UdukaartNavigation(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxWidth()
+                            ) { cityName, onCityPickerClick ->
+                                Column(
+                                    modifier = Modifier
+                                        .verticalScroll(
+                                            rememberScrollState()
+                                        )
+                                ) {
+                                    MapRoute(
+                                        cityName = cityName,
+                                        onCityPickerClick =
+                                            onCityPickerClick
+                                    )
+
+                                    DiscoverySettings(
+                                        enabled = discoveryEnabled,
+                                        onEnabledChange = {
+                                            discoveryEnabled = it
+                                        },
+                                        minAccuracy = minAccuracy,
+                                        onMinAccuracyChange = {
+                                            minAccuracy = it
+                                        }
+                                    )
+                                }
                             }
                         }
                     }
@@ -125,7 +187,8 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        sharedText = readSharedText(intent)
+
+        handleIncomingIntent(intent)
 
         if (BuildConfig.DEBUG) {
             Log.d("Udukaart", "onNewIntent")
@@ -200,7 +263,9 @@ private fun SharedTextPanel(
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(max = 160.dp)
-                .verticalScroll(rememberScrollState()),
+                .verticalScroll(
+                    rememberScrollState()
+                ),
             style = MaterialTheme.typography.bodyMedium
         )
     }

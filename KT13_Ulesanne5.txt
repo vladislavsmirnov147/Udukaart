@@ -1,0 +1,120 @@
+KT13 – Ülesanne 5
+
+Jagatav link kohale ja tema kontroll
+
+Lisasin failid DeepLink.kt, DeepLinkScreen.kt ja DeepLinkTest.kt.
+
+Muutsin faile MainActivity.kt ja AndroidManifest.xml.
+
+Süvalinkide loomine
+
+Lõin kaks lingi tüüpi: koha link ja linnaosa link.
+
+Koha lingi näide:
+
+udukaart://koht?lat=59.437&lon=24.745
+
+Linnaosa lingi näide:
+
+udukaart://linnaosa?linn=Tallinn&nimi=Kesklinn
+
+Funktsioon buildPlaceLink loob koordinaatidega lingi.
+
+Funktsioon buildDistrictLink loob linnaosa lingi.
+
+Funktsioon parseDeepLink kontrollib lingi sisu ja tagastab tulemuse.
+
+Linkide kontrollimine
+
+Lubatud skeem on udukaart.
+
+Lubatud sihtkohad on koht ja linnaosa.
+
+Laiuskraad peab olema vahemikus -90 kuni 90.
+
+Pikkuskraad peab olema vahemikus -180 kuni 180.
+
+Kontrollin ka puuduvad, korduvad ja tundmatud parameetrid.
+
+Vigase lingi korral tagastatakse konkreetne veateade.
+
+Lingi maksimaalseks pikkuseks valisin 2048 märki.
+
+Testimise näited
+
+udukaart://koht?lat=59.437&lon=24.745
+
+Tulemus: korrektne link.
+
+udukaart://admin
+
+Tulemus: UNKNOWN_TARGET.
+
+udukaart://koht?lat=91&lon=24
+
+Tulemus: OUT_OF_RANGE.
+
+udukaart://koht?lat=abc&lon=24
+
+Tulemus: INVALID_COORDINATE.
+
+udukaart://koht?lon=24
+
+Tulemus: MISSING_PARAMETER.
+
+udukaart://koht?lat=59&lat=60&lon=24
+
+Tulemus: DUPLICATE_PARAMETER.
+
+udukaart://linnaosa?linn=Tallinn&nimi=Kesklinn
+
+Tulemus: LOCKED_CONTENT.
+
+Turvalisus
+
+Linki ei usaldata automaatselt.
+
+Lukustatud linnaosa ei saa avada ainult lingi abil.
+
+Kui lingile lisatakse unlocked=true või admin=true, lükatakse link tagasi.
+
+Samuti kontrollitakse vigaseid arvulisi väärtusi, näiteks NaN ja Infinity.
+
+Lingi loomise ja lugemise test
+
+Kontrollisin, et loodud lingi lugemisel saadakse tagasi samad andmed.
+
+Koha lingi testis saadi tagasi koordinaadid 59.437 ja 24.745.
+
+Linnaosa lingi testis saadi tagasi Tallinn ja Põhja-Tallinn.
+
+Kontrollisin ka täpitähti, tühikuid ja erimärke sisaldavaid linnaosa nimesid.
+
+Kõik need testid läbisid edukalt.
+
+Androidi rakendusega ühendamine
+
+AndroidManifest.xml failis lisasin udukaart skeemi vastuvõtmise.
+
+MainActivity töötleb linke meetodites onCreate ja onNewIntent.
+
+Säilitasin olemasoleva shared lingi eraldi käsitlemise.
+
+DeepLinkScreen kuvab korrektse koha koordinaadid ja kaardimarkeri.
+
+Vigase lingi korral kuvatakse tagasilükkamise põhjus.
+
+Automaatne testimine
+
+Teste kokku: 29.
+Ebaõnnestunud teste: 0.
+Vigu: 0.
+Vahele jäetud teste: 0.
+
+Testide kestus: 0,008 sekundit.
+
+Kõik 29 automaatset testi läbisid edukalt.
+
+Käivitasin automaatsed testid ja APK koostamise.
+
+BUILD SUCCESSFUL in 30s.
