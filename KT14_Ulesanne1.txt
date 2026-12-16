@@ -1,0 +1,131 @@
+KT14 – Ülesanne 1
+
+Jälgi kõndi algusest aruandeni
+
+1. Näiteprojekti testimine
+
+Tutvusin loengu L14 materjaliga ja failiga BrokenBackground.kt.
+
+Eraldi L14 näiteprojekt ei olnud kättesaadav, seetõttu ei saanud selle projekti teste käivitada ega tegelikku kõndi jälgida.
+
+2. Kõnni üleminekute tellimine
+
+Avastamine töötab ainult siis, kui seadetes on avastamine sisse lülitatud ja kolm vajalikku luba on olemas:
+
+- ACTIVITY_RECOGNITION
+- ACCESS_FINE_LOCATION
+- ACCESS_BACKGROUND_LOCATION
+
+Üleminekute tellimust uuendatakse rakenduse avamisel, nõusoleku andmisel, lubade muutmisel, avastamise lüliti muutmisel, seadme taaskäivitamisel ja rakenduse uuendamisel.
+
+Kui vajalik luba puudub või avastamine lülitatakse välja, tuleb tellimus eemaldada ja salvestusteenus peatada.
+
+Teenuse käivitab kõnni algus.
+
+3. Punkti salvestamine
+
+TrackingService saab asukohapunkti.
+
+Punkti järgi leitakse sobiv tänavalõik ja arvutatakse uued avatud meetrid.
+
+Punkt, avatud meetrid ja külastuse andmed tuleb salvestada ühe andmebaasi tehinguga.
+
+Külastuse andmed salvestatakse tabelisse visits.
+
+Kui tehing ebaõnnestub, ei tohi jääda ainult osa andmetest salvestatuks.
+
+4. Külastuse lõpetamine
+
+Kui inimene jääb seisma, ei tule enam uusi asukohapunkte.
+
+Teenuse lõpetamisel planeeritakse WorkManageri abil külastuse lõpu kontroll.
+
+Failis BrokenBackground.kt teeb seda scheduleVisitCheck.
+
+VisitCheckWorker kontrollib, kas külastus on lõppenud.
+
+Funktsioon closeVisitIfOver sulgeb külastuse andmebaasi tehinguga.
+
+Õige lõpuaeg peab olema viimase uue meetri avamise aeg pluss ettenähtud vaikuse aeg.
+
+Kui viimane uus meeter avanes kell 16.50 ja kõnd lõppes kell 17.00, planeeritakse kontroll kell 17.00 pluss VISIT_END_MS.
+
+Külastuse lõpuaeg on 16.50 pluss VISIT_END_MS.
+
+Kontroll võib Doze'i tõttu toimuda hiljem, kuid see ei tohi muuta külastuse tegelikku lõpuaega.
+
+VISIT_END_MS täpset väärtust ei saanud näiteprojekti puudumise tõttu kontrollida.
+
+Kui teenus lõpetatakse ja kontroll on planeeritud, lõpetab külastuse VisitCheckWorker. Kui protsess tapetakse enne töö planeerimist, ei ole onDestroy käivitumine garanteeritud.
+
+5. Perioodilised tööd ja piirangud
+
+Loengu materjalis on viis perioodilist tööd.
+
+Ala graafi värskendus:
+
+Iga 7 päeva järel, WiFi kaudu. Teedevõrk muutub aeglaselt ja andmete allalaadimine võib olla mahukas.
+
+Protsendi ümberarvutus:
+
+Iga päev, kui aku ei ole tühi. Arvutamine kasutab protsessorit ja kulutab akut.
+
+Plaatide eelsoojendus:
+
+Iga päev, WiFi ja laadimise ajal. Töö on mahukas, kuid ei ole kiireloomuline.
+
+Vidina uuendus:
+
+Iga 6 tunni järel. Vidin ei pea ise pidevalt andmeid küsima.
+
+Vanade punktide koristus:
+
+Iga 7 päeva järel. Eesmärk on kasutaja privaatsuse kaitsmine.
+
+Punktide sobitamine toimub esiplaani teenuses.
+
+Fotode pisipiltide loomine on ühekordne töö.
+
+Varunduse ettevalmistamise algatab kasutaja ise.
+
+Piirangud aitavad vähendada aku ja mobiilse interneti kasutamist.
+
+6. WorkManageri poliitikad
+
+KEEP jätab olemasoleva perioodilise töö alles. Uus planeerimiskutse ei muuda ajakava.
+
+UPDATE uuendab olemasoleva töö tingimusi, kuid säilitab ajakava aluseks oleva aja.
+
+CANCEL_AND_REENQUEUE tühistab vana töö ja planeerib uue töö. Ajakava algab uuesti.
+
+Kui rakendus avatakse kolm korda ja kõik viis perioodilist tööd planeeritakse unikaalsete nimede ning KEEP-poliitikaga, jääb alles viis perioodilist tööd, mitte viisteist.
+
+See on loogiline tulemus, mida ei saanud näiteprojektis mõõta.
+
+7. BootReceiver
+
+BootReceiver taastab pärast seadme taaskäivitamist või rakenduse uuendamist kõnni üleminekute tellimuse.
+
+Enne tellimist kontrollitakse avastamise seadet ja vajalikke lubasid.
+
+BootReceiver ei käivita TrackingService'it.
+
+Teenust on vaja alles siis, kui kasutaja hakkab päriselt kõndima.
+
+8. Avastamise väljalülitamine kõnni ajal
+
+Kui avastamine lülitatakse kõnni ajal välja, tuleb eemaldada üleminekute tellimus ja peatada TrackingService.
+
+Järgmine kõnd ei tohi teenust automaatselt käivitada, kui avastamine on välja lülitatud.
+
+9. Kokkuvõte
+
+WorkManager sobib edasilükatavate ja perioodiliste tööde jaoks.
+
+TrackingService sobib asukoha salvestamiseks kõnni ajal.
+
+Külastuse tegelik lõpuaeg ei tohi sõltuda taustatöö käivitamise ajast.
+
+Analüüs põhineb loengu L14 materjalil, ülesande C14 kirjeldusel ja failil BrokenBackground.kt.
+
+Näiteprojekti puudumise tõttu ei kontrollinud tegelikke funktsioonide kutsujaid, andmebaasi tehinguid ega perioodiliste tööde arvu töötavas rakenduses.
