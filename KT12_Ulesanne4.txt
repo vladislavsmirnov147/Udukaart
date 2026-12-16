@@ -1,0 +1,68 @@
+KT12 – Ülesanne 4
+
+Parooliga krüpteeritud eksport
+
+Lisasin failid ExportCipher.kt, PasswordExport.kt ja PasswordExportTest.kt.
+
+Faili krüpteerimiseks kasutasin AES/GCM algoritmi ja 256-bitist võtit.
+
+Võtme tuletamine
+
+Võti tuletatakse kasutaja paroolist PBKDF2WithHmacSHA256 algoritmiga.
+
+Kasutasin 600 000 iteratsiooni ja 16-baidist juhuslikku soola.
+
+Iga ekspordi jaoks luuakse uus sool ja IV. Seetõttu on sama faili ja sama parooliga tehtud ekspordid erinevad.
+
+Parooli ei salvestata faili ega kirjutata logisse.
+
+Faili vorming
+
+Faili päis sisaldab järgmisi andmeid:
+
+Failivormingu tunnus – 4 baiti.
+Versioon – 1 bait.
+Iteratsioonide arv – 4 baiti.
+Sool – 16 baiti.
+
+Pärast päist on 12-baidine IV, krüpteeritud andmed ja autentimissilt.
+
+Faili saab avada teises seadmes õige parooliga. Android Keystore'i võtit ei ole selleks vaja.
+
+Faili töötlemine
+
+Andmeid loetakse ja kirjutatakse voona, kasutades 8192-baidist puhvrit.
+
+Dekrüpteerimisel kasutatakse ajutist faili. Andmed väljastatakse alles pärast edukat kontrollimist.
+
+Vale parooli või rikutud faili korral kuvatakse veateade „Vale parool või rikutud fail“.
+
+Võtme tuletamise kiiruse mõõtmine
+
+Iteratsioonide arv: 600 000.
+
+Esimene mõõtmine: 593,1472 ms.
+Teine mõõtmine: 611,1458 ms.
+Kolmas mõõtmine: 582,4164 ms.
+
+Keskmine aeg: 595,5698 ms.
+
+Valisin 600 000 iteratsiooni, sest aeglane võtme tuletamine muudab paroolide järjest proovimise raskemaks. Ligikaudu 0,6 sekundit on ekspordi jaoks vastuvõetav ooteaeg.
+
+Testimine
+
+Õige parooliga taastati algsed andmed.
+Vale parool lükati tagasi.
+Tühi parool lükati tagasi.
+Rikutud fail lükati tagasi.
+Kärbitud fail lükati tagasi.
+Vigane päis lükati tagasi.
+Erinevate eksportide soolad olid erinevad.
+1 MiB suuruse faili krüpteerimine ja taastamine õnnestus.
+Võtme tuletamise kiirus mõõdeti edukalt.
+
+Teste kokku: 9.
+Ebaõnnestunud teste: 0.
+Vigu: 0.
+
+Kõik üheksa testi läbisid edukalt.
