@@ -1,0 +1,113 @@
+KT13 – Ülesanne 6
+
+Jagatud pildi vastuvõtt ja otseteed
+
+Lisasin failid SavedPhotoRepository.kt, SharedPhotoImport.kt, AppShortcuts.kt, ShareTargetTest.kt ja AppShortcutsTest.kt.
+
+Muutsin faile ShareTarget.kt, AppContainer.kt, MainActivity.kt ja AndroidManifest.xml.
+
+Fotode vastuvõtmine
+
+Lisasin ACTION_SEND ja ACTION_SEND_MULTIPLE toetuse.
+
+Rakendus saab vastu võtta ühe või mitu jagatud fotot.
+
+Ühe jagamisega saab vastu võtta kuni 9 fotot.
+
+Kontrollin Intenti tegevust, MIME tüüpi, fotode arvu ja URI aadresse.
+
+Lubatud on content:// aadressid.
+
+file:// ja https:// aadressid lükatakse tagasi.
+
+Tühjad ja liiga suure fotode arvuga päringud lükatakse tagasi.
+
+Fotode salvestamine
+
+Fotode importimine toimub taustal Dispatchers.IO abil.
+
+Salvestamiseks kasutatakse teises ülesandes parandatud addPicked funktsiooni.
+
+See funktsioon kopeerib foto rakenduse enda kausta, eemaldab GPS-andmed ja loob pisipildi.
+
+Praegu toetab import JPEG-formaadis fotosid.
+
+Pärast importimist kuvatakse salvestatud ja tagasi lükatud fotode arv.
+
+Album
+
+Asendasin FakeAlbumRepository päris salvestatud fotode hoidjaga.
+
+Fotode andmed salvestatakse SharedPreferences abil.
+
+Fotod järjestatakse pildistamise aja järgi.
+
+Pärast importimist avatakse album.
+
+Roomi andmebaasi versiooni ei muutnud.
+
+Dünaamilised otseteed
+
+Lisasin kolm otseteed:
+
+Album – udukaart://album
+
+Kaart – udukaart://kaart
+
+Linnaosa – linnaosa avamise link.
+
+Otseteede registreerimiseks kasutatakse ShortcutManagerit.
+
+Igal otseteel on erinev ID.
+
+Linnaosa otsetee uuendamise test
+
+Enne uuendamist:
+
+udukaart://linnaosa?linn=Tallinn&nimi=Kesklinn
+
+Pärast uuendamist:
+
+udukaart://linnaosa?linn=Tallinn&nimi=Lasnam%C3%A4e
+
+Linnaosa otsetee ID jäi samaks.
+
+Albumi ja kaardi otseteed ei muutunud.
+
+Automaatne testimine
+
+ShareTargetTest:
+
+Teste kokku: 11.
+Ebaõnnestunud teste: 0.
+Vigu: 0.
+Testide kestus: 0,010 sekundit.
+
+AppShortcutsTest:
+
+Teste kokku: 7.
+Ebaõnnestunud teste: 0.
+Vigu: 0.
+Testide kestus: 0,042 sekundit.
+
+Kõik 18 automaatset testi läbisid edukalt.
+
+Käivitasin automaatsed testid ja APK koostamise.
+
+BUILD SUCCESSFUL in 27s.
+
+Piirangud
+
+Fotode maksimaalseks arvuks valisin 9.
+
+Praegu toetab tegelik import ainult JPEG-formaati.
+
+Fotode kirjed salvestatakse SharedPreferences abil, mitte Roomi andmebaasi.
+
+Linnaosa otsetee uuendamise funktsioon on olemas.
+
+Linnaosade avamine on vaikimisi keelatud.
+
+Kaardi otsetee avab rakenduse põhiekraani.
+
+Automaatsed testid kontrollivad jagatud andmete valideerimist, otseteede andmeid ja linkide uuendamise loogikat.

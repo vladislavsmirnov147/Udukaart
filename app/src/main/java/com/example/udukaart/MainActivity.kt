@@ -3,6 +3,7 @@ package com.example.udukaart
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -28,7 +30,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.lifecycleScope
 import com.example.udukaart.ui.theme.UdukaartTheme
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
 
@@ -39,26 +43,80 @@ class MainActivity : ComponentActivity() {
     private var deepLinkResult by
     mutableStateOf<DeepLinkResult?>(null)
 
+    private var shortcutAlbum by mutableStateOf(false)
+
+    private fun importSharedPhotos(intent: Intent) {
+        when (val result = readSharedImages(intent)) {
+            is ShareResult.Rejected -> {
+                Toast.makeText(
+                    this,
+                    "Vigane jagamine: ${result.error.name}",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+
+            is ShareResult.Success -> {
+                val app =
+                    application as UdukaartApplication
+
+                lifecycleScope.launch {
+                    val importer = SharedPhotoImport(
+                        applicationContext,
+                        app.container.photoLibrary
+                    )
+
+                    val summary =
+                        importer.importPhotos(result)
+
+                    shortcutAlbum = true
+                    deepLinkResult = null
+
+                    Toast.makeText(
+                        this@MainActivity,
+                        "Salvestatud: ${summary.saved}, tagasi lükatud: ${summary.rejected}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }
+    }
+
     private fun handleIncomingIntent(intent: Intent?) {
         sharedText = readSharedText(intent)
+        shortcutAlbum = false
+        deepLinkResult = null
 
-        if (intent?.action != Intent.ACTION_VIEW) {
-            deepLinkResult = null
+        if (intent == null) return
+
+        if (
+            intent.action == Intent.ACTION_SEND_MULTIPLE ||
+            (
+                    intent.action == Intent.ACTION_SEND &&
+                            intent.type != "text/plain"
+                    )
+        ) {
+            importSharedPhotos(intent)
             return
         }
 
-        val uri = intent.data
-
-        if (
-            uri?.scheme == "udukaart" &&
-            uri.host == "shared"
-        ) {
-            deepLinkResult = null
+        if (intent.action != Intent.ACTION_VIEW) {
             return
+        }
+
+        when (intent.data?.toString()) {
+            "udukaart://album" -> {
+                shortcutAlbum = true
+                return
+            }
+
+            "udukaart://kaart",
+            "udukaart://shared" -> {
+                return
+            }
         }
 
         deepLinkResult = parseDeepLink(
-            uri?.toString().orEmpty()
+            intent.data?.toString().orEmpty()
         )
     }
 
@@ -69,7 +127,23 @@ class MainActivity : ComponentActivity() {
             Log.d("Udukaart", "onCreate")
         }
 
-        handleIncomingIntent(intent)
+        if (savedInstanceState == null) {
+            handleIncomingIntent(intent)
+        } else {
+            shortcutAlbum = savedInstanceState
+                .getBoolean("shortcutAlbum")
+
+            sharedText = savedInstanceState
+                .getString("sharedText")
+
+            deepLinkResult = savedInstanceState
+                .getString("deepLink")
+                ?.let { parseDeepLink(it) }
+        }
+
+        runCatching {
+            updateAppShortcuts(this)
+        }
 
         enableEdgeToEdge()
 
@@ -116,9 +190,12 @@ class MainActivity : ComponentActivity() {
                 }
 
                 BackHandler(
-                    enabled = deepLinkResult != null
+                    enabled =
+                        deepLinkResult != null ||
+                                shortcutAlbum
                 ) {
                     deepLinkResult = null
+                    shortcutAlbum = false
                 }
 
                 Scaffold(
@@ -126,7 +203,26 @@ class MainActivity : ComponentActivity() {
                 ) { innerPadding ->
                     val result = deepLinkResult
 
-                    if (result != null) {
+                    if (shortcutAlbum) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(innerPadding)
+                        ) {
+                            Button(
+                                onClick = {
+                                    shortcutAlbum = false
+                                }
+                            ) {
+                                Text("Tagasi")
+                            }
+
+                            AlbumScreenRoute(
+                                onOpenPhoto = {},
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                    } else if (result != null) {
                         DeepLinkScreen(
                             result = result,
                             onClose = {
@@ -181,6 +277,27 @@ class MainActivity : ComponentActivity() {
                     }
                 }
             }
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+
+        outState.putBoolean(
+            "shortcutAlbum",
+            shortcutAlbum
+        )
+
+        outState.putString(
+            "sharedText",
+            sharedText
+        )
+
+        if (deepLinkResult != null) {
+            outState.putString(
+                "deepLink",
+                intent.data?.toString()
+            )
         }
     }
 

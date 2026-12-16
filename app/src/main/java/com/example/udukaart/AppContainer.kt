@@ -29,8 +29,19 @@ class AppContainer(context: Context) {
     val streetRepository: StreetRepository =
         FakeStreetRepository()
 
+    val savedPhotos =
+        SavedPhotoRepository(
+            context.applicationContext
+        )
+
     val albumRepository: AlbumRepository =
-        FakeAlbumRepository()
+        savedPhotos
+
+    val photoLibrary =
+        PhotoLibrary(
+            context.applicationContext,
+            savedPhotos
+        )
 
     val database: UdukaartDatabase by lazy {
         UdukaartDatabase.create(context.applicationContext)
