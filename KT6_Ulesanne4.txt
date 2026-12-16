@@ -1,0 +1,20 @@
+KT6 – Ülesanne 4
+Ava jagatud kaart lingiga
+
+Lõin faili SharedMap.kt ja selles marsruudi SharedMapRoute, millel on @Serializable märgend. Marsruut sisaldab linna nime cityName ja foto identifikaatorit photoId, mille vaikeväärtus on null.
+
+Lingis udukaart://shared/Tartu?photoId=2 on Tartu tee osa ja photoId=2 päringu parameeter. Linna nimi on kohustuslik, kuid foto identifikaator on valikuline, sest selle vaikeväärtus on null.
+
+Navigation.kt failis seob navDeepLink<SharedMapRoute>(basePath = "udukaart://shared") lingi sihtkohaga. AndroidManifest.xml failis seob intent-filter lingi rakendusega. Filter sisaldab VIEW, DEFAULT, BROWSABLE, skeemi udukaart ja hosti shared.
+
+SharedMapContent saab linna tänavad StreetRepository kaudu ja edastab need MapScreen-ile. Kasutasin demonstratsiooniandmeid.
+
+Fotoga lingi avamisel peaks kuvatama Tartu kaart koos valitud fotoga 2. Ilma fotota link peaks avama sama linna kaardi ilma valitud fotota.
+
+Tagasipinu on kavandatud nii, et jagatud kaardilt tagasi liikudes jõuab kasutaja HomeRoute sihtkohta. Selleks kasutasin BackHandler-it ja popBackStack-i.
+
+Kui foto identifikaator ei ole arv, ei vasta see marsruudi Int-tüübile. Kui lingis puudub linn, ei vasta link kohustuslikule tee osale. Vigaste linkide tegelik käitumine vajab kontrollimist.
+
+Seadme pööramisel peaks valitud foto säilima rememberSaveable abil. Marsruudi argumendid saadakse uuesti toRoute kaudu.
+
+Kontrollisin projekti käsku assembleDebug kasutades. Tulemus: BUILD SUCCESSFUL.

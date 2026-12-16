@@ -1,5 +1,6 @@
 package com.example.udukaart
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,8 +15,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navDeepLink
 import androidx.navigation.toRoute
 import kotlinx.serialization.Serializable
+
 @Serializable
 data class CityRoute(val cityName: String)
 
@@ -124,6 +127,37 @@ fun UdukaartNavigation(
                     homeContent(route.cityName) {
                         navController.navigate(CityPickerDestination)
                     }
+                }
+
+                composable<SharedMapRoute>(
+                    deepLinks = listOf(
+                        navDeepLink<SharedMapRoute>(
+                            basePath = "udukaart://shared"
+                        )
+                    )
+                ) { entry ->
+                    val route = entry.toRoute<SharedMapRoute>()
+
+                    BackHandler {
+                        if (!navController.popBackStack<HomeRoute>(
+                                inclusive = false
+                            )
+                        ) {
+                            navController.navigate(HomeRoute) {
+                                popUpTo<MapGraph> {
+                                    inclusive = false
+                                }
+                                launchSingleTop = true
+                            }
+                        }
+                    }
+
+                    SharedMapContent(
+                        route = route,
+                        onCityPickerClick = {
+                            navController.navigate(CityPickerDestination)
+                        }
+                    )
                 }
 
                 composable<StreetListRoute> {

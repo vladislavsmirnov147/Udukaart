@@ -41,7 +41,8 @@ fun MapScreen(
     onAlbumClick: () -> Unit,
     modifier: Modifier = Modifier,
     cityName: String = "Tartu",
-    onCityPickerClick: () -> Unit = {}
+    onCityPickerClick: () -> Unit = {},
+    streets: List<Street> = emptyList()
 ) {
     Column(
         modifier = modifier
@@ -61,6 +62,20 @@ fun MapScreen(
 
         Button(onClick = onCityPickerClick) {
             Text("Vali linn")
+        }
+
+        if (streets.isNotEmpty()) {
+            Text(
+                text = "Tänavad",
+                style = MaterialTheme.typography.titleMedium
+            )
+
+            streets.forEach { street ->
+                Text(
+                    text = street.name,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
         }
 
         Button(onClick = onAlbumClick) {
