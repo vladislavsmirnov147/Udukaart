@@ -1,0 +1,95 @@
+KT12 – Ülesanne 6
+
+Mitme seadme andmete ühendamine
+
+Lisasin failid Merge.kt ja MergeTest.kt.
+
+Andmete ühendamine
+
+Andmete ühendamisel kasutatakse teelõigu tunnust, meetrite vahemikku ja avamise aega.
+
+Kattuvaid meetreid ei loeta mitu korda. Iga meetri jaoks kasutatakse kõige varasemat kehtivat avamise aega.
+
+Esimeses testis oli kahe seadme avatud meetrite summa 120 meetrit. Pärast ühendamist jäi alles 100 meetrit.
+
+Ühendatud vahemikud:
+
+0–60 meetrit, avamise aeg 1000.
+60–100 meetrit, avamise aeg 2000.
+
+Ühendamise omadused
+
+Idempotentsus – samade andmete korduv ühendamine ei muuda tulemust.
+
+Kommutatiivsus – seadmete ühendamise järjekord ei muuda tulemust.
+
+Assotsiatiivsus – andmete rühmitamise järjekord ei muuda tulemust.
+
+Kõik kolm omadust läbisid testid edukalt.
+
+Andmete kustutamine
+
+Linna ajaloo kustutamisel luuakse kustutamismarker, mis sisaldab linna tunnust, teelõikude tunnuseid ja kustutamise aega.
+
+Marker eemaldab andmed, mille avamise aeg on kustutamise ajast varasem või sellega võrdne.
+
+Pärast kustutamist avatud meetrid jäävad alles.
+
+Testis avati sama 100-meetrine vahemik ajal 1000 ja uuesti ajal 3000. Kustutamise aeg oli 2000.
+
+Kui säilitada ainult kõige varasem avamise aeg, jääb pärast kustutamist alles 0 meetrit.
+
+Kui säilitada mõlemad avamise ajad, jääb pärast kustutamist alles 100 meetrit avamise ajaga 3000.
+
+Seetõttu tuleb erinevad avamise ajad säilitada kuni kustutamismarkeri rakendamiseni.
+
+Kustutamismarkeri kehtivusaeg
+
+Valisin kustutamismarkeri kehtivusajaks 30 päeva.
+
+Enne markeri aegumist ei taastanud vana seadme ühendamine kustutatud ajalugu. Avatud meetrite arv oli 0.
+
+Pärast markeri aegumist eemaldati marker. Kohalik ajalugu jäi kustutatuks ja avatud meetrite arv oli endiselt 0.
+
+Kui pärast markeri aegumist ühendati vana võrguühenduseta seade, taastati 60 meetrit vana ajalugu.
+
+See näitab, et piiratud kehtivusajaga kustutamismarker ei kaitse täielikult väga kaua võrguühenduseta olnud seadmete eest.
+
+Seadmete kellade erinevus
+
+Kui seadme kell on vale, võib avamise aeg olla tegelikust ajast hilisem.
+
+Testis oli seadme kell ühe tunni võrra ees. Selle tõttu jäi pärast kustutamist ekslikult alles 50 meetrit.
+
+Probleemi vähendamiseks võiks kasutada serveri aega või serveri määratud sündmuste järjekorda.
+
+Kolme seadme test
+
+Seade A avas 0–60 meetrit ajal 1000.
+
+Seade B avas 40–100 meetrit ajal 2000.
+
+Seade C avas 80–120 meetrit ajal 4000.
+
+Kustutamise aeg oli 3000.
+
+Seade B avas hiljem uuesti 20–90 meetrit ajal 5000.
+
+Enne kustutamist oli ühendatud katvus 120 meetrit.
+
+Pärast kustutamist ja uuesti avamist oli katvus 100 meetrit.
+
+Lõplikud vahemikud:
+
+20–80 meetrit, avamise aeg 5000.
+80–120 meetrit, avamise aeg 4000.
+
+Erineva ühendamise järjekorraga saadi sama tulemus.
+
+Testimise tulemused
+
+Teste kokku: 17.
+Ebaõnnestunud teste: 0.
+Vigu: 0.
+
+BUILD SUCCESSFUL in 23s.
