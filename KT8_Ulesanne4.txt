@@ -1,0 +1,27 @@
+KT8 – Ülesanne 4. Salvestusruumi lagi ja linnade ruum
+
+Lisasin projekti DataStore Preferences teegi ja lõin faili StorageSettings.kt.
+
+Salvestusruumi vaikimisi lagi on 500 MB ja hoiatus on vaikimisi sisse lülitatud. Mõlemad seaded on ühes andmeklassis StoragePreferences.
+
+Lisasin vana ceiling_mb väärtuse üleviimise SharedPreferencesist DataStore'i. Lugemisvea IOException korral kasutatakse vaikeväärtusi.
+
+Salvestusruumi lage saab suurendada 100 MB võrra. Muudatus toimub ühe edit-ploki sees, seega kaks järjestikust vajutust suurendavad lage kokku 200 MB võrra.
+
+Lisasin andmebaasi päringu, mis loendab iga linna lõigud ja avatud osad. Ruumikulu arvutamisel kasutan ühe lõigu kohta 128 baiti ja ühe avatud osa kohta 64 baiti. Tegemist on hinnangulise ruumikuluga.
+
+StorageViewModel kasutab kahte StateFlow'd: üks seadete ja teine linnade ruumikulu jaoks.
+
+Hoiatus kuvatakse siis, kui hinnanguline ruumikulu ületab määratud lage ja hoiatus on sisse lülitatud.
+
+Lisasin ekraani Salvestusruum, kus saab muuta lage, lülitada hoiatust sisse ja välja ning vaadata linnade ruumikulu.
+
+Linna kustutamisel kuvatakse kinnituse dialoog, mis sisaldab linna nime ja hoiatust avatud meetrite kadumise kohta. Viimase linna kustutamine on keelatud nii kasutajaliideses kui ka andmebaasi päringus.
+
+Seotud andmed kustutatakse välisvõtmete CASCADE reeglite abil.
+
+Lisasin näidisandmetena kolm linna: Tartu, Tallinn ja Pärnu.
+
+Rakenduse kompileerimine ja olemasolevate ühiktestide käivitamine õnnestusid.
+
+Lõpptulemus: BUILD SUCCESSFUL.

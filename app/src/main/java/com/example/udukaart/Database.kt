@@ -11,6 +11,7 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import kotlinx.coroutines.flow.Flow
 
 @Entity(tableName = "cities")
 data class CityEntity(
@@ -104,6 +105,14 @@ data class CoverageRow(
         }
 }
 
+data class CityStorageRow(
+    val cityId: Long,
+    val cityName: String,
+    val segmentCount: Long,
+    val spanCount: Long,
+    val openedMeters: Double
+)
+
 @Dao
 interface NetworkDao {
     @Insert
@@ -117,6 +126,28 @@ interface NetworkDao {
 
     @Insert
     suspend fun insertOpenedSpan(span: OpenedSpanEntity)
+
+    @Query(
+        """SELECT c.id AS cityId,
+                  c.name AS cityName,
+                  COUNT(DISTINCT s.id) AS segmentCount,
+                  COUNT(o.id) AS spanCount,
+                  COALESCE(SUM(o.toM - o.fromM), 0.0) AS openedMeters
+           FROM cities c
+           LEFT JOIN ways w ON w.cityId = c.id
+           LEFT JOIN segments s ON s.wayId = w.osmId
+           LEFT JOIN opened_spans o ON o.segmentId = s.id
+           GROUP BY c.id, c.name
+           ORDER BY c.name"""
+    )
+    fun cityStorage(): Flow<List<CityStorageRow>>
+
+    @Query(
+        """DELETE FROM cities
+           WHERE id = :cityId
+           AND (SELECT COUNT(*) FROM cities) > 1"""
+    )
+    suspend fun deleteCity(cityId: Long): Int
 }
 
 @Dao

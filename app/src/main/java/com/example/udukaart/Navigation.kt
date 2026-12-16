@@ -53,6 +53,9 @@ object SearchRoute
 @Serializable
 object IntentsRoute
 
+@Serializable
+object StorageRoute
+
 @Composable
 fun UdukaartNavigation(
     modifier: Modifier = Modifier,
@@ -197,6 +200,10 @@ fun UdukaartNavigation(
                 }
             }
 
+            composable<StorageRoute> {
+                StorageSettingsRoute()
+            }
+
             if (BuildConfig.DIAGNOSTICS) {
                 composable<SurvivalRoute> {
                     BrokenLifecycleScreen()
@@ -253,6 +260,22 @@ fun UdukaartNavigation(
                 }
             ) {
                 Text("Album")
+            }
+
+            Button(
+                onClick = {
+                    navController.navigate(StorageRoute) {
+                        popUpTo(
+                            navController.graph.findStartDestination().id
+                        ) {
+                            saveState = true
+                        }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                }
+            ) {
+                Text("Salvestusruum")
             }
 
             if (BuildConfig.DIAGNOSTICS) {
