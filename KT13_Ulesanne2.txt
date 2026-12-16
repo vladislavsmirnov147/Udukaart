@@ -1,0 +1,97 @@
+KT13 – Ülesanne 2
+
+Paranda kolm fotoviga
+
+Lisasin failid PhotoStore.kt, BrokenPhotos.kt ja BrokenPhotosTest.kt.
+
+Lisaks lisasin ExifInterface'i teegi.
+
+Esialgse koodi testimine
+
+Enne vigade parandamist käivitasin kolm testi.
+
+Kõik kolm testi ebaõnnestusid.
+
+Esimene viga – foto tegemise aeg
+
+Esialgne kood kasutas foto valimise aega, mitte foto tegemise aega.
+
+Oodatud EXIF-aeg: 1768473000000.
+Tegelik salvestatud aeg: 1795000000000.
+
+Parandasin koodi nii, et foto tegemise aeg loetakse EXIF-i DateTimeOriginal väljast.
+
+Kui EXIF sisaldab ajavööndi nihet, kasutatakse seda. Kui nihe puudub, kasutatakse seadme kohalikku ajavööndit.
+
+Kui EXIF-aeg puudub, on vigane või asub tulevikus, kasutatakse foto valimise aega.
+
+Pärast parandamist:
+
+Oodatud aeg: 1768473000000.
+Tegelik aeg: 1768473000000.
+
+Puuduva, vigase ja tulevikus oleva EXIF-aja korral saadi 1795000000000.
+
+Ajavööndi nihkega foto puhul saadi 1768469400000.
+
+Kõik aja kontrollimise testid läbisid edukalt.
+
+Teine viga – foto sõltuvus originaalfailist
+
+Esialgne kood salvestas ainult valitud foto URI.
+
+Pärast originaalfaili kustutamist ei olnud foto enam rakenduses kättesaadav.
+
+Enne parandamist:
+
+Originaalfail olemas: false.
+Salvestatud foto olemas: false.
+
+Parandasin koodi nii, et foto kopeeritakse rakenduse privaatsesse failikausta.
+
+Fotole luuakse unikaalne failinimi ja eraldi pisipilt.
+
+Pärast parandamist:
+
+Originaalfail olemas: false.
+Salvestatud foto olemas: true.
+
+Rakendus ei sõltu enam algse faili olemasolust.
+
+Kolmas viga – foto kustutamine
+
+Esialgne kood kustutas ainult foto andmebaasikirje.
+
+Enne parandamist jäi kettale üks originaalfail ja üks pisipilt.
+
+Parandatud kood kustutab originaalfaili, pisipildi ja seejärel foto kirje.
+
+Pärast parandamist:
+
+Allesjäänud originaalfailid: 0.
+Allesjäänud pisipildid: 0.
+
+Privaatsus
+
+Lisaks kontrollisin GPS-metaandmete eemaldamist.
+
+Algsel fotol olid GPS-koordinaadid olemas.
+
+Rakenduse salvestatud koopial GPS-koordinaate enam ei olnud.
+
+Algset galeriifaili ei muudetud.
+
+Testimise tulemused
+
+Enne parandamist:
+
+Teste kokku: 3.
+Ebaõnnestunud teste: 3.
+
+Pärast parandamist:
+
+Teste kokku: 8.
+Ebaõnnestunud teste: 0.
+Vigu: 0.
+
+BUILD SUCCESSFUL in 25s.
