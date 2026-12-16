@@ -71,6 +71,7 @@ fun DiscoverySettings(
 
         DiscoveryTileSettings()
         WorkChainScreen()
+        RetentionSettings()
     }
 }
 

@@ -1,0 +1,62 @@
+KT14 – Ülesanne 5
+
+1. Andmete säilituspoliitika
+
+Udukaart säilitab GPS-punkte, linnade andmeid, tänavaid, avatud teelõike, külastusi ja fotosid.
+
+Toorpunktide säilitusajaks valisin 30 päeva. Tähtaeg on määratud ühe konstandiga RETENTION_MS.
+
+Avatud meetrid, külastused ja fotod ei aegu.
+
+Vana GPS-punkt säilib, kui see asub väljaspool täielikult alla laaditud linna või selle töötlemine ei ole kinnitatud.
+
+2. Kustutamise loogika
+
+Kirjutasin puhta funktsiooni retentionIds, mis valib kustutatavad punktid vanuse, asukoha ja töötlemise kinnituse põhjal.
+
+Linn loetakse täielikult alla laadituks, kui kõik vajalikud plaadid on andmebaasis olemas.
+
+Kustutamine toimub ühe Roomi tehinguna. Kustutatakse ainult valitud GPS-punktide read.
+
+Andmebaasi versioon jäi 8.
+
+3. Taustatöö
+
+Lisasin RetentionWorkeri ja perioodilise töö, mis käivitatakse iga seitsme päeva järel.
+
+Töö ei vaja internetiühendust ega laadijat.
+
+Kui viimasest edukast koristusest on möödunud vähemalt 30 päeva, planeeritakse rakenduse avamisel täiendav koristus.
+
+Viimase eduka koristuse aeg salvestatakse SharedPreferencesisse.
+
+4. Kasutajaliides
+
+Seadetes kuvatakse toorpunktide säilitusaeg, viimase koristuse aeg ja kustutatud punktide arv.
+
+5. Testimine
+
+RetentionTest: 16 testi.
+RetentionDatabaseTest: 6 testi.
+
+Kokku: 22 testi.
+Õnnestunud: 22.
+Ebaõnnestunud: 0.
+Vead: 0.
+
+Roomi andmebaasi testides kontrollisin järgmisi tulemusi:
+
+- Neljast GPS-punktist kustutati üks.
+- Uus punkt, linnast väljaspool olev punkt ja töötlemata punkt säilisid.
+- Korduva koristuse ajal kustutati 0 punkti.
+- Tühja andmebaasi koristamine õnnestus.
+- 120 avatud meetrit ja üks külastus säilisid.
+- Vale krüptovõtme korral jäid andmed alles.
+
+BUILD SUCCESSFUL in 10s.
+
+6. Piirangud
+
+Praegune TrackingService salvestab jälgimisandmed CSV-faili.
+
+Seetõttu kasutab automaatne Worker praegu tühja töödeldud punktide hulka ega kustuta kasutaja GPS-punkte. Tegelikku kustutamist kontrollisin testandmebaasis.

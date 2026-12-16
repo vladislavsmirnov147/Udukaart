@@ -212,6 +212,16 @@ interface NetworkDao {
 @Dao
 interface EncryptedPointDao {
 
+    @Query("SELECT * FROM points WHERE timeMillis <= :cutoff")
+    suspend fun retentionCandidates(
+        cutoff: Long
+    ): List<EncryptedPoint>
+
+    @Query("DELETE FROM points WHERE id IN (:ids)")
+    suspend fun deleteRetentionPoints(
+        ids: List<Long>
+    ): Int
+
     @Insert
     suspend fun insert(point: EncryptedPoint)
 

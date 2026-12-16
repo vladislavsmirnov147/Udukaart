@@ -137,6 +137,7 @@ class UdukaartApplication : Application() {
 
         applicationScope.launch {
             container.initializeCities()
+            scheduleRetention(this@UdukaartApplication)
         }
     }
 }
