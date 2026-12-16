@@ -1,0 +1,56 @@
+KT7 – Ülesanne 6
+Linnakaart igas konfiguratsioonis
+
+1. Linnakaart
+
+Lõin faili CityCard.kt, mis kuvab linna nime, avastatud protsenti, läbitud meetreid ning nuppe Jaga ja Ava kaardil.
+
+Lisasin kaardi vahekaardile Kavatsused. Kaardil kuvatavad andmed sõltuvad valitud linnast.
+
+2. Tekstiressursid
+
+Kaardi tekstid tulevad strings.xml failist. Linnade nimed on andmed.
+
+Teksti suurused tulevad MaterialTheme tüpograafiast. Kaardil ei ole fikseeritud kõrgust.
+
+3. Mõõtmed
+
+Tavalise ekraani korral kasutatakse values/dimens.xml faili väärtusi.
+
+Kaardi sisevahe on 16 dp ja elementide vahe 8 dp.
+
+Vähemalt 600 dp väikseima laiusega ekraanil kasutatakse values-sw600dp/dimens.xml faili väärtusi. Sisevahe on 24 dp ja elementide vahe 16 dp.
+
+4. Ekraani orientatsioon
+
+Püstpaigutuses kasutatakse values/integers.xml faili väärtust 0. Nupud asuvad andmete all.
+
+Rõhtpaigutuses kasutatakse values-land/integers.xml faili väärtust 1. Nupud asuvad andmete kõrval.
+
+Kood ei kontrolli seadme orientatsiooni otse.
+
+5. Hele ja tume režiim
+
+Heledas režiimis tuleb kaardi taustavärv values/colors.xml failist.
+
+Tumedas režiimis kasutatakse values-night/colors.xml faili värvi.
+
+Android valib sobiva ressursi automaatselt.
+
+6. Eelvaadete kontroll
+
+Kontrollisin viit eelvaadet:
+
+- Hele režiim – hele taust ja nupud andmete all.
+- Tume režiim – tume taust ja hele tekst.
+- Rõhtpaigutus – andmed vasakul ja nupud paremal.
+- 600 dp laiune ekraan – suuremad sisevahed ja elementide vahed.
+- fontScale = 1.5f – suurem tekst, mis mahub kaardile.
+
+Kõik viis eelvaadet renderdusid edukalt. Eelvaadetes ei olnud nähtavaid paigutusvigu ega teksti kärpimist.
+
+7. Tulemus
+
+Android valib sobivad ressursid vastavalt konfiguratsioonile. Kaart kohandub erineva ekraani laiuse, orientatsiooni, värvirežiimi ja teksti suurusega.
+
+Projekti kompileerimine käsuga gradlew assembleDebug lõppes edukalt: BUILD SUCCESSFUL.

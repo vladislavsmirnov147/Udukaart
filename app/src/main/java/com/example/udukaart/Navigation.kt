@@ -206,7 +206,13 @@ fun UdukaartNavigation(
             }
 
             composable<IntentsRoute> {
-                IntentsScreen()
+                IntentsScreen(
+                    onOpenMap = { cityName ->
+                        navController.navigate(CityRoute(cityName)) {
+                            launchSingleTop = true
+                        }
+                    }
+                )
             }
         }
 

@@ -14,4 +14,9 @@
     <string name="shared_photo_missing">Fotot ID-ga %1$d ei leitud.</string>
     <string name="walked_of">Läbitud %1$s / %2$s</string>
     <string name="city_label">Linn</string>
+    <string name="city_card_discovered">Avastatud: %1$d%%</string>
+    <string name="city_card_walked">Läbitud: %1$d m</string>
+    <string name="city_card_share">Jaga</string>
+    <string name="city_card_open_map">Ava kaardil</string>
+    <string name="intents_title">Kavatsused</string>
 </resources>
