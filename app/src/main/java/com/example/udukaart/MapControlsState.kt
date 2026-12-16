@@ -1,4 +1,3 @@
-
 package com.example.udukaart
 
 import androidx.compose.runtime.Composable
@@ -23,7 +22,7 @@ class MapControlsState(
             if (selectedPhotoId == photoId) null else photoId
     }
 
-    fun setAlbumOpen(open: Boolean) {
+    fun updateAlbumOpen(open: Boolean) {
         albumOpen = open
     }
 
