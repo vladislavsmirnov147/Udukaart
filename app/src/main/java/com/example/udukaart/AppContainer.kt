@@ -1,6 +1,7 @@
 package com.example.udukaart
 
 import android.app.Application
+import android.util.Log
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 
@@ -23,7 +24,13 @@ class AppContainer {
 }
 
 class UdukaartApplication : Application() {
+
     val container: AppContainer by lazy {
         AppContainer()
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        Log.i("Startup", "Application onCreate")
     }
 }

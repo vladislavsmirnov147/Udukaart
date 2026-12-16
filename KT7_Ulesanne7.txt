@@ -1,0 +1,54 @@
+KT7 – Ülesanne 7
+Kolm käivitust Logcatis
+
+1. Logimine
+
+Lisasin AppContainer.kt failis UdukaartApplication klassi onCreate funktsiooni järgmise logirea:
+
+Log.i("Startup", "Application onCreate")
+
+Valisin INFO taseme, sest vaikimisi jääb see logirida alles ka väljalaskeversioonis. Logirida ei sisalda kasutaja andmeid.
+
+2. Kolme käivituse võrdlus
+
+Oodatavad tulemused:
+
+| Käivitus | PID | Startup | MainActivity | Käivitusekraan |
+|---|---|---|---|---|
+| Külm | Uus | onCreate | onCreate, onStart, onResume | Kuvatakse |
+| Soe | Sama | Puudub | onCreate, onStart, onResume | Võib kuvada |
+| Kuum | Sama | Puudub | onRestart, onStart, onResume | Tavaliselt ei kuvata |
+
+3. Külm käivitus
+
+Külma käivituse korral luuakse uus protsess, Application ja MainActivity.
+
+Protsess saab uue PID-i ning Logcatis peab ilmuma Startup logirida.
+
+4. Soe käivitus
+
+Sooja käivituse korral jääb protsess alles, kuid MainActivity luuakse uuesti.
+
+PID jääb samaks. Application.onCreate uuesti ei käivitata.
+
+MainActivity taastamisel võib savedInstanceState sisaldada eelnevalt salvestatud olekut.
+
+5. Kuum käivitus
+
+Kuuma käivituse korral on protsess ja MainActivity juba olemas.
+
+PID ei muutu ning Application.onCreate ja MainActivity.onCreate uuesti ei käivitata.
+
+6. Ajutine viivitus
+
+Thread.sleep(1000) lisamine Application.onCreate funktsiooni tekitaks ühe sekundi pikkuse viivituse külmal käivitusel.
+
+Soe ja kuum käivitus ei peaks selle viivituse tõttu aeglustuma, sest Application on juba loodud.
+
+Lõplikus koodis viivitust ei ole.
+
+7. Tulemus
+
+Projekti kompileerimine käsuga gradlew assembleDebug lõppes edukalt: BUILD SUCCESSFUL.
+
+Käivituste võrdlus põhineb rakenduse elutsükli oodataval käitumisel.
