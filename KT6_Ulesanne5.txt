@@ -1,0 +1,34 @@
+KT6 – Ülesanne 5
+ViewModel suletud olekuga
+
+Lõin faili AlbumViewModel.kt ja suletud olekuhierarhia AlbumScreenState, kasutades sealed interface'i.
+
+Albumil on neli olekut:
+- Loading – fotode laadimine.
+- Empty – album on tühi ja kuvatakse põhjus.
+- Error – fotode laadimisel tekkis viga.
+- Ready – fotod on laaditud ja neid kuvatakse ekraanil.
+
+AlbumViewModel saab repositooriumi konstruktori kaudu. Repositoorium asub AppContainer-is ja ViewModel luuakse companion object-is oleva factory abil.
+
+Kasutasin StateFlow'd ja stateIn-i koos WhileSubscribed(5000) seadistusega. Algolek on Loading. Vigade käsitlemiseks kasutasin catch-i, mis muudab vea Error-olekuks.
+
+Lisasin ühekordse teate, mida kuvatakse Snackbar-i kaudu. Pärast teate näitamist kustutatakse see onMessageShown() meetodiga.
+
+AlbumViewModel ei kasuta Context-i ega NavController-it.
+
+AlbumScreen on olekuta ekraan, mis saab oleku parameetrina. Kõiki nelja olekut käsitletakse when-lausega ilma else-haruta.
+
+AlbumScreenRoute kogub olekut collectAsStateWithLifecycle abil. ViewModel säilib seadme pööramisel ning WhileSubscribed(5000) aitab vältida laadimise uuesti käivitamist lühikese katkestuse korral.
+
+Tegin neli eelvaadet:
+- AlbumLoadingPreview
+- AlbumEmptyPreview
+- AlbumErrorPreview
+- AlbumReadyPreview
+
+Kõik neli eelvaadet kuvatakse korrektselt. Albumi valmis olekus kasutatakse kolme demonstratsioonifotot.
+
+Projekti kompileerimine õnnestus.
+
+Tulemus: BUILD SUCCESSFUL.

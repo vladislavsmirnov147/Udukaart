@@ -3,7 +3,6 @@ package com.example.udukaart
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
@@ -193,25 +192,13 @@ fun UdukaartNavigation(
                 startDestination = AlbumRoute
             ) {
                 composable<AlbumRoute> {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(16.dp)
-                    ) {
-                        Text("Album")
-
-                        listOf(1, 2, 3).forEach { photoId ->
-                            Button(
-                                onClick = {
-                                    navController.navigate(
-                                        AlbumPhotoRoute(photoId)
-                                    )
-                                }
-                            ) {
-                                Text("Foto $photoId")
-                            }
+                    AlbumScreenRoute(
+                        onOpenPhoto = { photoId ->
+                            navController.navigate(
+                                AlbumPhotoRoute(photoId)
+                            )
                         }
-                    }
+                    )
                 }
 
                 composable<AlbumPhotoRoute> { entry ->
