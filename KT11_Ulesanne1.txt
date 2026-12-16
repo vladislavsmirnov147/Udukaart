@@ -1,0 +1,42 @@
+KT11 – Ülesanne 1
+
+Valisin näiteks punkti Tallinnas.
+
+Laiuskraad: 59.4370
+Pikkuskraad: 24.7536
+
+Koordinaatide teisendamise järjekord on järgmine: kraadid, maailmapiksel, plaadi number ja piksel plaadi sees.
+
+Suurendusaste 15:
+Maailmapiksel: 4771104.69, 2462066.09
+Plaat: x = 18637, y = 9617
+Piksel plaadil: 32.69, 114.09
+
+Suurendusaste 17:
+Maailmapiksel: 19084418.74, 9848264.36
+Plaat: x = 74548, y = 38469
+Piksel plaadil: 130.74, 200.36
+
+Plaadi suurus on 256 × 256 pikslit.
+
+Ruudustiku y kasvab lõuna suunas, kuid laiuskraad kasvab põhja suunas.
+
+Funktsioon coerceIn piirab projektsiooni lõigu alguse ja lõpuga. Ilma selleta võiks punkt sattuda tänava lõigust väljapoole.
+
+Üksik punkt avab 10 meetrit mõlemas suunas ehk kuni 20 meetrit. Kaks järjestikust punkti avavad ka nende vahele jääva osa.
+
+Näiteks kui punktid asuvad lõigul 30 ja 50 meetri kohal, on nende vahe 20 meetrit.
+
+Udust eemaldatakse ainult avatud lõiguosa fromM kuni toM, mitte terve tänav.
+
+Vahemälu põlvkonna muutmisel vanu võtmeid enam ei kasutata.
+
+getTile töötab taustalõimedel ja seda võib korraga kutsuda mitu lõime.
+
+Linnast väljaspool jääb kaart udu alla, kui seal ei ole avatud lõike.
+
+Katvuse protsent arvutatakse läbitud meetrite järgi, sest tänavalõigud võivad olla erineva pikkusega.
+
+Kui kaks järjestikust punkti asuvad lõigul 30 ja 50 meetri kohal, avab punktipaar nende vahel 20 meetrit.
+
+Kui tänavalõigu pikkus on 100 meetrit ja punkti projektsioon asub 110 meetri kohal, piirab coerceIn tulemuse 100 meetriga. Ilma coerceIn-ita jääks projektsioon 10 meetrit lõigu lõpust väljapoole.

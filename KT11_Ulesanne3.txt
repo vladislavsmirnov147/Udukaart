@@ -1,0 +1,23 @@
+KT11 – Ülesanne 3
+
+Lisasin faili CentreLine.kt.
+
+Tänava keskjoone avamiseks kasutatakse mõlemal pool tänavat olevaid avatud kõnnitee osi.
+
+Kõnnitee punktid projitseeritakse tänava keskjoonele.
+
+Vasaku ja parema poole määramiseks kasutatakse vektorite ristkorrutist.
+
+Kui avatud on ainult üks tänavapool, siis keskjoont ei avata.
+
+Kui mõlema poole avatud osad kattuvad, avatakse nende ühisosa.
+
+Näiteks kui vasakul on avatud 0–50 meetrit ja paremal 30–80 meetrit, avatakse keskjoonel 30–50 meetrit.
+
+Kattuvad vahemikud ühendatakse. Sama vahemiku korduv töötlemine ei muuda tulemust.
+
+Projektsioon ei lähe tänavalõigu piiridest välja.
+
+Lisasin faili CentreLineTest.kt ja kuus automaattesti.
+
+Testide käivitamine õnnestus (BUILD SUCCESSFUL).

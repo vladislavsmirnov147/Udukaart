@@ -1,0 +1,35 @@
+KT11 – Ülesanne 4
+
+Lisasin failid MapLayers.kt ja MapLayersContent.kt.
+
+Kaardi jaoks kasutasin kolme erinevat kihti: plaadikiht, polüjoon ja hulknurk.
+
+Plaadikiht sobib kogu maailma katva udu jaoks.
+
+Polüjoon sobib tänase liikumisraja näitamiseks.
+
+Hulknurk näitab linnaosa ümbrist. Hulknurk arvutatakse tänavalõikude otspunktidest ning sellel on täide ja äärejoon.
+
+Raja lihtsustamiseks kasutasin Douglas-Peuckeri algoritmi.
+
+Lihtsustamise tolerants sõltub suurendusastmest ja jääb vahemikku 0,5–100 meetrit.
+
+Määrasin kihtidele z-indeksid:
+
+Udu – 0
+Linnaosa – 1
+Tänane rada – 2
+
+Udu jääb teiste kihtide alla.
+
+Polüjoone punktide uuendamiseks ei ole vaja kogu kaarti uuesti luua.
+
+Valikureegli järgi kasutatakse kuni 10 000 punktiga raja puhul polüjoont. Pikema raja jaoks on ette nähtud plaadikiht.
+
+Hulknurga jaoks on vaja vähemalt kolme tippu.
+
+Lisasin faili MapLayersTest.kt ja kümme automaattesti.
+
+Testide käivitamine õnnestus (BUILD SUCCESSFUL).
+
+10 000 punkti piir on esialgne valik.

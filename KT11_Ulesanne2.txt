@@ -1,0 +1,21 @@
+KT11 – Ülesanne 2
+
+Parandasin faili BrokenFog.kt ja lisasin failid TileMath.kt ning FogState.kt.
+
+Udu katab kogu kaardi, mitte ainult valitud linna.
+
+Kasutasin ARGB_8888 formaati, mis võimaldab läbipaistvaid alasid.
+
+Avatud koridori laius on 20 meetrit. Koridori laius pikslites sõltub kaardi suurendusastmest.
+
+Udust eemaldatakse ainult avatud lõiguosa fromM kuni toM, mitte terve tänavalõik.
+
+Ajutine avatud ala eemaldatakse ka siis, kui salvestamisel tekib viga.
+
+Vahemälu võtmes kasutatakse põlvkonna numbrit. Udu muutmisel muutub ka põlvkonna number.
+
+FogState'i meetodid on sünkroniseeritud.
+
+Tekkis TILE_SIZE nime konflikt. Lahendasin selle, nimetades uue konstandi ümber FOG_TILE_SIZE-ks.
+
+Projekti testide käivitamine õnnestus (BUILD SUCCESSFUL).
