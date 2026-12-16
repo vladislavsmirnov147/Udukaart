@@ -1,5 +1,6 @@
 package com.example.udukaart
 
+import android.content.Context
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Entity
@@ -7,6 +8,8 @@ import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.Insert
 import androidx.room.PrimaryKey
+import androidx.room.Query
+import androidx.room.Room
 import androidx.room.RoomDatabase
 
 @Entity(tableName = "cities")
@@ -72,6 +75,23 @@ data class OpenedSpanEntity(
     val openedAtMillis: Long
 )
 
+@Entity(
+    tableName = "points",
+    indices = [
+        Index(
+            value = ["timeMillis", "bearing"],
+            name = "index_points_timeMillis_bearing"
+        )
+    ]
+)
+data class PointEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val latitude: Double,
+    val longitude: Double,
+    val timeMillis: Long,
+    val bearing: Float? = null
+)
+
 data class CoverageRow(
     val openedMeters: Double,
     val totalMeters: Double
@@ -99,17 +119,48 @@ interface NetworkDao {
     suspend fun insertOpenedSpan(span: OpenedSpanEntity)
 }
 
+@Dao
+interface PointDao {
+    @Insert
+    suspend fun insertPoint(point: PointEntity)
+
+    @Query(
+        """SELECT * FROM points
+           WHERE timeMillis BETWEEN :fromMillis AND :toMillis
+           AND bearing IS NOT NULL
+           ORDER BY timeMillis ASC"""
+    )
+    suspend fun pointsWithBearing(
+        fromMillis: Long,
+        toMillis: Long
+    ): List<PointEntity>
+}
+
 @Database(
     entities = [
         CityEntity::class,
         WayEntity::class,
         SegmentEntity::class,
-        OpenedSpanEntity::class
+        OpenedSpanEntity::class,
+        PointEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = true
 )
 abstract class UdukaartDatabase : RoomDatabase() {
     abstract fun networkDao(): NetworkDao
     abstract fun brokenStatsDao(): BrokenStatsDao
+    abstract fun pointDao(): PointDao
+
+    companion object {
+        fun create(context: Context): UdukaartDatabase {
+            return Room.databaseBuilder(
+                context.applicationContext,
+                UdukaartDatabase::class.java,
+                "udukaart.db"
+            )
+                .addMigrations(MIGRATION_1_2)
+                .build()
+        }
+    }
 }

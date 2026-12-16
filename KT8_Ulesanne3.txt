@@ -1,0 +1,23 @@
+KT8 – Ülesanne 3. Skeemimuutus ja migratsioonitest
+
+Eksportisin Roomi andmebaasi versiooni 1 skeemi faili 1.json.
+
+Lisasin PointEntity klassile uue välja bearing tüübiga Float?. Vanade punktide suund on teadmata, seetõttu on välja vaikeväärtus null, mitte 0.
+
+Lisasin aja ja suuna indeksi index_points_timeMillis_bearing.
+
+Failis Migration.kt lõin migratsiooni versioonilt 1 versioonile 2. Migratsioon lisab uue veeru käsuga ALTER TABLE ja loob indeksi käsuga CREATE INDEX. Olemasolevaid tabeleid ega andmeid ei kustutata.
+
+Tõstsin andmebaasi versiooni ühe võrra ja registreerisin migratsiooni addMigrations abil. fallbackToDestructiveMigration ei ole kasutusel.
+
+Lisasin PointDao klassi päringu pointsWithBearing, mis tagastab määratud ajavahemiku punktid, mille suund on teada, ajalises järjestuses.
+
+Failis MigrationTest.kt kirjutasin testi migrationPreservesOldPointWithNullBearing. Test loob versiooni 1 andmebaasi, lisab punkti, käivitab migratsiooni ning kontrollib vana punkti andmete säilimist ja bearing välja nullväärtust.
+
+Mõlemad skeemifailid 1.json ja 2.json on loodud.
+
+Kuna L08 näiteprojekt ei olnud kättesaadav, kasutasin olemasolevale Udukaart projektile kohandatud andmebaasi struktuuri.
+
+Rakenduse ja migratsioonitesti kompileerimine õnnestus.
+
+Lõpptulemus: BUILD SUCCESSFUL.
