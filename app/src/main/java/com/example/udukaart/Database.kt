@@ -85,21 +85,13 @@ data class OpenedSpanEntity(
     val openedAtMillis: Long
 )
 
-@Entity(
-    tableName = "points",
-    indices = [
-        Index(
-            value = ["timeMillis", "bearing"],
-            name = "index_points_timeMillis_bearing"
-        )
-    ]
-)
 data class PointEntity(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val id: Long = 0,
     val latitude: Double,
     val longitude: Double,
     val timeMillis: Long,
-    val bearing: Float? = null
+    val bearing: Float? = null,
+    val accuracyMeters: Float? = null
 )
 
 data class CoverageRow(
@@ -218,10 +210,10 @@ interface NetworkDao {
 }
 
 @Dao
-interface PointDao {
+interface EncryptedPointDao {
 
     @Insert
-    suspend fun insertPoint(point: PointEntity)
+    suspend fun insert(point: EncryptedPoint)
 
     @Query(
         """SELECT * FROM points
@@ -232,7 +224,71 @@ interface PointDao {
     suspend fun pointsWithBearing(
         fromMillis: Long,
         toMillis: Long
-    ): List<PointEntity>
+    ): List<EncryptedPoint>
+
+    @Query(
+        """SELECT * FROM points
+           WHERE latitudeCell BETWEEN :minLat AND :maxLat
+           AND longitudeCell BETWEEN :minLon AND :maxLon"""
+    )
+    suspend fun candidates(
+        minLat: Int,
+        maxLat: Int,
+        minLon: Int,
+        maxLon: Int
+    ): List<EncryptedPoint>
+}
+
+class PointDao(
+    private val dao: EncryptedPointDao,
+    cipher: SecretCipher
+) {
+    private val encryption = PointEncryption(cipher)
+
+    suspend fun insertPoint(point: PointEntity) {
+        dao.insert(
+            encryption.encrypt(
+                point,
+                point.accuracyMeters
+            )
+        )
+    }
+
+    suspend fun pointsWithBearing(
+        fromMillis: Long,
+        toMillis: Long
+    ): List<PointEntity> {
+        return dao.pointsWithBearing(
+            fromMillis,
+            toMillis
+        ).map {
+            encryption.decrypt(it)
+        }
+    }
+
+    suspend fun pointsInBounds(
+        bounds: BoundingBox
+    ): List<PointEntity> {
+        val min = pointCell(
+            bounds.minLat,
+            bounds.minLon
+        )
+
+        val max = pointCell(
+            bounds.maxLat,
+            bounds.maxLon
+        )
+
+        return encryption.search(
+            dao.candidates(
+                min.latitudeCell,
+                max.latitudeCell,
+                min.longitudeCell,
+                max.longitudeCell
+            ),
+            bounds
+        )
+    }
 }
 
 @Entity(
@@ -284,21 +340,28 @@ interface CityDownloadDao {
         WayEntity::class,
         SegmentEntity::class,
         OpenedSpanEntity::class,
-        PointEntity::class,
+        EncryptedPoint::class,
         SpatialIndexEntity::class,
         DownloadedTile::class,
         DownloadedStreet::class
     ],
-    version = 6,
+    version = 7,
     exportSchema = true
 )
 abstract class UdukaartDatabase : RoomDatabase() {
 
     abstract fun networkDao(): NetworkDao
     abstract fun brokenStatsDao(): BrokenStatsDao
-    abstract fun pointDao(): PointDao
+    abstract fun encryptedPointDao(): EncryptedPointDao
     abstract fun spatialIndexDao(): SpatialIndexDao
     abstract fun cityDownloadDao(): CityDownloadDao
+
+    fun pointDao(): PointDao {
+        return PointDao(
+            encryptedPointDao(),
+            AesSecretCipher(pointsKey())
+        )
+    }
 
     companion object {
         fun create(context: Context): UdukaartDatabase {
@@ -312,7 +375,10 @@ abstract class UdukaartDatabase : RoomDatabase() {
                     MIGRATION_2_3,
                     MIGRATION_3_4,
                     MIGRATION_4_5,
-                    MIGRATION_5_6
+                    MIGRATION_5_6,
+                    pointMigration(
+                        AesSecretCipher(pointsKey())
+                    )
                 )
                 .build()
         }

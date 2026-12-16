@@ -1,0 +1,77 @@
+KT12 – Ülesanne 3
+
+Krüpteeritud koordinaadid ja tõestus failist
+
+Lisasin failid PointCipher.kt, SecretBlob.kt, SecretConverters.kt, EncryptedPoints.kt ja EncryptedPointsTest.kt.
+
+Muutsin andmebaasi versiooni 6 versiooniks 7.
+
+Koordinaatide krüpteerimiseks kasutasin AES/GCM algoritmi. Laius- ja pikkuskraad salvestatakse krüpteeritud tekstina. Aeg, täpsus ja suund jäävad krüpteerimata.
+
+Iga krüpteerimise korral kasutatakse uut juhuslikku IV väärtust. Seetõttu annab sama koordinaadi krüpteerimine erineva tulemuse.
+
+Võti
+
+Rakenduse jaoks kasutatakse Android Keystore'i võtit. Võtme kasutamiseks ei ole vaja kasutaja autentimist, sest rakendus peab saama asukohapunkte salvestada ka taustal.
+
+See kaitseb koordinaate olukorras, kus keegi saab ainult andmebaasi faili. See ei kaitse täielikult olukorras, kus ründaja saab kasutada rakendust või selle võtit.
+
+Geograafiline otsing
+
+Kasutasin geograafilisi ruute suurusega 0,01 kraadi.
+
+Tallinnas on sellise ruudu suurus ligikaudu 1,11 km korda 0,57 km.
+
+Ruudu järgi saab teada kasutaja ligikaudse asukoha, kuid mitte täpseid koordinaate.
+
+Kõigepealt valitakse sobivates ruutudes olevad punktid. Seejärel dekrüpteeritakse koordinaadid ja kontrollitakse täpset asukohta.
+
+Testis oli kandidaate 2 ja täpseid vasteid 1.
+
+Andmete üleviimine
+
+Vanad punktid viiakse uude tabelisse ühe andmebaasitehinguga. Koordinaadid krüpteeritakse ja vana tabel eemaldatakse.
+
+Vanade punktide täpsuse väärtus jääb tühjaks, sest eelmises andmebaasis seda välja ei olnud.
+
+Faili kontroll
+
+Kontrollisin koordinaatide olemasolu andmebaasi failis tekstina ja kaheksabaidise REAL väärtusena.
+
+Enne üleviimist:
+
+Laiuskraad leitud: jah.
+Pikkuskraad leitud: jah.
+
+Pärast üleviimist ja VACUUM käsku:
+
+Laiuskraad leitud: ei.
+Pikkuskraad leitud: ei.
+
+Negatiivne kontroll
+
+Kui krüpteerimine oli välja lülitatud, leidis test koordinaadid failist.
+
+Kui krüpteerimine oli sisse lülitatud, ei leidnud test koordinaate failist.
+
+Kiiruse mõõtmine
+
+1000 punkti salvestamine ilma krüpteerimiseta: 52,7523 ms.
+
+1000 punkti salvestamine krüpteerimisega: 86,9228 ms.
+
+Krüpteerimise lisakulu: 34,1705 ms.
+
+Ühe punkti keskmine lisakulu oli ligikaudu 0,034 ms.
+
+Krüpteerimine muutis salvestamise umbes 64,8 protsenti aeglasemaks.
+
+Testimise tulemus
+
+Teste kokku: 5.
+Ebaõnnestunud teste: 0.
+Vigu: 0.
+
+BUILD SUCCESSFUL in 12s.
+
+Testimiseks kasutasin Robolectricut ja eraldi SQLite andmebaasi. Testides kasutati tavalist AES-võtit.
