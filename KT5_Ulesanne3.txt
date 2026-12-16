@@ -1,0 +1,28 @@
+KT5 – Ülesanne 3
+
+Teemast tulev kaardikomponent
+
+Lõin faili CityProgressCard.kt ja komponendi CityProgressCard, mis kuvab linna nime, avastatud protsenti ja edenemisriba.
+
+Komponent on olekuta ega sisalda remember-kutseid. Parameetrid city, percent ja modifier tulevad väljast. Modifier antakse juurelemendile.
+
+Kasutasin taustavärvina surfaceVariant ja tekstivärvina onSurfaceVariant. Värvid muutuvad vastavalt heledale või tumedale teemale.
+
+Tekstistiilid titleLarge ja bodyMedium tulevad MaterialTheme.typography kaudu. Kindlaid värve ja fondisuurusi ei ole koodi kirjutatud.
+
+Edenemisriba jaoks kasutasin LinearProgressIndicator komponenti. Protsent jagatakse sajaga, et saada väärtus vahemikus 0 kuni 1.
+
+AnimateFloatAsState võimaldab edenemisriba väärtusel muutuda sujuvalt.
+
+Eelvaated
+
+1. Hele teema – Tallinn, 56.8%.
+2. Tume teema – Tallinn, 56.8%, dynamicColor = false.
+3. Suur font – fontScale = 1.5f. Tekst mahub kaardile ega ole lõigatud.
+4. Äärmuslikud väärtused – 0%, 100% ja pikk linnanimi.
+
+Kõik neli eelvaadet on private ja ümbritsetud UdukaartTheme teemaga.
+
+Kontrollisin kõiki nelja eelvaadet. Kaardid kuvatakse korrektselt ja pikk linnanimi ei riku paigutust.
+
+Projekt kompileerus edukalt. Animatsiooni sujuvust eraldi ei testinud.
