@@ -115,6 +115,7 @@ class TrackingService : Service() {
             .build()
 
         startForeground(10, notification)
+        DiscoveryRuntime.setRecording(true)
 
         val accumulator = StepAccumulator(
             previous = preferences.getLong("raw", -1L)
@@ -201,6 +202,7 @@ class TrackingService : Service() {
     }
 
     override fun onDestroy() {
+        DiscoveryRuntime.setRecording(false)
         scheduleVisitCheck(this)
         scope.cancel()
         super.onDestroy()

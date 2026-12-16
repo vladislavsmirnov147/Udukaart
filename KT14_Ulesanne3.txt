@@ -1,0 +1,44 @@
+KT14 – Ülesanne 3
+
+Lisasin Udukaardi rakendusse Androidi kiirseadete plaadi.
+
+1. Plaadi olekud
+
+Plaadil on neli olekut:
+
+- Salvestab – aktiivne plaat, mis näitab külastuse avatud meetreid ja protsenti.
+- Ootab kõndi – aktiivne plaat, mis ootab kõndimise alustamist.
+- Luba puudub – plaat ei ole kättesaadav.
+- Välja lülitatud – plaat on mitteaktiivne.
+
+Väljalülitatud avastamine on tähtsam kui puuduvad õigused.
+
+2. Oleku uuendamine
+
+Plaadi olek saadakse rakenduse seadetest, andmebaasist ja salvestamise olekust.
+
+Plaat uueneb ainult siis, kui kiirseadete paneel on avatud ja kuvatav olek muutub. Kui olek jääb samaks, siis plaati uuesti ei uuendata.
+
+3. Plaadi puudutamine
+
+Plaadi puudutamine avab rakenduse kaardivaate. Android 14 ja uuemates versioonides kasutatakse PendingIntenti. Vanemates versioonides kasutatakse Intenti.
+
+Plaadi kaudu ei alustata ega peatata salvestamist.
+
+4. Seaded ja aku
+
+Lisasin seadetesse nupu kiirseadete plaadi lisamiseks Android 13 ja uuemates versioonides.
+
+Lisasin ka nupu aku optimeerimise erandi küsimiseks. Erandit küsitakse ainult kasutaja vajutusel. Kui erand puudub, kuvatakse ootava plaadi tekstis aku piirangud.
+
+5. Testimine
+
+Kirjutasin 12 automaatset testi.
+
+Kontrollisin nelja olekut, õiguste puudumist, väljalülitamise eelist, aku piiranguid, uue meetri lisamist, protsendi muutumist ja plaadi uuendamise tingimusi.
+
+Testide arv: 12.
+Õnnestunud testid: 12.
+Ebaõnnestunud testid: 0.
+
+BUILD SUCCESSFUL in 6s.

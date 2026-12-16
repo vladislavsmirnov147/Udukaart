@@ -15,7 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.udukaart.R
 import com.example.udukaart.ui.theme.UdukaartTheme
 import java.util.Locale
 
@@ -40,7 +39,9 @@ fun DiscoverySettings(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = stringResource(R.string.discovery_enabled),
+                text = stringResource(
+                    R.string.discovery_enabled
+                ),
                 modifier = Modifier.weight(1f)
             )
 
@@ -53,7 +54,11 @@ fun DiscoverySettings(
         Text(
             text = stringResource(
                 R.string.discovery_accuracy,
-                String.format(Locale.ROOT, "%.1f", minAccuracy)
+                String.format(
+                    Locale.ROOT,
+                    "%.1f",
+                    minAccuracy
+                )
             )
         )
 
@@ -63,6 +68,8 @@ fun DiscoverySettings(
             valueRange = 5f..50f,
             modifier = Modifier.fillMaxWidth()
         )
+
+        DiscoveryTileSettings()
     }
 }
 
