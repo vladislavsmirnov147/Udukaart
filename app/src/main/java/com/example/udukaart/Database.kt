@@ -17,7 +17,8 @@ import kotlinx.coroutines.flow.Flow
 @Entity(tableName = "cities")
 data class CityEntity(
     @PrimaryKey val id: Long,
-    val name: String
+    val name: String,
+    val refreshedAtMillis: Long? = null
 )
 
 @Entity(
@@ -124,6 +125,9 @@ interface NetworkDao {
     @Insert
     suspend fun insertCity(city: CityEntity)
 
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun ensureCity(city: CityEntity)
+
     @Insert
     suspend fun insertWay(way: WayEntity)
 
@@ -132,6 +136,15 @@ interface NetworkDao {
 
     @Insert
     suspend fun insertOpenedSpan(span: OpenedSpanEntity)
+
+    @Query("SELECT * FROM cities WHERE id = :cityId")
+    fun observeCity(cityId: Long): Flow<CityEntity?>
+
+    @Query("SELECT * FROM cities")
+    suspend fun allCities(): List<CityEntity>
+
+    @Query("UPDATE cities SET refreshedAtMillis = :time WHERE id = :cityId")
+    suspend fun updateRefreshTime(cityId: Long, time: Long)
 
     @Query("SELECT * FROM segments")
     suspend fun allSegments(): List<SegmentEntity>
@@ -220,6 +233,15 @@ interface CityDownloadDao {
 
     @Query("SELECT COUNT(*) FROM downloaded_streets WHERE cityId = :cityId")
     fun streetCount(cityId: Long): Flow<Int>
+
+    @Query("SELECT * FROM downloaded_streets WHERE cityId = :cityId ORDER BY name")
+    fun streets(cityId: Long): Flow<List<DownloadedStreet>>
+
+    @Query("DELETE FROM downloaded_streets WHERE cityId = :cityId")
+    suspend fun clearStreets(cityId: Long)
+
+    @Query("SELECT DISTINCT cityId FROM downloaded_tiles")
+    suspend fun downloadedCityIds(): List<Long>
 }
 
 @Database(
@@ -233,7 +255,7 @@ interface CityDownloadDao {
         DownloadedTile::class,
         DownloadedStreet::class
     ],
-    version = 4,
+    version = 5,
     exportSchema = true
 )
 abstract class UdukaartDatabase : RoomDatabase() {
@@ -254,7 +276,8 @@ abstract class UdukaartDatabase : RoomDatabase() {
                 .addMigrations(
                     MIGRATION_1_2,
                     MIGRATION_2_3,
-                    MIGRATION_3_4
+                    MIGRATION_3_4,
+                    MIGRATION_4_5
                 )
                 .build()
         }

@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.udukaart.ui.theme.UdukaartTheme
+import kotlinx.coroutines.delay
 import kotlinx.serialization.Serializable
 
 const val EXTRA_CITY = "com.example.udukaart.EXTRA_CITY"
@@ -71,11 +72,18 @@ fun CityPickerScreen(
     val application =
         context.applicationContext as UdukaartApplication
 
-    val repository = remember(application) {
-        CityRepository(
-            application.container.database,
-            buildPreviewApi()
-        )
+    val database = application.container.database
+
+    val api = remember {
+        buildPreviewApi()
+    }
+
+    val repository = remember(database, api) {
+        CityRepository(database, api)
+    }
+
+    val cache = remember(database, api) {
+        CacheRepository(database, api)
     }
 
     val models = cities.map { city ->
@@ -84,6 +92,10 @@ fun CityPickerScreen(
         ) {
             CityDownloadViewModel(repository, city)
         }
+    }
+
+    LaunchedEffect(cache) {
+        cache.refreshAll()
     }
 
     LazyColumn(
@@ -95,6 +107,7 @@ fun CityPickerScreen(
             CityDownloadCard(
                 city = city,
                 model = models[cities.indexOf(city)],
+                cache = cache,
                 onCitySelected = onCitySelected
             )
         }
@@ -105,12 +118,37 @@ fun CityPickerScreen(
 fun CityDownloadCard(
     city: String,
     model: CityDownloadViewModel,
+    cache: CacheRepository,
     onCitySelected: (String) -> Unit
 ) {
+    val cityId = DOWNLOAD_CITY_IDS.getValue(city)
+
     val state by model.state.collectAsStateWithLifecycle()
 
     val streetCount by model.streetCount
         .collectAsStateWithLifecycle(initialValue = 0)
+
+    val cityData by remember(cache, cityId) {
+        cache.city(cityId)
+    }.collectAsStateWithLifecycle(initialValue = null)
+
+    val streets by remember(cache, cityId) {
+        cache.streets(cityId)
+    }.collectAsStateWithLifecycle(initialValue = emptyList())
+
+    val refreshState by cache.refreshState(cityId)
+        .collectAsStateWithLifecycle()
+
+    var now by remember {
+        mutableLongStateOf(System.currentTimeMillis())
+    }
+
+    LaunchedEffect(Unit) {
+        while (true) {
+            now = System.currentTimeMillis()
+            delay(60_000L)
+        }
+    }
 
     Card(
         modifier = Modifier.fillMaxWidth()
@@ -131,16 +169,64 @@ fun CityDownloadCard(
                 )
             )
 
-            when (val current = state) {
-                CityDownloadState.Idle -> {
+            val refreshedAt = cityData?.refreshedAtMillis
+
+            if (refreshedAt != null) {
+                val minutes =
+                    ((now - refreshedAt) / 60_000L)
+                        .coerceAtLeast(0L)
+
+                Text(
+                    stringResource(
+                        R.string.cache_age,
+                        minutes
+                    )
+                )
+            } else {
+                Text(
+                    stringResource(R.string.cache_no_date)
+                )
+            }
+
+            when (val refresh = refreshState) {
+                RefreshState.Idle -> Unit
+
+                RefreshState.Refreshing -> {
                     Text(
-                        stringResource(R.string.download_idle)
+                        stringResource(R.string.cache_refreshing)
                     )
 
-                    Button(onClick = model::download) {
-                        Text(
-                            stringResource(R.string.download_start)
-                        )
+                    LinearProgressIndicator(
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+
+                RefreshState.Ready -> {
+                    Text(
+                        stringResource(R.string.cache_ready)
+                    )
+                }
+
+                is RefreshState.Failed -> {
+                    Text(
+                        stringResource(R.string.cache_failed),
+                        color = MaterialTheme.colorScheme.error
+                    )
+
+                    Text(stringResource(refresh.message))
+                }
+            }
+
+            when (val current = state) {
+                CityDownloadState.Idle -> {
+                    if (refreshedAt == null &&
+                        refreshState != RefreshState.Refreshing
+                    ) {
+                        Button(onClick = model::download) {
+                            Text(
+                                stringResource(R.string.download_start)
+                            )
+                        }
                     }
                 }
 
@@ -156,8 +242,7 @@ fun CityDownloadCard(
                     LinearProgressIndicator(
                         progress = {
                             if (current.total > 0) {
-                                current.saved.toFloat() /
-                                        current.total
+                                current.saved.toFloat() / current.total
                             } else {
                                 0f
                             }
@@ -190,6 +275,10 @@ fun CityDownloadCard(
                         stringResource(R.string.download_ready)
                     )
                 }
+            }
+
+            streets.take(5).forEach { street ->
+                Text(street.name)
             }
 
             TextButton(

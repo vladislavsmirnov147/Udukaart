@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cache_age">Andmete vanus: %1$d min</string>
+    <string name="cache_no_date">Värskendusaeg puudub</string>
+    <string name="cache_refreshing">Andmete värskendamine</string>
+    <string name="cache_ready">Andmed on värskendatud</string>
+    <string name="cache_failed">Värskendamine ebaõnnestus. Vanad andmed on alles.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cache_age">Data age: %1$d min</string>
+    <string name="cache_no_date">No refresh date</string>
+    <string name="cache_refreshing">Refreshing data</string>
+    <string name="cache_ready">Data updated</string>
+    <string name="cache_failed">Refresh failed. Saved data is still available.</string>
+</resources>

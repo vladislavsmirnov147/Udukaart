@@ -1,0 +1,15 @@
+KT9 – Ülesanne 4
+
+Lisasin linnade andmete vahemälu ja automaatse taustavärskenduse.
+
+Andmed kuvatakse Roomi andmebaasist. Kui andmed on vanemad kui 24 tundi, käivitatakse värskendamine.
+
+Värskendamise ajal jäävad vanad andmed alles. Võrguvea korral kuvatakse veateade ja salvestatud andmeid ei kustutata.
+
+Kõiki allalaaditud linnu värskendatakse paralleelselt. Ühe linna viga ei katkesta teiste linnade värskendamist.
+
+Ekraanil kuvatakse andmete vanus ja värskendamise olek.
+
+Lisasin andmebaasi migratsiooni versioonilt 4 versioonile 5 ning automaattestid.
+
+Testide käivitamine õnnestus (BUILD SUCCESSFUL).
