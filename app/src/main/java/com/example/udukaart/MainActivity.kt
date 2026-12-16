@@ -69,12 +69,15 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(innerPadding)
-                    ) {
+                    ) { cityName, onCityPickerClick ->
                         Column(
                             modifier = Modifier
                                 .verticalScroll(rememberScrollState())
                         ) {
-                            MapRoute()
+                            MapRoute(
+                                cityName = cityName,
+                                onCityPickerClick = onCityPickerClick
+                            )
 
                             DiscoverySettings(
                                 enabled = discoveryEnabled,

@@ -1,0 +1,51 @@
+KT6 – Ülesanne 3
+
+Lisa uus sihtkoht argumendiga
+
+1. Marsruut ja argument
+
+Lisasin Navigation.kt faili marsruudi CityRoute, mille argument on cityName. Marsruut kasutab @Serializable annotatsiooni.
+
+Linna nimi loetakse toRoute<CityRoute>() abil ja edastatakse MapRoute-ile. Marsruudis ei edastata tervet linna objekti, vaid ainult linna nime.
+
+2. Tagasipinu
+
+Pärast linna valimist eemaldatakse CityPickerDestination tagasipinust popUpTo ja inclusive = true abil.
+
+Esimesel linna valimisel jäävad kaardi pinusse HomeRoute ja CityRoute. Tagasinupp viib algsele kaardile.
+
+Ilma inclusive = true kasutamiseta jääks valimisekraan pinusse.
+
+3. Süvilink
+
+CityRoute-i võimalik süvilink oleks udukaart://city/Tartu.
+
+Selle kasutamiseks tuleks navigeerimisgraafi lisada navDeepLink ja AndroidManifest.xml faili vastav intent-filter.
+
+4. Linna valimise ekraan
+
+CityPickerScreen saab parameetritena linnade loendi, onCitySelected tagasikutse ja Modifier-i.
+
+Ekraan on olekuta ega tunne NavController-it. Lisasin CityPickerPreview eelvaate, mis kuvab nelja linna: Tallinn, Tartu, Pärnu ja Narva.
+
+5. Eraldi tagasipinud
+
+Lisasin kaks alamgraafi: MapGraph ja AlbumGraph.
+
+Vahekaartide vahetamisel kasutatakse saveState = true, restoreState = true ja launchSingleTop = true.
+
+See võimaldab säilitada albumi tagasipinu koos avatud foto sihtkohaga ning taastada selle albumisse naasmisel.
+
+6. Navigeerimine
+
+Pärast linna valimist toimub navigeerimine Navigation.kt failis CityPickerRoute-ile antud tagasikutse kaudu.
+
+CityPickerScreen ainult kuvab linnade loendi ja edastab kasutaja valiku.
+
+7. Kontrollimine
+
+Projekti kompileerimine õnnestus (BUILD SUCCESSFUL).
+
+CityPickerPreview ja kõik kolm kaardi eelvaadet töötavad. Kaardil kuvatakse linna nimi ja nupp Vali linn.
+
+Lahenduses kasutatakse näidislinnu ja näidisfotosid.

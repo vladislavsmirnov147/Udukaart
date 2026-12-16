@@ -15,7 +15,11 @@ import androidx.compose.ui.unit.dp
 import com.example.udukaart.ui.theme.UdukaartTheme
 
 @Composable
-fun MapRoute(modifier: Modifier = Modifier) {
+fun MapRoute(
+    modifier: Modifier = Modifier,
+    cityName: String = "Tartu",
+    onCityPickerClick: () -> Unit = {}
+) {
     val state = rememberMapControlsState()
 
     MapScreen(
@@ -23,7 +27,9 @@ fun MapRoute(modifier: Modifier = Modifier) {
         albumOpen = state.albumOpen,
         onPhotoClick = state::selectPhoto,
         onAlbumClick = state::toggleAlbum,
-        modifier = modifier
+        modifier = modifier,
+        cityName = cityName,
+        onCityPickerClick = onCityPickerClick
     )
 }
 
@@ -33,7 +39,9 @@ fun MapScreen(
     albumOpen: Boolean,
     onPhotoClick: (String) -> Unit,
     onAlbumClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    cityName: String = "Tartu",
+    onCityPickerClick: () -> Unit = {}
 ) {
     Column(
         modifier = modifier
@@ -45,6 +53,15 @@ fun MapScreen(
             text = "Udukaart",
             style = MaterialTheme.typography.headlineSmall
         )
+
+        Text(
+            text = cityName,
+            style = MaterialTheme.typography.titleLarge
+        )
+
+        Button(onClick = onCityPickerClick) {
+            Text("Vali linn")
+        }
 
         Button(onClick = onAlbumClick) {
             Text(
@@ -92,7 +109,22 @@ private fun MapScreenSelectedPreview() {
             selectedPhotoId = "1",
             albumOpen = true,
             onPhotoClick = {},
-            onAlbumClick = {}
+            onAlbumClick = {},
+            cityName = "Tartu"
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun MapScreenCityPreview() {
+    UdukaartTheme {
+        MapScreen(
+            selectedPhotoId = null,
+            albumOpen = false,
+            onPhotoClick = {},
+            onAlbumClick = {},
+            cityName = "Tallinn"
         )
     }
 }

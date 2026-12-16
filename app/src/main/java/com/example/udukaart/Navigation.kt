@@ -1,17 +1,29 @@
 package com.example.udukaart
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import kotlinx.serialization.Serializable
+@Serializable
+data class CityRoute(val cityName: String)
+
+@Serializable
+object MapGraph
+
+@Serializable
+object AlbumGraph
 
 @Serializable
 object HomeRoute
@@ -22,54 +34,168 @@ object StreetListRoute
 @Serializable
 data class StreetDetailRoute(val streetId: Long)
 
+@Serializable
+object AlbumRoute
+
+@Serializable
+data class AlbumPhotoRoute(val photoId: Int)
+
 @Composable
 fun UdukaartNavigation(
     modifier: Modifier = Modifier,
-    homeContent: @Composable () -> Unit
+    homeContent: @Composable (String, () -> Unit) -> Unit
 ) {
     val navController = rememberNavController()
 
-    NavHost(
-        navController = navController,
-        startDestination = HomeRoute,
-        modifier = modifier
-    ) {
-        composable<HomeRoute> {
-            Column {
-                Button(
-                    onClick = {
-                        navController.navigate(StreetListRoute)
+    Column(modifier = modifier) {
+        Row {
+            Button(
+                onClick = {
+                    navController.navigate(MapGraph) {
+                        popUpTo(
+                            navController.graph.findStartDestination().id
+                        ) {
+                            saveState = true
+                        }
+                        launchSingleTop = true
+                        restoreState = true
                     }
-                ) {
-                    Text("Tänavate edenemine")
                 }
+            ) {
+                Text("Kaart")
+            }
 
-                homeContent()
+            Button(
+                onClick = {
+                    navController.navigate(AlbumGraph) {
+                        popUpTo(
+                            navController.graph.findStartDestination().id
+                        ) {
+                            saveState = true
+                        }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                }
+            ) {
+                Text("Album")
             }
         }
 
-        composable<StreetListRoute> {
-            BrokenProgressRoute(
-                onOpenStreet = { streetId ->
-                    navController.navigate(
-                        StreetDetailRoute(streetId)
+        NavHost(
+            navController = navController,
+            startDestination = MapGraph,
+            modifier = Modifier.weight(1f)
+        ) {
+            navigation<MapGraph>(
+                startDestination = HomeRoute
+            ) {
+                composable<HomeRoute> {
+                    Column {
+                        Button(
+                            onClick = {
+                                navController.navigate(StreetListRoute)
+                            }
+                        ) {
+                            Text("Tänavate edenemine")
+                        }
+
+                        homeContent("Tartu") {
+                            navController.navigate(CityPickerDestination)
+                        }
+                    }
+                }
+
+                composable<CityPickerDestination> {
+                    CityPickerRoute(
+                        onCitySelected = { cityName ->
+                            navController.navigate(CityRoute(cityName)) {
+                                popUpTo<CityPickerDestination> {
+                                    inclusive = true
+                                }
+                            }
+                        }
                     )
                 }
-            )
-        }
 
-        composable<StreetDetailRoute> { entry ->
-            val route = entry.toRoute<StreetDetailRoute>()
+                composable<CityRoute> { entry ->
+                    val route = entry.toRoute<CityRoute>()
 
-            Column(modifier = Modifier.padding(16.dp)) {
-                Text("Tänava ID: ${route.streetId}")
-
-                Button(
-                    onClick = {
-                        navController.popBackStack()
+                    homeContent(route.cityName) {
+                        navController.navigate(CityPickerDestination)
                     }
-                ) {
-                    Text("Tagasi")
+                }
+
+                composable<StreetListRoute> {
+                    BrokenProgressRoute(
+                        onOpenStreet = { streetId ->
+                            navController.navigate(
+                                StreetDetailRoute(streetId)
+                            )
+                        }
+                    )
+                }
+
+                composable<StreetDetailRoute> { entry ->
+                    val route = entry.toRoute<StreetDetailRoute>()
+
+                    Column(
+                        modifier = Modifier.padding(16.dp)
+                    ) {
+                        Text("Tänava ID: ${route.streetId}")
+
+                        Button(
+                            onClick = {
+                                navController.popBackStack()
+                            }
+                        ) {
+                            Text("Tagasi")
+                        }
+                    }
+                }
+            }
+
+            navigation<AlbumGraph>(
+                startDestination = AlbumRoute
+            ) {
+                composable<AlbumRoute> {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(16.dp)
+                    ) {
+                        Text("Album")
+
+                        listOf(1, 2, 3).forEach { photoId ->
+                            Button(
+                                onClick = {
+                                    navController.navigate(
+                                        AlbumPhotoRoute(photoId)
+                                    )
+                                }
+                            ) {
+                                Text("Foto $photoId")
+                            }
+                        }
+                    }
+                }
+
+                composable<AlbumPhotoRoute> { entry ->
+                    val route = entry.toRoute<AlbumPhotoRoute>()
+
+                    Column(
+                        modifier = Modifier.padding(16.dp)
+                    ) {
+                        Text("Foto ${route.photoId}")
+
+                        Button(
+                            onClick = {
+                                navController.popBackStack()
+                            }
+                        ) {
+                            Text("Tagasi")
+                        }
+                    }
                 }
             }
         }
